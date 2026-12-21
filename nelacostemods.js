@@ -1,3 +1,4 @@
+/* nelacoste-mods — HUD в одном файле: js + css. Картинки: uiresources/Nelacoste-mods/img/, шрифты: uiresources/fonts/ */
 (function () {
   if (window.__nelacosteModsLoaded) return;
   window.__nelacosteModsLoaded = true;
@@ -880,27 +881,55 @@ return nelacosteMods;
 })();
   }
 
-  function ready() {
+  // ---- диагностика: видно на экране, что JS дошёл до игры и что мешает запуску ----
+  function note(text, color, ms) {
     try {
-      const t = window.__hassleTemplate;
-      if (!t || typeof t.loader !== "function") return false;
-      const l = t.loader();
-      return !!(l && l.mainMenu && l.runtime && l.log && l.localStorage &&
-        typeof window.openInterface === "function" && typeof window.addDialogInQueue === "function");
-    } catch (e) { return false; }
+      console.log("[nelacoste-mods] " + text);
+      const d = document.createElement("div");
+      d.style.cssText = "position:fixed;left:8px;top:8px;z-index:2147483647;padding:6px 10px;border-radius:6px;" +
+        "font:12px/1.3 Arial,sans-serif;color:#fff;background:" + color + ";pointer-events:none;max-width:60vw;white-space:pre-wrap";
+      d.textContent = "nelacoste-mods: " + text;
+      (document.body || document.documentElement).appendChild(d);
+      if (ms) setTimeout(() => d.remove(), ms);
+    } catch (e) {}
+  }
+
+  function missing() {
+    const m = [];
+    const t = window.__hassleTemplate;
+    if (!t) return ["window.__hassleTemplate (нет Hassle-шаблона в игре)"];
+    if (typeof t.loader !== "function") return ["__hassleTemplate.loader"];
+    let l = null;
+    try { l = t.loader(); } catch (e) { return ["loader() бросает: " + e.message]; }
+    if (!l) return ["loader() вернул пустоту"];
+    if (!l.mainMenu) m.push("loader.mainMenu");
+    if (typeof window.openInterface !== "function") m.push("window.openInterface");
+    if (typeof window.addDialogInQueue !== "function") m.push("window.addDialogInQueue");
+    return m;
   }
 
   function start() {
-    injectCss();
-    hudFactory().init(window.__hassleTemplate.loader());
+    try {
+      injectCss();
+      hudFactory().init(window.__hassleTemplate.loader());
+      note("загружен", "#2e7d32", 4000);
+    } catch (e) {
+      note("ошибка запуска: " + (e && e.message ? e.message : e), "#c62828", 15000);
+      console.error(e);
+    }
   }
 
-  if (ready()) start();
+  note("файл получен, жду игру…", "#1565c0", 3000);
+  if (!missing().length) start();
   else {
     let tries = 0;
     const iv = setInterval(() => {
-      if (ready()) { clearInterval(iv); start(); }
-      else if (++tries > 600) clearInterval(iv);
+      const m = missing();
+      if (!m.length) { clearInterval(iv); start(); }
+      else if (++tries > 300) {
+        clearInterval(iv);
+        note("не запустился, нет: " + m.join(", "), "#c62828", 20000);
+      }
     }, 100);
   }
 })();
