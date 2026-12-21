@@ -3077,6 +3077,54 @@
   const UI_FONT = 'GothamPro,"Open Sans",Arial,sans-serif';
 
 
+  const NOTIFY_TITLE = "NELACOSTE MODS";
+  const NOTIFY_BOTTOM = "2vh";   
+  const NOTIFY_RIGHT = "2vh";    
+  const NOTIFY_AVATAR = "Nelacoste-mods/img/avatar.png"; 
+  let notifyBox = null;
+  function notify(text, opts) {
+    opts = opts || {};
+    const ms = opts.ms || 4500;
+    const err = !!opts.error;
+    try {
+      console.log("[nelacoste-mods] " + text);
+      if (!notifyBox || !notifyBox.isConnected) {
+        notifyBox = document.createElement("div");
+        notifyBox.style.cssText = "position:fixed;right:" + NOTIFY_RIGHT + ";bottom:" + NOTIFY_BOTTOM + ";z-index:2147483647;width:40vh;pointer-events:none;";
+        document.body.appendChild(notifyBox);
+      }
+      while (notifyBox.children.length >= 4) notifyBox.firstChild.remove();
+      const c1 = err ? "#ff4d5a" : "#ff9a3c";
+      const c2 = err ? "#b8243a" : "#a84bff";
+      const mk = (css, txt) => { const e = document.createElement("div"); e.style.cssText = css; if (txt !== undefined) e.textContent = txt; return e; };
+      const it = mk("position:relative;box-sizing:border-box;width:100%;margin-top:1vh;padding:1.5vh 2vh 2.3vh 8.6vh;min-height:8vh;border-radius:2vh;color:#fff;font-family:" + UI_FONT + ";" +
+        "background:linear-gradient(135deg,rgba(255,140,50,.88),rgba(150,60,220,.92));" +
+        "box-shadow:0 .8vh 2.4vh rgba(0,0,0,.45),inset 0 0 0 .15vh rgba(255,255,255,.28);" +
+        "opacity:0;-webkit-transform:translateX(12vh);transform:translateX(12vh);transition:transform .4s ease,opacity .3s ease;");
+      if (err) it.style.background = "linear-gradient(135deg,rgba(235,70,80,.92),rgba(120,30,90,.94))";
+      const av = mk("position:absolute;left:1.5vh;top:50%;margin-top:-2.9vh;width:5.8vh;height:5.8vh;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.95);");
+      const inner = mk("position:absolute;left:.3vh;top:.3vh;right:.3vh;bottom:.3vh;border-radius:50%;overflow:hidden;text-align:center;line-height:5.2vh;" +
+        "background:linear-gradient(145deg," + c1 + "," + c2 + ");font-weight:900;font-style:italic;font-size:2.8vh;color:#fff;", err ? "!" : "N");
+      av.appendChild(inner);
+      const img = new Image();
+      img.onload = () => { inner.textContent = ""; img.style.cssText = "width:100%;height:100%;object-fit:cover;display:block"; inner.appendChild(img); };
+      img.src = NOTIFY_AVATAR;
+      const h = mk("font-size:1.2vh;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;color:rgba(255,255,255,.8);margin-bottom:.5vh;", opts.title || NOTIFY_TITLE);
+      const p = mk("font-size:1.75vh;font-weight:700;line-height:1.3;color:#fff;word-wrap:break-word;text-shadow:0 .1vh .3vh rgba(0,0,0,.35);", text);
+      const track = mk("position:absolute;left:8.6vh;right:2vh;bottom:1vh;height:.45vh;border-radius:1vh;background:rgba(255,255,255,.28);overflow:hidden;");
+      const bar = mk("width:100%;height:100%;border-radius:1vh;background:#fff;-webkit-transform-origin:left center;transform-origin:left center;transition:transform " + ms + "ms linear;");
+      track.appendChild(bar);
+      it.appendChild(av); it.appendChild(h); it.appendChild(p); it.appendChild(track);
+      notifyBox.appendChild(it);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        it.style.transform = "translateX(0)"; it.style.opacity = "1"; bar.style.transform = "scaleX(0)";
+      }));
+      setTimeout(() => {
+        it.style.transform = "translateX(12vh)"; it.style.opacity = "0";
+        setTimeout(() => it.remove(), 450);
+      }, ms);
+    } catch (e) {}
+  }
 
   // ---------- \u0437\u0430\u043c\u0435\u043d\u0430 Hassle-\u0437\u0430\u0433\u0440\u0443\u0437\u0447\u0438\u043a\u0430 ----------
   const memStore = {};
