@@ -51,3028 +51,874 @@
   notifications.show("info", "тест", "загружен");
 
   const USE_OLD_INTERFACE_STYLE = true;
-  const INTERFACE_CSS = "      #app .radmir-chat-input__input input {
-        color: #fff!important;
-      }
-
-      #app .radmir-chat-input__input-lang {
-        padding: 0 .463vh .3704vh;
-        color: #fff!important;
-        border-left: .18vh solid #cdcdcd;
-      }
-
-      #app .radmir-chat:before {
-        width: 70vw!important;
-        background: linear-gradient(148deg,#141414d1 10%,#14141400 50%)!important;
-      }
-
-      #app .radmir-chat-input__input {
-        border-radius: .8333vh;
-        background-color: var(--add-bg-2);
-        border: .18vh solid #cdcdcd;
-        padding: 0 .93vh!important;
-      }
-
-      #app .radmir-chat_inactive {
-        opacity: 1!important;
-      }
-
-      #app .container {
-        background: 0 0;
-        background-color: var(--add-bg);
-        border-radius: 0;
-      }
-
-      #app .window .modal-container-wrapper {
-        background: 0 0;
-        background-color: #000000d9;
-        border-radius: 0;
-        border: none;
-        box-shadow: none;
-        padding: 0;
-        transform: scale(.8);
-      }
-
-      #app .window .modal-container {
-        border: none;
-        padding: 0 0 2.22vh;
-        border-radius: 0;
-      }
-
-      #app .window .modal__title {
-        font-family: var(--font-famaly-all);
-        font-style: normal;
-        text-transform: none;
-        line-height: 2vh;
-        color: var(--add-text);
-        font-size: 2vh;
-        font-weight: 700;
-        background-color: #000;
-        padding: 1vh;
-      }
-
-      #app .window .window__subtitle {
-        font-family: var(--font-famaly-all);
-        margin: 0 2.96vh;
-      }
-
-      #app .window .scrollable-container__container {
-        mask-image: none!important;
-        width: auto;
-      }
-
-      #app .window .window__content-container {
-        min-width: 50vh;
-      }
-
-      #app .window .window__content {
-        min-width: initial!important;
-      }
-
-      #app .window[data-dialog-type="2"] .window__content-container {
-        background-color: #000;
-        border: .1852vh solid #fff;
-        border-radius: .7407vh;
-        margin: 1.5741vh;
-      }
-
-      #app .window .window-table__item {
-        background: 0 0;
-        border: 0!important;
-        border-radius: 0;
-        margin-top: 0;
-        height: 2.3148vh;
-        color: var(--color);
-        box-shadow: none;
-      }
-
-      #app .window[data-dialog-type="2"] .window-table__item {
-        margin-left: .463vh;
-        margin-right: .463vh;
-      }
-
-      #app .window[data-dialog-type="2"] .window-table__item:last-child {
-        margin-bottom: .463vh;
-      }
-
-      #app .window .window-table__item:hover {
-        background: #212121cc;
-      }
-
-      #app .window .window-table__item.selected {
-        background-color: #85171a!important;
-        color: #fff!important;
-      }
-
-      #app .window .window-table__col {
-        justify-content: flex-start;
-        padding: 0 0 0 .93vh;
-        font-weight: 500;
-      }
-
-      #app .window .window-table__item.selected p {
-        color: #fff!important;
-      }
-
-      #app .window .window__buttons {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transform: scale(1.2);
-        width: auto;
-      }
-
-      #app .fuel__row,#app .window .window__buttons .controls-button__container {
-        position: relative;
-      }
-
-      #app .window .window__buttons .controls-button {
-        position: absolute;
-        width: 100%;
-      }
-
-      #app .inventory-main__after,#app .inventory-main__before,#app .window .window__buttons .controls-button-shadow {
-        display: none;
-      }
-
-      #app .window .window__buttons .controls-button--text,#app .window .window__buttons .controls-button-background,#app .window .window__buttons .controls-button-icon {
-        opacity: 0!important;
-      }
-
-      #app .window .window__buttons .controls-button__container-text {
-        background: #000;
-        color: #fff;
-        border-radius: .9259vh;
-        padding: .1vh 1.4vh .2vh;
-        line-height: 2.31vh;
-        font-weight: 500;
-        font-size: 1.11vh;
-        font-family: var(--font-famaly-all);
-        border: .1852vh solid #fff;
-      }
-
-      #app .window .window__buttons .controls-button__container:hover .controls-button__container-text {
-        border: .1852vh solid #85171a;
-        transform: translate(.2778vh,-.2778vh);
-        background-color: #000!important;
-        color: #fff!important;
-        box-shadow: none;
-      }
-
-      #app .window .window__buttons .controls-button__container_disabled .controls-button__container-text {
-        opacity: .25;
-      }
-
-      #app .window .window-input,#app .window .window-input__text-wrapper,#app .window .window-text__item,#app .window .window__description,#app .window .window__paginate {
-        padding-left: 2.96vh;
-        padding-right: 2.96vh;
-      }
-
-      #app .window .input-field {
-        border-radius: 1.2vh;
-        background-color: #2a2a2a;
-        border: .1852vh solid #464646;
-        box-shadow: none;
-      }
-
-      #app .window .input-field_hoverable:hover {
-        background-color: #2a2a2a66;
-      }
-
-      #app .window .input-field_focused,#app .window .input-field_hoverable:hover.input-field_focused {
-        background-color: #000;
-        border: .1852vh solid #fff;
-      }
-
-      #app .window .input-field input,#app .window .input-field__placeholder {
-        font-family: var(--font-famaly-all);
-        font-weight: 500;
-      }
-
-      #app .window .input-field_focused .input-field__placeholder,#app .window .input-field_focused input,#app .window .input-field_hoverable:hover.input-field_focuse .input-field__placeholder,#app .window .input-field_hoverable:hover.input-field_focuse input {
-        color: #fff;
-      }
-
-      #app .inventory {
-        background: 0 0;
-        box-sizing: border-box;
-      }
-
-      #app .inventory__container {
-        justify-content: center;
-      }
-
-      #app .inventory-action__modal,#app .inventory-extra__container,#app .inventory-main {
-        background-image: radial-gradient(88.63% 124.53% at 37.23% 28.18%,#af713d 5.78%,#573647 44.33%,#332a46 65.83%);
-        padding: 2vh;
-        border-radius: 1vh;
-        border: none;
-      }
-
-      #app .inventory-extra__container {
-        background: #332a46;
-      }
-
-      #app .inventory-extra {
-        margin-bottom: 0;
-        margin-left: 1vh;
-      }
-
-      #app .inventory-container__box {
-        background-color: #0000004d;
-        border-radius: 1vh;
-      }
-
-      #app .inventory-container__slot {
-        background-color: #00000066;
-      }
-
-      #app .inventory-capacity {
-        background-color: #0000004d;
-      }
-
-      #app .black-market__button,#app .casino-rullet-confirm-bet__button,#app .inventory-action__item__icon,#app .inventory-capacity,#app .inventory-capacity__bar__fill,#app .inventory-container__slot,#app .inventory-container__slot:before,#app .inventory-wear__bar__fill,#app .trade-items-main__action,#app .trade-items-main__stop {
-        border-radius: 1vh;
-      }
-
-      #app .inventory-player {
-        border: none;
-      }
-
-      #app .inventory-action .inventory-item-value,#app .inventory-action .inventory-wear,#app .inventory-capacity {
-        box-sizing: border-box;
-      }
-
-      #app .inventory-action .inventory-wear {
-        height: 4vh;
-      }
-
-      #app .inventory-capacity__bar,#app .inventory-wear__bar {
-        background-color: #f4f1e133;
-        border-radius: 1vh;
-        position: relative;
-        bottom: -.5vh;
-      }
-
-      #app .inventory-extra__content {
-        padding-bottom: .833vw;
-      }
-
-      #app .inventory-container__slot:before {
-        background-image: linear-gradient(300deg,#ffc539cc,#ff7318cc);
-      }
-
-      #app .inventory-container__info__container {
-        border: none;
-        padding-top: .8vh;
-        border-radius: 1vh;
-        background-color: #00000099;
-      }
-
-      #app .inventory-action__modal {
-        background-image: none;
-        background-color: #00000099;
-      }
-
-      #app .inventory-item-value {
-        padding: 0 2vh;
-      }
-
-      #app .inventory-container__count,#app .inventory-container__slot-image {
-        z-index: 1;
-      }
-
-      .inventory-container__info__container-wrapper>div {
-        background-color: var(--bg-60);
-        border-radius: 1vh;
-        padding-top: .8vh;
-        border: none;
-      }
-
-      .inventory-container__info__container-wrapper .inventory-container__actions {
-        border-bottom-left-radius: 1vh;
-        border-bottom-right-radius: 1vh;
-        overflow: hidden;
-      }
-
-      #app .inventory-extra__container:not(:first-child) {
-        margin-left: 1vh;
-      }
-
-      #app .authorization,#app .authorization__gradient,#app .black-market,#app .death,#app .modal__cards-container[data-v-85eb9678]:before,#app .trade-items {
-        background: 0 0;
-      }
-
-      #app .trade-items__container {
-        margin-bottom: 5vh;
-      }
-
-      #app .trade-items-main__content {
-        background-image: radial-gradient(88.63% 124.53% at 37.23% 28.18%,#af713d 5.78%,#573647 44.33%,#332a46 65.83%);
-        padding: 2vh;
-        border-radius: 1vh;
-      }
-
-      #app .trade-items-main__content:nth-child(2) {
-        background: #332a46;
-      }
-
-      #app .quests-progress-info {
-        background: 0 0;
-        padding: 0;
-        top: auto;
-        right: auto;
-        bottom: 11vh;
-        left: 33vh;
-        height: 17.31vh;
-        width: 30vh;
-        align-items: center;
-      }
-
-      #app .quests-progress-info__before {
-        background-image: url(${window.yorenovSampHud.hud.bg_quest});
-        background-repeat: no-repeat;
-        background-size: contain;
-        opacity: 1;
-        width: 30vh;
-        height: 17.31vh;
-        top: -.2vh;
-      }
-
-      #app .quests-progress-info__content {
-        display: flex;
-        flex-direction: column-reverse;
-        align-items: flex-start;
-        justify-content: flex-end;
-        width: 100%;
-        height: 8.2vh;
-        padding-left: 9vh;
-        padding-top: 2vh;
-      }
-
-      #app .buy-car-number .columns>div:last-child .column-title>span:first-child,#app .modal__card-data[data-v-85eb9678] .text,#app .modal__card-image[data-v-85eb9678],#app .trade__button img {
-        display: none;
-      }
-
-      #app .quests-progress-info__text {
-        margin-top: .3vh;
-        padding-top: 0;
-        text-shadow: none;
-        display: none;
-      }
-
-      #app .quests-progress-info__title:before {
-        content: "Задание:";
-        padding-right: .463vh;
-      }
-
-      #app .quests-progress-info__progress,#app .quests-progress-info__text,#app .quests-progress-info__title-text,#app .quests-progress-info__title:before {
-        text-align: left;
-        color: #000;
-        font-family: var(--font-famaly-all);
-        font-weight: 500;
-        font-size: 1.2vh;
-        line-height: 130%;
-      }
-
-      #app .quests-progress-info__title-text,#app .quests-progress-info__title:before {
-        font-weight: 600;
-        font-size: 1.3vh;
-      }
-
-      #app .quests-progress-info__title {
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        margin-bottom: .3vh;
-      }
-
-      #app .quests-progress-info__progress {
-        text-shadow: none;
-      }
-
-      #app .trade__cards {
-        position: absolute;
-        top: -2vh;
-        right: -29.8vh;
-        width: 92vh;
-      }
-
-      #app .trade {
-        width: 32.28vh;
-        height: 40vh;
-        border-radius: 0;
-        background: #323232;
-        padding: .8vh;
-        min-height: 40vh;
-      }
-
-      #app .trade__title {
-        position: absolute;
-        width: 32.28vh;
-        text-align: center;
-        background: #0d99cc;
-        font-family: BankGothic;
-        font-style: normal;
-        font-weight: 400;
-        font-size: 2.0370vh;
-        line-height: 1.2963vh;
-        text-transform: lowercase;
-        padding: .8333vh 0;
-        top: 0;
-        left: 0;
-      }
-
-      #app .trade__attention,#app .trade__button .text,#app .trade__card-button .text {
-        font-size: 1.4815vh;
-        font-family: BankGothic;
-        font-style: normal;
-        transform: scale(1,1.5);
-      }
-
-      #app .modal__close[data-v-85eb9678],#app .trade__close {
-        z-index: 2;
-        top: .5vh;
-        right: 1vh;
-        background: url(${window.yorenovSampHud.hud.close_55ec58fa}) center;
-        width: 2vh;
-        height: 2vh;
-      }
-
-      #app .trade__attention {
-        background: 0 0;
-        line-height: 1.3889vh;
-        text-transform: lowercase;
-        padding: 0;
-        text-align: left;
-        color: #ebebeb;
-        text-shadow: .0926vh .1852vh 0 rgba(0,0,0,.25);
-        margin-top: 6vh;
-        border-radius: 0;
-      }
-
-      #app .trade__button-container {
-        position: absolute;
-        bottom: -3.8vh;
-        margin-top: 0;
-        width: 32.28vh;
-        left: 0;
-      }
-
-      #app .trade__button {
-        width: 32.28vh;
-        background: #0d99cc;
-        padding: 1vh 0;
-        height: auto;
-        border-radius: 0;
-      }
-
-      #app .trade__button .text,#app .trade__card-button .text {
-        line-height: 1.2963vh;
-        text-transform: uppercase;
-      }
-
-      #app .trade__button:hover {
-        box-shadow: none;
-        color: #f7c822;
-      }
-
-      #app .modal__cards[data-v-85eb9678] {
-        display: flex;
-        align-items: flex-start;
-        flex-direction: column;
-        margin-top: 2vh;
-        flex-wrap: nowrap;
-      }
-
-      #app .modal__card-data[data-v-85eb9678],#app .stall__goods-list__row .price {
-        margin-top: 0;
-      }
-
-      #app .modal__card[data-v-85eb9678] {
-        background: 0 0;
-        text-align: left;
-        border-radius: 0;
-        padding: .2vh 0;
-        height: 3vh;
-        width: 100%;
-      }
-
-      #app .modal__card[data-v-85eb9678]:hover {
-        box-shadow: none;
-        transform: scale3d(1,1,1);
-        background-color: var(--item-select-active);
-      }
-
-      #app .modal__card-data[data-v-85eb9678] .title:before {
-        content: "-";
-        margin-left: .5vh;
-        margin-right: .2vh;
-      }
-
-      #app .modal[data-v-85eb9678] {
-        border-radius: 0;
-        background-color: var(--add-bg);
-        padding: 0;
-      }
-
-      #app .modal__input[data-v-85eb9678] {
-        margin: 4vh 1.85vh 0;
-        border-radius: .9259vh;
-        background-color: #000;
-        border: .1852vh solid #fff;
-      }
-
-      #app .modal__input[data-v-85eb9678].error {
-        border: .1852vh solid red;
-      }
-
-      #app .modal__input[data-v-85eb9678] input {
-        line-height: 3vh;
-        font-weight: 500;
-        font-size: 1.11vh;
-      }
-
-      #app .modal__input[data-v-85eb9678] input::placeholder {
-        color: #949494;
-      }
-
-      #app .modal__input[data-v-85eb9678] svg {
-        margin-left: -.5741vh;
-      }
-
-      #app .modal__button[data-v-85eb9678] {
-        min-width: 1vh;
-        background-color: #000!important;
-        color: #fff!important;
-        border-radius: .9259vh;
-        padding: .1vh 1.4vh .2vh;
-        line-height: 2.5vh;
-        font-weight: 500;
-        font-size: 1.11vh;
-        text-transform: capitalize;
-        border: .1852vh solid #fff;
-        margin-top: 1vh 1.85vh 1.85vh;
-      }
-
-      #app .modal__button[data-v-85eb9678]:hover {
-        border: .1852vh solid #85171a;
-        transform: translate(.2778vh,-.2778vh);
-        background-color: #000!important;
-        color: #fff!important;
-        box-shadow: none;
-      }
-
-      #app .buy-car-number .number-types,#app .modal__card-data[data-v-85eb9678] .title {
-        display: flex;
-        flex-direction: row;
-      }
-
-      #app .modal__title[data-v-85eb9678] {
-        background-color: var(--add-bg-2);
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        text-indent: .7407vh;
-        padding: .4vh 0 .4vh 1.85vh;
-      }
-
-      #app .modal__cards-container[data-v-85eb9678] {
-        padding: 2vh 1.85vh 1.85vh;
-      }
-
-      #app .modal__close[data-v-85eb9678] {
-        z-index: 7;
-      }
-
-      #app .trade__card-image img {
-        width: 15vh;
-      }
-
-      #app .trade__card-image {
-        background: 0 0;
-        width: auto!important;
-        border: .2778vh solid #0d99cc;
-        height: auto;
-        margin: -1.5vh 0 0;
-      }
-
-      #app .trade__card.trade__card_player .trade__card-image {
-        margin-top: 2vh;
-      }
-
-      #app .trade__card.you .trade__card-values {
-        margin-bottom: 7vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-      }
-
-      #app .trade__card {
-        background: #323232;
-        border-radius: 0;
-        padding: 0;
-        height: 40vh;
-      }
-
-      #app .trade__card-button .text,#app .trade__card-button.wait,#app .trade__card-name,#app .trade__card-text,#app .trade__card-value,#app .trade__card_player .trade__card-button {
-        font-family: BankGothic;
-        font-size: 1.4815vh!important;
-        font-weight: 400!important;
-        line-height: 1.3889vh;
-        text-transform: lowercase;
-        transform: scale(1,1.5);
-        color: #ebebeb;
-        text-shadow: .0926vh .1852vh 0 rgb(0 0 0 / 25%);
-      }
-
-      #app .trade__card.you .trade__card-text {
-        margin-bottom: -9vh;
-      }
-
-      #app .trade__card-values>div,#app .trade__card.you>div:nth-child(2) {
-        margin: 0!important;
-      }
-
-      #app .trade__card-values>div:first-child {
-        margin-bottom: 2vh!important;
-      }
-
-      #app .trade__card-name {
-        margin-top: -4vh;
-      }
-
-      #app .trade__card-data .data {
-        margin-top: 3vh;
-        padding: 0 1.5vh;
-      }
-
-      #app .trade__card-value {
-        margin-bottom: 3vh;
-        margin-top: 0;
-      }
-
-      #app .trade__card-value .title,#app .trade__card-value .value {
-        margin: 0;
-      }
-
-      #app .trade__card-value.redo img {
-        width: 2.1vh;
-      }
-
-      #app .trade__card.you:before {
-        content: "Ваша сторона";
-        left: 0;
-      }
-
-      #app .trade__card.trade__card_player:before {
-        content: "Другая сторона";
-        right: 0;
-      }
-
-      #app .trade__card.trade__card_player:before,#app .trade__card.you:before {
-        position: relative;
-        width: 28.89vh;
-        text-align: center;
-        background: #0d99cc;
-        font-family: BankGothic;
-        font-style: normal;
-        font-weight: 400;
-        color: #fff;
-        font-size: 2.0370vh;
-        line-height: 1.2963vh;
-        text-transform: lowercase;
-        padding: .8333vh 0 .8333vh 5vh;
-        display: flex;
-        justify-content: center;
-        top: 0;
-      }
-
-      #app .cars-shop__cars-list .item.type-1,#app .cars-shop__cars-list .item.type-2 {
-        padding-top: 2.31vh;
-        margin-top: 0!important;
-      }
-
-      #app .trade__card-image.player1:hover {
-        background: #0d99cc;
-      }
-
-      #app .trade__card-value .value svg {
-        margin-top: .5vh;
-      }
-
-      #app .trade__card.you .trade__card-button {
-        width: 28.89vh;
-        border-radius: 0;
-        padding-left: 1.67vh;
-        padding-right: 1.67vh;
-        height: 3.4vh;
-        overflow: visible;
-      }
-
-      body #app .trade__card.you .trade__card-button:hover {
-        background-color: #9f56d8!important;
-      }
-
-      #app .dice-game__player-card img:first-child,#app .trade__card.you .trade__card-button::after {
-        opacity: 0;
-      }
-
-      #app .trade__card-button.wait,#app .trade__card_player .trade__card-button {
-        width: 28.89vh;
-        border-radius: 0;
-        margin-bottom: -3.2vh;
-        padding-left: 1.67vh;
-        padding-right: 1.67vh;
-        height: 2.35vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      #app .trade__card_player .trade__card-button {
-        background: #32c131;
-      }
-
-      #app .trade__card-button.wait {
-        background: #e23924!important;
-      }
-
-      #app .trade__card-button.wait:before {
-        content: "Статус:";
-        margin-right: .9259vh;
-      }
-
-      #app .trade__card-button.no-ready::after,#app .trade__card-button.ready::after {
-        content: "";
-        position: absolute;
-        bottom: -3.8vh;
-        left: 0;
-        width: 28.89vh;
-        height: 3.5vh;
-        z-index: -2;
-        border-radius: 0;
-        opacity: 1!important;
-      }
-
-      #app .trade__card-button.ready::after {
-        background: #e23924;
-      }
-
-      #app .trade__card-button.no-ready::after {
-        background: #32c131;
-      }
-
-      #app .manage-card__stat,#app .manage__close,#app .manage__modal-close,#app .manage__modal-item,#app .st-card__close,#app .trade-skin__bg {
-        filter: grayscale(1);
-      }
-
-      #app .trade-skin__buttons .button--main {
-        background-color: var(--color);
-        color: var(--bg);
-      }
-
-      #app .music_with-hover .music-modal__button:hover,#app .trade-skin__buttons .button--main:hover {
-        box-shadow: 0 1.11vh 2.04vh var(--color-30);
-      }
-
-      #app .buy-car-number {
-        background: 0 0;
-        background-color: var(--add-bg);
-        border-radius: 0;
-        padding: 0;
-        width: 92vh;
-        height: 60vh;
-      }
-
-      #app .fuel__close .controls-button:hover,#app .fuel__container {
-        background-color: var(--add-bg);
-      }
-
-      #app .buy-car-number .title {
-        text-align: left;
-        font-size: 2.3148vh!important;
-        font-weight: 700!important;
-        background-color: var(--add-bg-2)!important;
-        padding: .8333vh 0 .8333vh .8333vh!important;
-        color: #ffc600;
-      }
-
-      #app .buy-car-number .close-button {
-        top: .3vh;
-        right: 1vh;
-      }
-
-      #app .buy-car-number .columns {
-        display: flex;
-        align-items: flex-start;
-        flex-direction: row;
-        padding: 2vh;
-        margin-top: 0;
-      }
-
-      #app .buy-car-number .column-title {
-        margin-bottom: 2vh;
-        font-family: var(--font-famaly-all);
-        font-style: normal;
-        font-weight: 400;
-        font-size: 1.8519vh;
-        line-height: 2.3889vh;
-        letter-spacing: -.02em;
-        text-indent: .5556vh;
-        text-transform: lowercase;
-      }
-
-      #app .cars-shop,#app .fuel,#app .info-card__head-data .title {
-        font-family: BankGothic;
-        font-style: normal;
-      }
-
-      #app .buy-car-number .columns>div:first-child {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      #app .buy-car-number .columns>div:first-child .column-title:before {
-        content: "Для начала выберите";
-        text-transform: initial;
-        text-indent: 0;
-      }
-
-      #app .buy-car-number .columns>div:first-child .column-title:after {
-        content: ":";
-        text-transform: initial;
-        text-indent: .1852vh;
-      }
-
-      #app .buy-car-number .number-types button {
-        width: 10vh;
-        height: 3vh;
-        border-radius: 0;
-        background: rgb(255 255 255 / 10%);
-        color: #fff;
-      }
-
-      #app .buy-car-number .number-types button.active {
-        background: rgb(0 128 0 / 40%);
-      }
-
-      #app .buy-car-number .columns>div:last-child .column-title:before {
-        content: "А теперь введите номер, который вы хотите установить на свой личный ТС";
-        text-transform: initial;
-        text-indent: 0;
-      }
-
-      #app .buy-car-number .columns>div:last-child {
-        width: 49vh;
-        margin-left: 0;
-      }
-
-      #app .buy-car-number .available-symbols,#app .buy-car-number .number-format {
-        color: #ffffffb3;
-        animation: .3s infinite paused blink1;
-      }
-
-      #app .buy-car-number .available-symbols,#app .stall__good-data .data>div {
-        margin-top: 1vh;
-      }
-
-      @keyframes blink1 {
-        0% {
-          color: #ffffffb3;
-        }
-
-        50% {
-          color: #fff;
-        }
-
-        to {
-          color: #4e4e4e;
-        }
-      }
-
-      #app .fuel {
-        display: flex;
-        justify-content: flex-end;
-        align-items: center;
-        margin-left: -10vh;
-        font-weight: 400;
-      }
-
-      #app .fuel__container {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin: 0;
-        border-radius: 0;
-        padding: 0 2vh 3vh;
-        width: 42vh;
-      }
-
-      #app .fuel-classification>div:first-child .fuel-classification__subtitle,#app .fuel-classification__column-before,#app .fuel-classification__column.fuel-classification__column_electro.fuel-classification__column_disabled,#app .fuel-classification__marker,#app .fuel-classification__title,#app .fuel-tank__fill--after,#app .fuel-tank__fill--before,#app .fuel-volume-bar,#app .fuel-volume__icon,#app .fuel__close .controls-button--text,#app .fuel__close .controls-close--text,#app .fuel__container-before,#app .fuel__content>div:nth-child(3) .fuel__subtitle {
-        display: none;
-      }
-
-      #app .fuel__content {
-        width: 100%;
-      }
-
-      #app .fuel__close {
-        justify-content: center;
-        transition: .25s;
-        left: auto!important;
-        right: -1.3vh;
-        top: .5vh!important;
-        display: flex;
-        transform: scale(1.5);
-        align-items: center;
-      }
-
-      #app .fuel__close .controls-button {
-        background: #00447c96;
-        height: auto;
-      }
-
-      #app .fuel__close .controls-button:before {
-        content: "";
-        background: url(${window.yorenovSampHud.hud.close_55ec58fa}) center no-repeat;
-        width: 1.8519vh;
-        height: 1.8519vh;
-      }
-
-      #app .fuel__title {
-        border: 0;
-        left: -2vh;
-        top: 0;
-        text-indent: .5vh;
-        text-align: left;
-        background: #018affb0;
-        color: #fff;
-        font-size: 2.0370vh;
-        line-height: 1.2963vh;
-        text-transform: lowercase;
-        padding: .8333vh 0 .8333vh 1vh;
-        position: relative;
-        width: 42vh;
-      }
-
-      #app .fuel-volume__text {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 100%;
-      }
-
-      #app .fuel-classification__subtitle {
-        color: transparent;
-        font-size: 0;
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin-left: -2vh;
-      }
-
-      #app .fuel-classification>div:nth-child(2) .fuel-classification__subtitle:before,#app .fuel-tank__volume,#app .fuel-volume__text>div:last-child,#app .fuel-volume__value_active {
-        font-size: 2.5vh;
-        font-style: normal;
-        color: #e2bd63;
-        text-shadow: .0926vh .1852vh 0 rgba(0,0,0,.25);
-        border-radius: 0;
-        box-shadow: none;
-        text-shadow: .463vh .463vh 0 rgb(0 0 0 / 25%);
-        letter-spacing: .463vh;
-      }
-
-      #app .fuel-volume__value_active {
-        display: flex;
-      }
-
-      #app .fuel-volume__value_active:before {
-        content: "В баке:";
-        padding-right: 1vh;
-        text-transform: initial;
-        letter-spacing: normal;
-        color: #ebebeb;
-      }
-
-      #app .fuel-volume__text>div:last-child {
-        color: rgb(235 235 235 / 60%);
-      }
-
-      #app .fuel-classification {
-        flex-direction: column-reverse;
-      }
-
-      #app .fuel-classification>div:nth-child(2) .fuel-classification__subtitle:before {
-        content: "Заправка на:";
-        letter-spacing: normal!important;
-        color: #ebebeb!important;
-      }
-
-      #app .fuel-classification>div:nth-child(2)>div:last-child {
-        height: 2vh;
-      }
-
-      #app .fuel-classification__tank {
-        transform: rotate(90deg);
-        width: 3vh;
-        position: relative;
-        margin: 0;
-        top: 2.54vh;
-        left: 27.7vh;
-      }
-
-      #app .fuel__tank-empty {
-        width: 100%;
-        transform: rotate(-90deg);
-        top: -.8vh;
-        left: -4.55vh;
-        position: relative;
-        background: 0 0;
-      }
-
-      #app .fuel-tank {
-        height: 36.7vh;
-        background: rgb(255 255 255 / 50%);
-        overflow: visible;
-        width: 1vh;
-        margin-top: -7vh;
-      }
-
-      #app .fuel-tank__fill:before {
-        content: '';
-        background: #fff;
-        box-shadow: 0 0 .9259vh 0 #000;
-        border-radius: 2vh;
-        margin: -1vh;
-        display: flex;
-        width: 1.5vh;
-        height: .8vh;
-      }
-
-      #app .fuel-tank__volume {
-        transform: rotate(-90deg);
-        left: -3.7vh;
-        top: -14.5vh;
-        justify-content: flex-end;
-        font-weight: 400!important;
-        color: #529541;
-        font-size: 2.8vh;
-      }
-
-      #app .fuel-tank__fill {
-        background: rgba(255,121,0,.5);
-      }
-
-      #app .fuel-classification__content {
-        height: auto;
-        position: absolute;
-        top: 9.5vh;
-        left: -2vh;
-        margin-top: 0;
-      }
-
-      #app .fuel-classification__column {
-        margin-right: .7vh;
-        width: 10vh;
-        height: 5vh;
-        border: 0;
-        border-top: .5556vh solid transparent;
-        background-color: var(--add-bg);
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        transition: .25s;
-      }
-
-      #app .fuel-classification__column:last-child,#app .registration-personalization-item:nth-child(4n) {
-        margin-right: 0;
-      }
-
-      #app .fuel-classification__number {
-        margin: 0 .6vh .6vh 0;
-        font-size: 4vh;
-        font-weight: 400;
-        color: #fff;
-        text-shadow: .463vh .463vh 0 rgb(0 0 0 / 25%);
-      }
-
-      .report-appeal__list,.report-popularity__list {
-        margin-left: 1vh;
-        margin-right: 1vh;
-      }
-
-      #app .fuel-classification__column:hover .fuel-classification__number,#app .fuel-classification__column:hover .fuel-classification__title,.report-button:hover .repot-button-title {
-        color: #ffb200;
-      }
-
-      #app .fuel-classification__column.fuel-classification__column_active {
-        border-top: .5556vh solid #ff7900;
-        background: rgb(0 28 0 / 70%);
-      }
-
-      #app .fuel-classification__column.fuel-classification__column_electro.fuel-classification__column_electro-active {
-        border-top: .5556vh solid #ff7900;
-        background: rgb(0 28 0 / 70%)!important;
-      }
-
-      #app .fuel-button {
-        color: var(--add-text)!important;
-        background-color: var(--add-bg)!important;
-        padding: .4vh 0;
-        text-transform: capitalize;
-        line-height: 2.96vh;
-        opacity: 1;
-        position: absolute;
-        bottom: -15vh;
-        font-weight: 400;
-        font-size: 2vh;
-        left: -2vh;
-        width: 42vh;
-        letter-spacing: normal;
-      }
-
-      #app .fuel-button__icon {
-        width: 2.5vh;
-        margin-left: 1vh;
-        margin-top: 0;
-      }
-
-      #app .fuel-button:hover {
-        color: #ffb200!important;
-        opacity: 1;
-      }
-
-      #app .fuel-message {
-        bottom: 5vh;
-        width: 42vh;
-        margin-left: 2vh;
-      }
-
-      #app .fuel-message .fuel__subtitle {
-        font-style: normal;
-      }
-
-      #app .fuel-classification__icon--electro {
-        margin-bottom: 0;
-      }
-
-      #app .fuel-classification__column.fuel-classification__column_electro {
-        width: 42vh;
-      }
-
-      #app .fuel-classification__column.fuel-classification__column_electro .fuel-classification__title {
-        display: block;
-        transform: rotate(0);
-        font-size: 4vh;
-        font-weight: 400;
-        color: #fff;
-        text-shadow: .463vh .463vh 0 rgb(0 0 0 / 25%);
-        margin: 0 .6vh 0 0;
-      }
-
-      #app .fuel-tank__battery {
-        background: 0 0;
-        mask: none;
-        overflow: visible;
-      }
-
-      #app .manage__container,#app .manage__modal,#app .st-card__container,#app .stall__container {
-        border-radius: .7407vh;
-        background: 0 0;
-        background-color: var(--all-bg5);
-      }
-
-      #app .manage__modal-item:hover {
-        filter: brightness(1);
-        background-color: #303030;
-        box-shadow: 0 1.11vh 2.04vh var(--color-30);
-      }
-
-      #app .manage-item__image,#app .manage-row__text,#app .st-card__item-image {
-        filter: grayscale(1) brightness(3);
-      }
-
-      #app .manage-card,#app .manage-item,#app .manage-row,#app .manage__banner,#app .st-card__item {
-        background: 0 0;
-        background-color: #ffffff40;
-      }
-
-      #app .manage-item:hover,#app .st-card__item:hover,#app .stall__goods {
-        background-color: #ffffff40;
-      }
-
-      #app .manage-card__text,#app .manage__banner-text,#app .manage__banner-title,#app .manage__modal-item .text,#app .stall__back,#app .stall__good-data .data .amount,#app .stall__good-data .data .name,#app .stall__good-data .data .seller {
-        color: var(--color);
-      }
-
-      #app .manage-row.owner {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-      }
-
-      #app .manage__modal button,#app .stall__button {
-        background: #fff;
-        color: #000;
-      }
-
-      #app .manage__modal button:hover {
-        box-shadow: 0 0 1.8519vh #ffffff40!important;
-      }
-
-      #app .stall__head {
-        filter: grayscale(1) brightness(1.5);
-      }
-
-      #app .stall__goods-list__col {
-        transform: scale(1.5);
-        margin-left: 6vh;
-      }
-
-      #app .stall__goods-list__row {
-        margin-top: 4vh;
-      }
-
-      #app .stall__goods-list__row:first-child {
-        margin: 0;
-      }
-
-      #app .stall__goods-list__col:first-child {
-        margin-left: 0;
-      }
-
-      #app .stall__back img {
-        filter: invert(1);
-      }
-
-      #app .stall__goods-container {
-        margin: 0;
-        height: 25vh;
-      }
-
-      #app .stall__goods-list {
-        padding: 4.17vh 0 2.3vh;
-      }
-
-      #app .info-card {
-        background: rgba(0,0,0,.6);
-        border-radius: 0;
-        width: 41.4815vh;
-        height: 22.2222vh;
-      }
-
-      #app .info-card .info-card__head {
-        background: 0 0;
-        height: 100%;
-        margin-top: .4vh;
-      }
-
-      #app .info-card__head img.icon {
-        top: 13vh!important;
-        opacity: .5;
-      }
-
-      #app .info-card__head-data {
-        position: absolute;
-        top: 0;
-        left: 0;
-        height: 100%;
-        margin: 0;
-      }
-
-      #app .info-card .biz,#app .info-card .house {
-        height: 100%;
-        margin: 0;
-      }
-
-      #app .info-card__head-data .title {
-        font-size: 1.4815vh;
-        line-height: 1.2963vh;
-        font-weight: 400;
-        text-transform: lowercase;
-        background: rgb(13 153 204 / 90%);
-        transform: scale(1,1.5);
-        width: 42vh;
-        padding: .2vh 0 .2vh 1vh;
-      }
-
-      #app .info-card .biz .text,#app .info-card .house .text,#app .info-card__data-row>div,#app .info-card__head-data .status {
-        background: 0 0;
-        font-family: BankGothic;
-        font-style: normal;
-        font-size: 2.0370vh;
-        line-height: 1.3889vh;
-        text-transform: lowercase;
-        font-weight: 400;
-        text-align: left;
-        color: #ebebeb;
-        text-shadow: .0926vh .1852vh 0 rgba(0,0,0,.25);
-        border-radius: 0;
-        box-shadow: none;
-      }
-
-      #app .info-card .biz .text,#app .info-card .house .text,#app .info-card__head-data .status {
-        margin-left: 1.9vh;
-        position: absolute;
-        bottom: 3vh;
-      }
-
-      #app .info-card .info-card__data {
-        background: 0 0;
-        padding: 4vh 0 0;
-        height: 100%;
-        bottom: 0;
-        display: flex;
-        align-items: flex-start;
-        justify-content: flex-start;
-      }
-
-      #app .info-card__data-row {
-        width: 100%;
-        display: flex;
-        flex-direction: column-reverse;
-        align-items: center;
-      }
-
-      #app .info-card .info-card__data-row .title {
-        color: #e2bd63;
-        font-size: 2.3148vh;
-      }
-
-      #app .info-card__data-row>div {
-        margin-bottom: .3704vh;
-        display: flex;
-      }
-
-      #app .info-card .info-card__data-row .text::after {
-        content: ':';
-        margin-right: 1vh;
-      }
-
-      #app .info-card .params {
-        margin-left: 1.9vh;
-        margin-top: 2vh;
-      }
-
-      #app .info-card .params .info-card__data-row {
-        flex-direction: row-reverse;
-        justify-content: flex-end;
-        margin-top: 0;
-      }
-
-      #app .info-card .params .info-card__data-row .title {
-        margin-top: .6481vh;
-      }
-
-      #app .info-card__head-data .status:before {
-        content: "Статус:";
-        margin-right: 1vh;
-        color: #ebebeb;
-      }
-
-      #app .info-card .biz .text>span {
-        color: #ebebeb!important;
-      }
-
-      #app .info-card .house .text>span {
-        margin-top: .7vh;
-      }
-
-      #app .info-card__head-data .status {
-        color: #529541;
-        display: flex;
-      }
-
-      #app .info-card__head-data .status.closed {
-        color: #e23924;
-      }
-
-      #app .info-card .params>div:last-child .title {
-        color: #529541;
-      }
-
-      .capture.iface-centered {
-        justify-content: flex-start;
-      }
-
-      #app .capture-table {
-        bottom: 27vh;
-        left: 4vh;
-        background: 0 0;
-        background-color: #00000080;
-        border-radius: 0;
-        align-items: flex-start;
-        flex-direction: column;
-        padding: 3.4vh 2vh 1vh;
-      }
-
-      #app .capture-table__col .name,#app .capture-table__col-kills,#app .capture-table__timer {
-        text-shadow: 0 -.1852vh 0 #000,0 -.1852vh 0 #000,0 .1852vh 0 #000,0 .1852vh 0 #000,-.1852vh 0 0 #000,.1852vh 0 0 #000,-.1852vh 0 0 #000,.1852vh 0 0 #000,-.0926vh -.1852vh 0 #000,.0926vh -.1852vh 0 #000,-.0926vh .1852vh 0 #000,.0926vh .1852vh 0 #000,-.1852vh -.0926vh 0 #000,.1852vh -.0926vh 0 #000,-.1852vh .0926vh 0 #000,.1852vh .0926vh 0 #000,-.1852vh -.1852vh 0 #000,.1852vh -.1852vh 0 #000,-.1852vh .1852vh 0 #000,.1852vh .1852vh 0 #000,-.1852vh -.1852vh 0 #000,.1852vh -.1852vh 0 #000,-.1852vh .1852vh 0 #000,.1852vh .1852vh 0 #000;
-      }
-
-      .capture-table__col {
-        flex-direction: row-reverse;
-      }
-
-      .capture-table__col-kills {
-        font-style: normal!important;
-        color: red!important;
-        font-size: 2.4vh!important;
-        width: auto!important;
-        height: auto!important;
-      }
-
-      .capture-table__col .name,.capture-table__timer {
-        font-style: normal!important;
-        font-size: 2vh!important;
-        font-weight: 800!important;
-      }
-
-      .capture-table__col .name {
-        color: #dcdddf!important;
-      }
-
-      .capture-table__timer {
-        position: absolute;
-        bottom: 6vh;
-        left: 2.7vh;
-        color: #09bb09!important;
-      }
-
-      .capture-table__timer:before {
-        content: "Время:";
-        margin-right: .8333vh;
-      }
-
-      #app .cars-shop {
-        text-transform: lowercase;
-        text-shadow: .463vh .463vh 0 rgb(0 0 0 / 25%);
-      }
-
-      #app .cars-shop__close {
-        background: rgba(226,57,36,.5);
-        border-radius: 0;
-        left: auto;
-        right: 2vw;
-      }
-
-      #app .cars-shop__help,#app .cars-shop__info {
-        right: 4vh;
-        background: rgba(0,0,0,.5);
-        border-radius: 0;
-      }
-
-      #app .cars-shop__help {
-        bottom: 4vh;
-        height: 13vh;
-        align-items: flex-start;
-      }
-
-      #app .cars-shop__info {
-        top: 27vh;
-        left: auto;
-      }
-
-      #app .cars-shop__bank {
-        top: auto;
-        bottom: 0;
-        right: auto;
-        font-size: 2.6vh;
-        line-height: 2.3vh;
-        font-weight: 500;
-        background: rgba(0,0,0,.5);
-        padding: 1vh 2vh 1vh 1vh;
-        color: #ebebeb;
-        text-shadow: none;
-      }
-
-      #app .cars-shop__cars {
-        background: 0 0;
-        margin: 0;
-        width: 54vh;
-        bottom: -13vh;
-        left: 53%;
-        transform: translateX(-50%) rotateZ(-90deg);
-      }
-
-      #app .cars-shop__cars-list .item .item-logo img,#app .cars-shop__help--arrow,#app .cars-shop__info-model .data-meta,#app .cars-shop__info-model .logo {
-        display: none;
-      }
-
-      #app .cars-shop__cars-list {
-        margin-top: 0;
-        margin-right: 0;
-        height: 36vh;
-        width: 5vh;
-      }
-
-      #app .cars-shop__cars-list .item {
-        width: 100vh;
-        pointer-events: none;
-      }
-
-      #app .cars-shop__cars-list .item.type-2 {
-        pointer-events: auto;
-      }
-
-      #app .cars-shop__cars-list .item.type-1,#app .cars-shop__cars-list .item.type-2 {
-        filter: none;
-        font-size: 2.96vh;
-        color: #fff;
-      }
-
-      #app .cars-shop__cars-list .item .text,#app .cars-shop__help--button {
-        color: transparent;
-        text-shadow: none;
-      }
-
-      #app .cars-shop__cars-list>div:nth-child(2).type-2 {
-        padding: 3.5vh 0;
-      }
-
-      #app .cars-shop__cars:after,#app .cars-shop__cars:before {
-        position: absolute;
-        top: 7.6vh;
-        z-index: -11;
-      }
-
-      #app .cars-shop__cars:after,#app .cars-shop__cars:before,#app .cars-shop__help--button:after,#app .cars-shop__help--button:before {
-        content: "";
-        transform: rotate(90deg);
-        width: 5.5vh;
-        height: 4.5vh;
-        background: url(${window.yorenovSampHud.hud.arrow_cars_shop}) center/cover no-repeat;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-
-      #app .cars-shop__cars:after {
-        top: 18.2vh;
-        transform: rotate(-90deg);
-      }
-
-      #app .cars-shop__help--button {
-        position: absolute;
-        bottom: 2.8vh;
-        right: 5vh;
-        display: flex;
-        width: auto;
-        height: auto;
-        background: 0 0;
-      }
-
-      #app .cars-shop__help--button:before {
-        height: 5.5vh;
-        transform: rotate(0);
-        margin-right: 1.5vh;
-      }
-
-      #app .cars-shop__help .text {
-        margin: 0;
-        background: rgb(13 153 204 / 90%);
-        padding: 0 2vh;
-        text-shadow: none;
-      }
-
-      #app .cars-shop__help--button:after {
-        height: 5.5vh;
-        transform: rotate(180deg);
-      }
-
-      #app .cars-shop__bank img {
-        margin: 0 0 .5vh .93vh;
-        width: 1.3vh;
-      }
-
-      #app .cars-shop__info-model .data-name:before {
-        content: "Название:";
-      }
-
-      #app .cars-shop__info-model .data-name {
-        font-weight: 400;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      #app .cars-shop__info-buttons .button,#app .cars-shop__info:before {
-        font-size: 2.6vh;
-        line-height: 2.3vh;
-        font-weight: 500;
-        color: #ebebeb;
-        text-shadow: none;
-      }
-
-      #app .cars-shop__info-buttons .button img,#app .cars-shop__result-buttons>div>img,#app .cars-shop__result-data .position-name,#app .cars-shop__result-data .positions>div:first-child,#app .dice-game__money img:first-child,#app .dice-game__result-roll .roll-img,#app .dice-game__result-roll .text {
-        display: none;
-      }
-
-      #app .cars-shop__info:before {
-        content: "vehicle";
-        width: 41vh;
-        background: rgb(13 153 204 / 90%);
-        padding: 0 0 .2vh 2vh;
-        position: absolute;
-        left: 0;
-        top: 0;
-        text-indent: 2vh;
-      }
-
-      #app .cars-shop__info-model {
-        justify-content: center;
-      }
-
-      #app .cars-shop__info-model .data {
-        margin-left: 0;
-      }
-
-      #app .cars-shop__info--text {
-        font-size: 2.96vh;
-        line-height: 2.87vh;
-        width: 96%;
-        text-align: center;
-        margin-left: .8vh;
-      }
-
-      #app .cars-shop__info-colors {
-        justify-content: center;
-        margin-top: 2.3vh;
-      }
-
-      #app .admin-bottom__tabs .tab,#app .admin-menu__item,#app .cars-shop__info-colors .color,#app .cars-shop__info-colors .color-bl {
-        border-radius: 0;
-      }
-
-      #app .cars-shop__info-buttons .button {
-        border-radius: 0;
-        width: 50%;
-        background: rgba(0,0,0,.5);
-        padding: 0 0 .2vh;
-        height: 3.5vh;
-      }
-
-      #app .cars-shop__info-buttons .button:hover {
-        box-shadow: none;
-        color: #f7c822;
-      }
-
-      #app .cars-shop__info-buttons .button:last-child:before {
-        content: "Тест-Драйв";
-      }
-
-      #app .cars-shop__info-buttons {
-        position: absolute;
-        width: 40.85vh;
-        left: 0;
-        bottom: -4.5vh;
-      }
-
-      #app .cars-shop__result {
-        background: 0 0;
-        font-family: GothamPro;
-        text-transform: initial;
-        font-weight: 700;
-        text-shadow: none;
-      }
-
-      #app .cars-shop__result-data {
-        background: 0 0;
-        background-color: var(--add-bg);
-        filter: none;
-        padding: 5vh 2vh 6vh;
-        height: auto!important;
-        position: relative;
-      }
-
-      #app .cars-shop__result-data .title {
-        position: absolute;
-        top: 0;
-        left: 0;
-        text-indent: .8vh;
-        font-size: 1.5vh;
-        background-color: var(--add-bg-2);
-        padding: .8333vh 0 .8333vh .8333vh;
-        color: transparent;
-        width: 36.11vh;
-        text-align: left;
-        height: 3.2vh;
-      }
-
-      #app .cars-shop__result-data .positions:before,#app .cars-shop__result-data .positions>div:last-child:before {
-        content: "Вы действительно хотите купить этот транспорт?";
-        font-size: 1.2vh;
-        line-height: 100%;
-        color: #fff;
-        margin-bottom: .5vh;
-      }
-
-      #app .cars-shop__result-data .position:last-child {
-        margin-top: 0;
-        display: flex;
-        justify-content: flex-start;
-      }
-
-      #app .cars-shop__result-data .positions>div:last-child:before {
-        content: "Его цена составляет:";
-        margin-bottom: 0;
-        margin-right: .5vh;
-      }
-
-      #app .cars-shop__result-data .position-value {
-        font-size: 1.2vh;
-        line-height: 100%;
-        text-indent: .5vh;
-      }
-
-      #app .cars-shop__result-buttons {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-top: -4vh;
-      }
-
-      #app .cars-shop__result-buttons>div {
-        box-shadow: none!important;
-        color: #fff!important;
-        background: #000!important;
-        border: .1852vh solid #fff;
-        opacity: 1!important;
-        margin-top: 0;
-        padding: .5vh 1vh;
-        height: auto;
-        font-size: 1.3vh;
-        border-radius: 1vh;
-      }
-
-      #app .cars-shop__result-button.buy {
-        margin-right: .5vh;
-      }
-
-      #app .cars-shop__result-buttons>div:hover {
-        border: .1852vh solid #85171a;
-      }
-
-      #app .cars-shop__result-data .title:before {
-        content: "Автосалон";
-        color: #ffc600;
-      }
-
-      #app .cars-shop__result-data.long {
-        background-image: none;
-      }
-
-      #app .dice-game.dice-window {
-        border-radius: 0;
-        background: #121112;
-        padding: 3.33vh 2.69vh 2vh;
-        width: 70vh;
-      }
-
-      #app .dice-game.dice-window:before {
-        content: "";
-        position: absolute;
-        width: 68vh;
-        height: 100%;
-        bottom: 1vh;
-        left: 1vh;
-        border: .1852vh solid #ffffff2b;
-      }
-
-      #app .dice__title {
-        position: absolute;
-        top: .93vh;
-        margin-left: 1.2vh;
-      }
-
-      #app .dice {
-        font-family: BankGothic;
-        font-style: normal;
-      }
-
-      #app .dice__close {
-        top: .5vh;
-      }
-
-      #app .dice-game__result {
-        width: 29vh;
-        border: .1852vh solid #ffffff2b;
-        margin-top: 2vh;
-        align-items: flex-end;
-        padding: .5vh;
-        height: 20vh;
-      }
-
-      #app .dice-game__result-roll .roll {
-        width: 28vh;
-        height: 3vh;
-        background: green;
-        display: flex;
-        flex-direction: row;
-        font-size: 1.7vh;
-        font-weight: 400;
-        margin: 0 -.2vh 0 0;
-      }
-
-      #app .dice-game__result-roll .roll:before {
-        content: "бросить [";
-      }
-
-      #app .dice-game__result-roll .roll:after {
-        content: "сек. ]";
-      }
-
-      #app .dice-game__result-roll .roll .value {
-        position: relative;
-        margin: 0 1vh;
-      }
-
-      #app .dice-game__money .data .value img {
-        display: block;
-        margin-bottom: 0;
-      }
-
-      #app .dice-game__money .data {
-        display: flex;
-        justify-content: flex-start;
-        align-items: center;
-        margin: 0;
-      }
-
-      #app .dice-game__player-card .type,#app .dice-game__player-status--money {
-        display: none;
-      }
-
-      #app .dice-game__money .data .value {
-        display: flex;
-        align-items: center;
-        margin: 0;
-        color: #30851a;
-        font-size: 2.5vh;
-      }
-
-      #app .dice-game__money .data>div,#app .dice-game__player-card .name,#app .dice-game__player-icon,#app .dice-game__player-status--money {
-        font-size: 1.5vh;
-        font-weight: 400;
-        color: #fff;
-      }
-
-      #app .dice-game__money .data>div {
-        display: flex;
-      }
-
-      #app .dice-game__money .data .text:after {
-        content: ":";
-      }
-
-      #app .dice-game__players>div:first-child .dice-game__player-status--money {
-        position: absolute;
-        top: 7vh;
-        left: 1.5vh;
-        background: 0 0;
-        display: flex;
-        width: auto;
-        color: #30851a;
-        margin-left: .2vh;
-        font-size: 2.5vh;
-      }
-
-      #app .dice-game__players>div:first-child .dice-game__player-status--money:before {
-        content: "Ваша ставка:";
-        color: #fff;
-        font-size: 1.5vh;
-      }
-
-      #app .dice-game__player-status--money img {
-        margin-bottom: 0;
-      }
-
-      #app .dice-game__block:last-child {
-        margin-top: 5vh;
-      }
-
-      #app .dice-game__player-card {
-        display: flex;
-        flex-direction: row-reverse;
-        justify-content: space-between;
-        padding: 0;
-        background: 0 0;
-        height: auto;
-        width: 28vh;
-      }
-
-      #app .dice-game__player-card .name,#app .dice-sa__list {
-        margin: 0;
-      }
-
-      #app .dice-game__player-card .name,#app .dice-game__player-icon {
-        font-size: 2vh;
-      }
-
-      #app .dice-game__player-icon {
-        background: 0 0;
-        display: flex;
-        justify-content: flex-end;
-      }
-
-      #app .dice-game__player-icon:before {
-        margin-right: 1.2vh;
-      }
-
-      #app .dice-game__player {
-        margin-top: 0;
-      }
-
-      #app .dice-game__result-roll .roll:hover {
-        background: #7d7c7d;
-      }
-
-      #app .dice-game__player-status {
-        margin-left: -6.5vh;
-      }
-
-      #app .dice-game__player-status--text {
-        background: 0 0;
-        filter: grayscale(1);
-      }
-
-      #app .dice-game__result-data .dice {
-        transform: scale(.8);
-      }
-
-      #app .dice-game__result-data .dice:last-child {
-        right: 2.78vh;
-        bottom: 4.93vh;
-      }
-
-      #app .dice-game__result-data .dice:first-child {
-        top: -15.39vh;
-        left: 2.5vh;
-      }
-
-      #app .dice-game__result-data .number {
-        line-height: normal;
-        width: 28vh;
-        height: 3vh;
-        background: #7d7c7d;
-        display: flex;
-        flex-direction: row;
-        font-size: 1.7vh;
-        font-weight: 400;
-        margin: 0 -.2vh 0 0;
-        justify-content: center;
-        align-items: center;
-      }
-
-      #app .dice-queries__item-title .icon,#app .dice-queries__item-title .name span,#app .dice-sa__item-price .ruble {
-        display: none;
-      }
-
-      #app .dice-game__result-data .number:before {
-        content: "у вас выпало";
-      }
-
-      #app .dice-sa .dice__title {
-        top: -3.4vh;
-        transform: none;
-        left: 0;
-        background: #121112;
-        width: 38.24vh;
-        text-align: center;
-        margin: 0!important;
-        font-size: 1.5vh;
-        padding: .5vh 0;
-      }
-
-      #app .dice-sa.dice-window {
-        border-radius: 0;
-        background: #121112;
-        padding: .5vh;
-      }
-
-      #app .dice-sa__item {
-        border-radius: 0;
-        background: 0 0;
-        justify-content: center;
-        align-items: center;
-        gap: 1vh;
-        border: .1852vh solid transparent;
-      }
-
-      #app .dice-sa__item:hover {
-        border: .1852vh solid #ffffff9c;
-      }
-
-      #app .dice-sa__item:hover .dice-sa__item-name,#app .dice-sa__item:hover .dice-sa__item-price,#app .dice-sa__item:hover .dice-sa__item-text {
-        color: #fff;
-      }
-
-      #app .dice-sa__item-name {
-        color: #ffffff99;
-      }
-
-      #app .dice-sa__item-price,#app .dice-sa__item-text {
-        font-weight: 400;
-        display: flex;
-        gap: .5vh;
-        color: #ffffff99;
-      }
-
-      #app .dice-sa__item-price:before,.dice-sa__item-text:before {
-        content: "[";
-      }
-
-      #app .dice-sa__item-price:after,#app .dice-sa__item-text:after {
-        content: "]";
-      }
-
-      #app .dice-sa__item-price img {
-        margin-bottom: .1vh;
-      }
-
-      #app .dice-queries.dice-window {
-        border-radius: 0;
-        background: #121112;
-        padding: 1vh;
-        width: 70vh;
-      }
-
-      #app .dice-modal__title,#app .dice-queries.dice-window .dice__title {
-        top: -3.4vh;
-        transform: none;
-        left: 0;
-        background: #121112;
-        width: 70vh;
-        text-align: center;
-        margin: 0!important;
-        font-size: 1.5vh;
-        padding: .2vh 0;
-        transform: scale(1,1.5);
-      }
-
-      #app .dice-queries.dice-window .dice__content {
-        justify-content: center;
-        flex-direction: column;
-        align-items: center;
-        display: flex;
-      }
-
-      #app .dice-queries__list-wrapper {
-        width: 68vh;
-        margin-left: 0;
-        padding-right: 1vh;
-      }
-
-      #app .dice-queries.dice-window .dice__close {
-        top: -3.5vh;
-        z-index: 2;
-        right: .2vh;
-      }
-
-      #app .dice-queries__list {
-        margin: 0;
-        padding: 0!important;
-      }
-
-      #app .dice-queries__list .simplebar-content,.report-side,.report-side__content {
-        padding: 0!important;
-      }
-
-      #app .dice-queries__item {
-        border-radius: 0;
-        background: 0 0;
-        border: .3vh solid #ffffff2b;
-        border-left-color: rgb(13 153 204);
-        width: 100%;
-        min-height: 18vh;
-        padding: 1vh 1.85vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: flex-start;
-      }
-
-      #app .dice-game__result-data,#app .dice-queries__item-title .name {
-        margin: 0;
-      }
-
-      #app .dice-queries__item-bet {
-        display: flex;
-        justify-content: flex-start;
-        margin: .5vh 0;
-      }
-
-      #app .dice-queries__item-bet .text,#app .dice-queries__item-bet .value,#app .dice-queries__item-player .name,#app .dice-queries__item-players--connect .text,#app .dice-queries__item-players:before,#app .dice-queries__item-title .name,#app .dice__button .text {
-        font-size: 1.5vh;
-        font-weight: 400;
-        transform: scale(1,1.5);
-      }
-
-      #app .dice-queries__item-bet .value img {
-        height: 1.2vh;
-        width: 1.5vh;
-      }
-
-      #app .dice-queries__item-bet .text:after {
-        content: ":";
-      }
-
-      #app .dice-queries__item-bet .value {
-        color: #30851a;
-        margin-top: .1vh;
-        font-size: 2.5vh;
-      }
-
-      #app .dice-queries__item-bet .text {
-        color: #fff;
-        display: flex;
-      }
-
-      #app .dice-queries__item-players>div:first-child {
-        position: absolute;
-        display: block;
-        top: 5.3vh;
-        left: -100%;
-      }
-
-      #app .dice-queries__item-players>div:first-child .name:before {
-        content: "предложил:";
-        margin-right: 1vh;
-      }
-
-      #app .dice-queries__item-players:before {
-        content: "Подключились:";
-        color: #fff;
-        margin-bottom: .5vh;
-      }
-
-      #app .dice-modal__content>div,#app .dice-types__item .name {
-        margin: 0;
-      }
-
-      #app .dice-queries__item-player {
-        background: 0 0;
-        border-radius: 0;
-        padding: 0;
-        height: auto;
-      }
-
-      #app .dice-queries__item-player:after {
-        content: "/";
-      }
-
-      #app .connect__background,#app .death-waves,#app .dice-players__item .ok,#app .dice-queries__item-player img.type,#app .dice-queries__item-player img:first-child,#app .dice-queries__item-players--connect img,#app .dice-types__item .icon,#app .dice-types__item .icon-hover,#app .dice-types__item .ok,#app .dice__button img,#app .game-text--background,#app .login-head-icon,#app .login-head__subtitle,#app .login-head__username:before,#app .registration__title,#app .report-button--overlay {
-        display: none;
-      }
-
-      #app .dice-queries__item-player .name {
-        margin: 0;
-        display: flex;
-        gap: .5vh;
-        color: #e2bd63;
-      }
-
-      #app .dice-queries__item-players--connect .text,#app .dice-queries__item-players>div:first-child .name {
-        color: #fff;
-      }
-
-      #app .dice-queries__item-players {
-        margin-top: 2.6vh;
-        display: flex;
-        align-items: flex-start;
-        flex-direction: column;
-        position: relative;
-        left: 50%;
-        top: -8.12vh;
-        width: 50%;
-      }
-
-      #app .dice-queries__item-players--connect {
-        position: absolute;
-        top: 8vh;
-        left: -31.4vh;
-        border-radius: 0;
-        background: 0 0;
-        border: .3vh solid #ffffff2b;
-        box-shadow: none;
-        width: 77%;
-      }
-
-      #app .dice-queries__item-players--connect:hover {
-        background: green;
-        border: .3vh solid green;
-      }
-
-      #app .dice__button {
-        border-radius: 0;
-        background: 0 0;
-        border: .3vh solid #ffffff2b;
-        box-shadow: none;
-        padding: 1vh;
-        width: 40%;
-        position: relative;
-      }
-
-      #app .dice-modal .dice__button {
-        bottom: -6vh;
-      }
-
-      #app .dice__button:hover {
-        border: .3vh solid #fff;
-      }
-
-      #app .dice-modal__container {
-        width: 70vh;
-        height: 105%;
-        top: 0;
-        left: 0;
-      }
-
-      #app .dice-modal {
-        border-radius: 0;
-        background: #121112;
-        padding: 3vh;
-        width: 100%;
-        height: 100%;
-      }
-
-      #app .dice-modal__title {
-        position: absolute;
-        line-height: 1.94vh;
-      }
-
-      #app .dice-modal__content {
-        align-items: center;
-        padding: 2vh 0 0;
-      }
-
-      #app .dice-modal__content>div:nth-child(3) {
-        padding: 3vh 0 0;
-      }
-
-      #app .dice-modal__content>div:nth-child(5) {
-        padding: 4vh 0 0;
-      }
-
-      #app .dice-modal__content>div:first-child:after,#app .dice-modal__title2:before {
-        content: "";
-        width: 100%;
-        background: #ffffff26;
-        position: absolute;
-        top: 13.5vh;
-        left: 2.5vh;
-        height: .25vh;
-      }
-
-      #app .dice-modal__content>div:first-child:after {
-        top: 3.5vh;
-        height: .2vh;
-      }
-
-      #app .dice-modal__content>div:nth-child(3):before {
-        top: 23.5vh;
-      }
-
-      #app .dice-modal__content>div:nth-child(5):before {
-        top: 31.5vh;
-      }
-
-      #app .dice-players__item,#app .dice-types__item {
-        border-radius: 0;
-        background: #262626;
-        justify-content: center;
-        align-items: center;
-      }
-
-      #app .dice-players__item.selected,#app .dice-types__item.selected {
-        background: green;
-      }
-
-      #app .dice-players__item:hover,#app .dice-types__item:hover {
-        background: #646464;
-      }
-
-      #app .dice-players__item,#app .dice-types__item .name {
-        color: #fff;
-        font-size: 1.5vh;
-      }
-
-      #app .dice__input {
-        height: 4vh;
-        padding: 1vh 1.39vh 0;
-        justify-content: space-between;
-        transition-duration: .25s;
-        border-radius: .8vh;
-        background: #000;
-        border: .1852vh solid #ffffffb0;
-        margin: .5vh 0 0;
-      }
-
-      #app .dice__input--placeholder {
-        font-family: GothamPro;
-        height: 4vh;
-        padding-top: 1.39vh;
-        padding-left: 1.6vh;
-        left: 0;
-        top: .5vh;
-      }
-
-      #app .casino-rullet-confirm-bet {
-        background-color: var(--bg-60);
-        padding: 2vh;
-        border-radius: 1vh;
-      }
-
-      #app .roll-prizes__item--icon {
-        filter: grayscale(1) contrast(2);
-      }
-
-      #app .music,#app .music-modal--container,#app .roll-lever__lever {
-        background: 0 0;
-        background-color: var(--bg-80);
-      }
-
-      #app .roll-lever__lever--main,#app .roll-result__bg {
-        filter: grayscale(1);
-      }
-
-      #app .music-modal--container {
-        box-shadow: 0 0 20vh var(--color-30);
-      }
-
-      #app .music-modal__button {
-        background-color: var(--color)!important;
-        color: var(--bg)!important;
-      }
-
-      #app .report__content {
-        background: 0 0;
-        background-color: var(--add-bg);
-        border-radius: 0;
-        border: .3704vh solid #797778;
-        padding: 0;
-      }
-
-      .report-main {
-        grid-gap: 0!important;
-        grid-template-columns: 31.6vh 52vh!important;
-      }
-
-      .report-title {
-        background: #797778;
-        font-size: 1.5741vh!important;
-        font-weight: 700!important;
-        padding: .8333vh 0 .8333vh .8333vh!important;
-      }
-
-      .report-button,.report-modal__button {
-        font-weight: 700;
-        font-size: 1.5vh!important;
-      }
-
-      .report-button {
-        background-color: var(--color-buttom-active)!important;
-        border: 0!important;
-        border-radius: 0!important;
-        border-bottom: .463vh solid!important;
-        bottom: 1vh!important;
-        left: 1vh;
-        width: 93%!important;
-      }
-
-      .report-popularity {
-        margin-top: 0!important;
-      }
-
-      .report-popularity__search {
-        border-radius: 0!important;
-        border: .3704vh solid #797778!important;
-        width: 107%;
-      }
-
-      .report-side__control .button.close {
-        background: #797778!important;
-        border-radius: 0!important;
-        height: 3.5vh!important;
-        top: 0!important;
-      }
-
-      #app .report-chat__messages {
-        height: 50.9vh;
-      }
-
-      #app .report-appeal__item {
-        border-radius: 0!important;
-        border: 0!important;
-        padding: 1vh!important;
-        border-left: .463vh solid!important;
-      }
-
-      #app .report-appeal__item:hover {
-        border-radius: 0!important;
-        box-shadow: none!important;
-      }
-
-      .report-appeal__item:hover .data-meta .name,.report-appeal__item:hover .data-meta .online,.report-appeal__item:hover .data-time,.report-appeal__item:hover .text {
-        color: #000!important;
-      }
-
-      .report-chat__title {
-        border-bottom: .3704vh solid #797778!important;
-      }
-
-      .report-chat__input {
-        border-top: .3704vh solid #797778!important;
-      }
-
-      .report-popularity__item {
-        border-radius: 0!important;
-        border: 0!important;
-        padding: 1vh!important;
-        border-right: .463vh solid!important;
-      }
-
-      .report-popularity__item.active:hover {
-        box-shadow: none!important;
-      }
-
-      #app .report-popularity__item.active {
-        background: #000!important;
-      }
-
-      .report-popularity__item.active .hint,.report-popularity__item.active .title {
-        color: #fff!important;
-      }
-
-      .report-popularity__item.active .text {
-        color: #ffffff73!important;
-      }
-
-      .report-popularity__item.active .title svg {
-        fill: #fff!important;
-      }
-
-      #app .report-right {
-        border-radius: 0;
-        border: 0;
-        border-right: .3704vh solid #797778;
-        border-left: .3704vh solid #797778;
-        background: 0 0;
-        margin-left: 0;
-      }
-
-      .report-modal__button.disable:hover,.report-modal__button:hover {
-        box-shadow: 0 0 0 transparent!important;
-      }
-
-      .report-modal--title {
-        border-bottom: .3704vh solid #797778!important;
-      }
-
-      .report-modal__button,.report-modal__categories .button:hover {
-        border-bottom: .463vh solid!important;
-      }
-
-      .report-modal__categories .button {
-        border-radius: 0!important;
-        border: 0!important;
-        border-bottom: .463vh solid!important;
-      }
-
-      .report-modal textarea,.report-modal__categories .button.active,.report-modal__categories .button:hover {
-        border-radius: 0!important;
-      }
-
-      .report-modal__categories .button.active {
-        background-color: var(--color-buttom-active)!important;
-        border-bottom: .463vh solid!important;
-      }
-
-      .report-modal textarea {
-        border: .3704vh solid #797778!important;
-      }
-
-      .report-modal__button {
-        background-color: var(--color-buttom-active)!important;
-        color: var(--add-text)!important;
-        border-radius: 0!important;
-      }
-
-      .report-modal__button:hover {
-        color: #ffb200!important;
-      }
-
-      #app .admin-panel {
-        background: 0 0;
-        background-color: var(--bg-80);
-        border-radius: 0;
-      }
-
-      #app .admin-bottom__tabs .tab:hover,#app .admin-menu__item--overlay {
-        background-color: var(--color-30)!important;
-        color: var(--color)!important;
-      }
-
-      #app .admin-bottom__data .button:hover,#app .admin-bottom__data .data-name .id,#app .admin-bottom__tabs .tab.active,#app .admin-menu__item.active,#app .admin-menu__item.active:hover {
-        background-color: var(--color)!important;
-      }
-
-      #app .admin-bottom__data .data-name .id,#app .admin-bottom__tabs .tab.active,#app .admin-menu__item.active .text,#app .admin-menu__item.active:hover .text {
-        color: var(--bg)!important;
-      }
-
-      #app .admin-bottom__data .button:hover svg,#app .admin-menu__item.active img,#app .admin-menu__item.active svg,#app .admin-menu__item.active:hover img,#app .admin-menu__item.active:hover svg {
-        fill: var(--bg);
-      }
-
-      #app .auction--container {
-        width: 120vh;
-        background: 0 0;
-        background-color: var(--bg-80);
-      }
-
-      #app .auction-content {
-        width: calc(100% - 7%);
-      }
-
-      #app .auction-lots__card {
-        width: 46.35%;
-        flex: none;
-      }
-
-      #app .auction-lots__card:nth-child(n+3) {
-        margin-top: 1.48vh;
-      }
-
-      #app .black-market__container {
-        background-color: var(--bg-60);
-        padding: 2vh;
-        border-radius: 1vh;
-        right: 3vh;
-      }
-
-      #app .connect__content,#app .game-text--data .title {
-        font-family: BankGothic;
-        font-weight: 500;
-        text-shadow: 0 -.3704vh 0 rgb(0 0 0 / 50%),0 -.3704vh 0 rgb(0 0 0 / 50%),0 .3704vh 0 rgb(0 0 0 / 50%),0 .3704vh 0 rgb(0 0 0 / 50%),-.3704vh 0 0 rgb(0 0 0 / 50%),.3704vh 0 0 rgb(0 0 0 / 50%),-.3704vh 0 0 rgb(0 0 0 / 50%),.3704vh 0 0 rgb(0 0 0 / 50%),-.0926vh -.3704vh 0 rgb(0 0 0 / 50%),.0926vh -.3704vh 0 rgb(0 0 0 / 50%),-.0926vh .3704vh 0 rgb(0 0 0 / 50%),.0926vh .3704vh 0 rgb(0 0 0 / 50%),-.3704vh -.0926vh 0 rgb(0 0 0 / 50%),.3704vh -.0926vh 0 rgb(0 0 0 / 50%),-.3704vh .0926vh 0 rgb(0 0 0 / 50%),.3704vh .0926vh 0 rgb(0 0 0 / 50%),-.1852vh -.3704vh 0 rgb(0 0 0 / 50%),.1852vh -.3704vh 0 rgb(0 0 0 / 50%),-.1852vh .3704vh 0 rgb(0 0 0 / 50%),.1852vh .3704vh 0 rgb(0 0 0 / 50%),-.3704vh -.1852vh 0 rgb(0 0 0 / 50%),.3704vh -.1852vh 0 rgb(0 0 0 / 50%),-.3704vh .1852vh 0 rgb(0 0 0 / 50%),.3704vh .1852vh 0 rgb(0 0 0 / 50%),-.2778vh -.3704vh 0 rgb(0 0 0 / 50%),.2778vh -.3704vh 0 rgb(0 0 0 / 50%),-.2778vh .3704vh 0 rgb(0 0 0 / 50%),.2778vh .3704vh 0 rgb(0 0 0 / 50%),-.3704vh -.2778vh 0 rgb(0 0 0 / 50%),.3704vh -.2778vh 0 rgb(0 0 0 / 50%),-.3704vh .2778vh 0 rgb(0 0 0 / 50%),.3704vh .2778vh 0 rgb(0 0 0 / 50%),-.3704vh -.3704vh 0 rgb(0 0 0 / 50%),.3704vh -.3704vh 0 rgb(0 0 0 / 50%),-.3704vh .3704vh 0 rgb(0 0 0 / 50%),.3704vh .3704vh 0 rgb(0 0 0 / 50%),-.3704vh -.3704vh 0 rgb(0 0 0 / 50%),.3704vh -.3704vh 0 rgb(0 0 0 / 50%),-.3704vh .3704vh 0 rgb(0 0 0 / 50%),.3704vh .3704vh 0 rgb(0 0 0 / 50%);
-      }
-
-      #app .game-text--content.bottom {
-        bottom: 7.15vh;
-      }
-
-      #app .game-text--data .title>div {
-        font-size: 5vh!important;
-      }
-
-      #app .right-type .game-text--data .title>div {
-        font-size: 12vh!important;
-      }
-
-      #app .right-type .game-text--data .title {
-        font-family: PricedownRus!important;
-        text-transform: lowercase;
-        text-align: right;
-        letter-spacing: .03em;
-        transform: scale(1,.65);
-        text-shadow: 0 -.5556vh 0 rgba(0,0,0,.3),0 -.5556vh 0 rgba(0,0,0,.3),0 .5556vh 0 rgba(0,0,0,.3),0 .5556vh 0 rgba(0,0,0,.3),-.5556vh 0 0 rgba(0,0,0,.3),.5556vh 0 0 rgba(0,0,0,.3),-.5556vh 0 0 rgba(0,0,0,.3),.5556vh 0 0 rgba(0,0,0,.3),-.0926vh -.5556vh 0 rgba(0,0,0,.3),.0926vh -.5556vh 0 rgba(0,0,0,.3),-.0926vh .5556vh 0 rgba(0,0,0,.3),.0926vh .5556vh 0 rgba(0,0,0,.3),-.5556vh -.0926vh 0 rgba(0,0,0,.3),.5556vh -.0926vh 0 rgba(0,0,0,.3),-.5556vh .0926vh 0 rgba(0,0,0,.3),.5556vh .0926vh 0 rgba(0,0,0,.3),-.1852vh -.5556vh 0 rgba(0,0,0,.3),.1852vh -.5556vh 0 rgba(0,0,0,.3),-.1852vh .5556vh 0 rgba(0,0,0,.3),.1852vh .5556vh 0 rgba(0,0,0,.3),-.5556vh -.1852vh 0 rgba(0,0,0,.3),.5556vh -.1852vh 0 rgba(0,0,0,.3),-.5556vh .1852vh 0 rgba(0,0,0,.3),.5556vh .1852vh 0 rgba(0,0,0,.3),-.2778vh -.5556vh 0 rgba(0,0,0,.3),.2778vh -.5556vh 0 rgba(0,0,0,.3),-.2778vh .5556vh 0 rgba(0,0,0,.3),.2778vh .5556vh 0 rgba(0,0,0,.3),-.5556vh -.2778vh 0 rgba(0,0,0,.3),.5556vh -.2778vh 0 rgba(0,0,0,.3),-.5556vh .2778vh 0 rgba(0,0,0,.3),.5556vh .2778vh 0 rgba(0,0,0,.3),-.3704vh -.5556vh 0 rgba(0,0,0,.3),.3704vh -.5556vh 0 rgba(0,0,0,.3),-.3704vh .5556vh 0 rgba(0,0,0,.3),.3704vh .5556vh 0 rgba(0,0,0,.3),-.5556vh -.3704vh 0 rgba(0,0,0,.3),.5556vh -.3704vh 0 rgba(0,0,0,.3),-.5556vh .3704vh 0 rgba(0,0,0,.3),.5556vh .3704vh 0 rgba(0,0,0,.3),-.463vh -.5556vh 0 rgba(0,0,0,.3),.463vh -.5556vh 0 rgba(0,0,0,.3),-.463vh .5556vh 0 rgba(0,0,0,.3),.463vh .5556vh 0 rgba(0,0,0,.3),-.5556vh -.463vh 0 rgba(0,0,0,.3),.5556vh -.463vh 0 rgba(0,0,0,.3),-.5556vh .463vh 0 rgba(0,0,0,.3),.5556vh .463vh 0 rgba(0,0,0,.3),-.5556vh -.5556vh 0 rgba(0,0,0,.3),.5556vh -.5556vh 0 rgba(0,0,0,.3),-.5556vh .5556vh 0 rgba(0,0,0,.3),.5556vh .5556vh 0 rgba(0,0,0,.3),-.5556vh -.5556vh 0 rgba(0,0,0,.3),.5556vh -.5556vh 0 rgba(0,0,0,.3),-.5556vh .5556vh 0 rgba(0,0,0,.3),.5556vh .5556vh 0 rgba(0,0,0,.3)!important;
-      }
-
-      #app .game-text--data .r {
-        color: #b4191d;
-      }
-
-      #app .game-text--data .y {
-        color: #e2bd63;
-      }
-
-      #app .game-text--data .w {
-        color: #e8e6fa;
-      }
-
-      #app .game-text--content.right .game-text--data .title .w,#app .game-text--data .b {
-        color: #4b59be;
-      }
-
-      #app .game-text--data .g {
-        color: #36662c;
-      }
-
-      #app .player-interaction__container {
-        background: 0 0;
-        background-color: var(--bg-60);
-      }
-
-      #app .player-interaction-favorite:hover,#app .player-interaction__inner {
-        background-color: var(--bg);
-      }
-
-      #app .player-interaction__container:after,#app .player-interaction__container:before {
-        background: 0 0!important;
-      }
-
-      #app .player-interaction-favorite,#app .player-interaction-layer {
-        background-color: var(--bg-60);
-      }
-
-      #app .player-interaction__title {
-        font-weight: 500;
-      }
-
-      #app .death-container {
-        position: absolute;
-        bottom: 16vh;
-      }
-
-      #app .death-desc {
-        font-size: 0;
-      }
-
-      #app .login-auth:before {
-        content: "";
-        background: url(${window.yorenovSampHud.hud.authorization.auth}) 0 0/100% no-repeat;
-        position: absolute;
-        bottom: 5.4vh;
-        right: -11.65vh;
-        z-index: -2;
-        width: 47.4074vh;
-        height: 47.4074vh;
-      }
-
-      #app .registration-form:before {
-        content: "";
-        background: url(${window.yorenovSampHud.hud.authorization.reg_1}) 0 0/100% no-repeat;
-        position: absolute;
-        top: 29vh;
-        left: -8vh;
-        z-index: -2;
-        width: 37.6vh;
-        height: 58.6vh;
-      }
-
-      #app .registration-personalization:before {
-        content: "";
-        background: url(${window.yorenovSampHud.hud.authorization.reg_2}) 0 0/100% no-repeat;
-        position: absolute;
-        top: -8vh;
-        left: -5vh;
-        z-index: -2;
-        width: 75vh;
-        height: 77vh;
-      }
-
-      #app .registration-bonuses:before {
-        content: "";
-        background: url(${window.yorenovSampHud.hud.authorization.reg_3}) 0 0/100% no-repeat;
-        position: absolute;
-        top: -22.2vh;
-        left: -13vh;
-        z-index: -2;
-        width: 47.4074vh;
-        height: 47.4074vh;
-      }
-
-      #app .login-code:before {
-        content: "";
-        background: url(${window.yorenovSampHud.hud.authorization.login_code}) 0 0/100% no-repeat;
-        position: absolute;
-        top: -5.8vh;
-        left: .5vh;
-        z-index: -2;
-        width: 47.2vh;
-        height: 37vh;
-      }
-
-      #app .login-code {
-        position: absolute;
-        bottom: 27vh;
-        left: 10vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      #app .login-auth {
-        position: absolute;
-        bottom: 17.1vh;
-        left: 22.8vh;
-      }
-
-      #app .registration-personalization {
-        width: 64.5vh;
-        position: absolute;
-        bottom: 5vh;
-      }
-
-      #app .registration-bonuses {
-        width: 23.4vh;
-        position: absolute;
-        bottom: 21vh;
-        display: flex;
-        align-items: center;
-      }
-
-      #app .authorization-field,#app .login-head__username {
-        height: 5vh;
-        box-sizing: border-box;
-        border: .19vh solid #181923;
-        border-radius: 1.5vh;
-        color: #fff;
-        width: 23.4vh;
-        position: relative;
-        font-family: var(--font-famaly-all);
-      }
-
-      #app .authorization-field__input,#app .authorization-field__lang,#app .login-head__title,#app .login-head__username {
-        font-size: 1.8vh;
-        font-weight: 400;
-      }
-
-      #app .login-head__title {
-        width: 50vh;
-        display: flex;
-        justify-content: center;
-      }
-
-      #app .login-head__username {
-        padding-left: 4.5vh;
-      }
-
-      #app .login-head {
-        margin: 0;
-      }
-
-      #app .login-auth .authorization-field {
-        margin-top: 4.5vh;
-      }
-
-      #app .login-form,#app .registration-form {
-        width: 23.4vh;
-        display: flex;
-        align-items: center;
-      }
-
-      #app .registration-bonuses__button-background,#app .registration-form__button-background,#app .registration-personalization-switcher__text,#app .registration__title-icon {
-        display: none;
-      }
-
-      #app .login-form__suggestion {
-        margin-top: 0;
-        margin-bottom: .6vh;
-        width: 13vh;
-        opacity: 0;
-      }
-
-      #app .authorization-field__icon {
-        right: 1.5vh;
-      }
-
-      #app .authorization-field__box {
-        border: none;
-        border-radius: 1.5vh;
-        padding-top: .6vh;
-      }
-
-      #app .login-code .login-head-icon {
-        display: flex;
-        position: absolute;
-        top: 8.75vh;
-        left: 14.2vh;
-        width: 2.5vh;
-        height: 2.5vh;
-      }
-
-      #app .login-form__code {
-        width: 50vh;
-        bottom: -3vh;
-      }
-
-      #app .authorization-field__lang {
-        line-height: 5vh;
-        margin-bottom: 0;
-        top: -.2vh;
-        right: -.2vh;
-        width: 4.98vh;
-        height: 4.98vh;
-        text-align: center;
-        background: #181923;
-        border-radius: 1.5vh;
-      }
-
-      #app .authorization-field__input {
-        padding-left: 4.5vh;
-        padding-right: 5vh;
-        color: #ffffffd6!important;
-        font-size: 1.3vh;
-        border: none!important;
-        font-family: var(--font-famaly-all);
-      }
-
-      #app .authorization-field__input-placeholder {
-        opacity: 0;
-      }
-
-      #app .authorization-field__error {
-        bottom: -3.5vh;
-        text-align: center;
-        font-style: normal;
-        width: 100%;
-      }
-
-      #app .registration-form__input .authorization-field__error {
-        bottom: -2vh;
-      }
-
-      #app .registration-bonuses__input .authorization-field__input {
-        padding-left: 1.2vh;
-      }
-
-      #app .login-form__button,#app .registration-bonuses__button,#app .registration-form__button,#app .registration-personalization__button {
-        width: 13.5vh;
-        margin-bottom: 1.3vh;
-        border-radius: 1.5vh;
-        background: linear-gradient(300deg,#ffc539,#ff7318)!important;
-        color: #fff!important;
-        text-transform: capitalize;
-        height: 5vh;
-        font-family: var(--font-famaly-all);
-        font-size: 2.04vh;
-        font-weight: 500;
-        line-height: 1.5vh;
-        opacity: 1;
-        transition: .35s;
-      }
-
-      #app .registration-personalization__button {
-        width: 20vh;
-      }
-
-      #app .registration-bonuses__button {
-        width: 20vh;
-        margin-top: 2vh;
-        height: 6vh;
-        padding-top: 1.3vh;
-        text-transform: inherit;
-      }
-
-      #app .login-form__button,#app .registration-bonuses__button-text,#app .registration-form__button-text {
-        color: #fff!important;
-        opacity: 1;
-      }
-
-      #app .login-form__button:hover,#app .registration-bonuses__button:hover,#app .registration-form__button:hover,#app .registration-personalization__button:hover {
-        opacity: 1;
-        background: linear-gradient(0deg,rgba(0,0,0,.25),rgba(0,0,0,.25)),linear-gradient(30.58deg,#e9651b 10.45%,#f5be09 100%)!important;
-      }
-
-      #app .login-form__button:hover,#app .registration-bonuses__button:hover .registration-bonuses__button-text,#app .registration-form__button:hover .registration-form__button-text,#app .registration-personalization__button:hover {
-        color: hsla(51,46%,92%,.251)!important;
-        opacity: 1;
-      }
-
-      #app .login-form__button_active,#app .registration-bonuses__button_active,#app .registration-form__button_active,#app .registration-personalization__button_active {
-        box-shadow: 0 1.11vh 2.04vh rgb(255 146 36 / 70%)!important;
-      }
-
-      #app .registration__title {
-        color: #fff;
-      }
-
-      #app .registration .authorization-field {
-        margin-top: 4.8vh;
-        height: auto;
-      }
-
-      #app .registration-form__check {
-        margin-top: 3.2vh;
-      }
-
-      #app .registration-form__button {
-        margin-top: 2vh;
-      }
-
-      #app .registration {
-        margin-top: -10vh;
-        margin-left: 10vh;
-      }
-
-      #app .registration-form__input {
-        margin-top: 0;
-      }
-
-      #app .registration-form__confirm {
-        align-items: flex-start;
-        flex-direction: column;
-        line-height: 1.5vh;
-      }
-
-      #app .registration-form__term {
-        line-height: 1.5vh;
-      }
-
-      .login-form__suggestion-wrapper .login-form-push {
-        background-color: var(--bg-60);
-        border-radius: 1vh;
-      }
-
-      .login-form__suggestion-wrapper .login-form-push:before {
-        border-right-width: 1.11vh;
-        border-right-style: solid;
-        border-right-color: var(--bg-60);
-        left: .05vh;
-        top: 0;
-        opacity: 1;
-      }
-
-      #app .registration-personalization-switcher__button {
-        box-sizing: border-box;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border-radius: 1.5vh;
-        cursor: pointer;
-        margin-left: 1.11vh;
-        transition-duration: .25s;
-        padding-top: 0;
-        padding-bottom: 0;
-        height: 5vh;
-        width: 31.6vh;
-      }
-
-      #app .registration-personalization-switcher__icon {
-        width: 2vh;
-        height: 2vh;
-        margin: 0;
-        fill: white;
-      }
-
-      #app .registration-personalization-switcher>div.registration-personalization-switcher__button:first-child {
-        border: .19vh solid #527ff1;
-        background: 0 0;
-        margin: 0;
-      }
-
-      #app .registration-personalization-switcher>div.registration-personalization-switcher__button_active:first-child {
-        background-color: #527ff1!important;
-      }
-
-      #app .registration-personalization-switcher>div.registration-personalization-switcher__button:last-child {
-        border: .19vh solid #d152f1;
-        background: 0 0;
-      }
-
-      #app .registration-personalization-switcher>div.registration-personalization-switcher__button_active:last-child {
-        background-color: #d152f1!important;
-      }
-
-      #app .registration-personalization-item {
-        width: 15vh;
-        height: 16.85vh;
-        border-radius: 1.5vh;
-        border: .19vh solid #ffffff69;
-        background: 0 0;
-        margin-right: 1.48vh;
-      }
-
-      #app .registration-personalization-item:hover {
-        border: .19vh solid #fff;
-        background: 0 0!important;
-      }
-
-      #app .registration-personalization-item_active {
-        border: .19vh solid #ffb200!important;
-        background: 0 0!important;
-      }
-
-      #app .registration-personalization-item__skin {
-        max-width: unset;
-        max-height: unset;
-      }
-
-      #app .registration-personalization-container {
-        width: 100%;
-        margin-top: 2vh;
-      }
-
-      #app .registration-personalization-switcher {
-        margin-top: 2vh;
-      }
-
-      #app .scrollable-container-thumb_type_2.scrollable-container-thumb_horizontal,#app .scrollable-container-thumb_type_2.scrollable-container-thumb_vertical,#app .scrollable-container-thumb_type_3.scrollable-container-thumb_horizontal,#app .scrollable-container-thumb_type_3.scrollable-container-thumb_vertical,#app .scrollable-container-thumb_type_4.scrollable-container-thumb_horizontal,#app .scrollable-container-thumb_type_4.scrollable-container-thumb_vertical,#app .scrollable-container-thumb_type_5.scrollable-container-thumb_horizontal,#app .scrollable-container-thumb_type_5.scrollable-container-thumb_vertical,#app .scrollable-container-thumb_type_6.scrollable-container-thumb_horizontal,#app .scrollable-container-thumb_type_6.scrollable-container-thumb_vertical,#app .scrollable-container-thumb_type_7.scrollable-container-thumb_horizontal,#app .scrollable-container-thumb_type_7.scrollable-container-thumb_vertical,#app .scrollable-container-thumb_type_8.scrollable-container-thumb_horizontal,#app .scrollable-container-thumb_type_8.scrollable-container-thumb_vertical {
-        background-color: #feb900;
-      }
-
-      #app .scrollable-container_type_3 .scrollable-container__rail .scrollable-container__rail-background {
-        background-color: #260d16;
-      }
-";
+  const INTERFACE_CSS = `
+#app .radmir-chat-input__input-lang {
+  padding: 0 .463vh .3704vh;
+  color: #fff!important;
+  border-left: .18vh solid #cdcdcd;
+}
+#app .radmir-chat:before {
+  width: 70vw!important;
+  background: linear-gradient(148deg,#141414d1 10%,#14141400 50%)!important;
+}
+#app .radmir-chat-input__input {
+  border-radius: .8333vh;
+  background-color: var(--add-bg-2);
+  border: .18vh solid #cdcdcd;
+  padding: 0 .93vh!important;
+}
+#app .radmir-chat_inactive { opacity: 1!important; }
+#app .container { background: 0 0; background-color: var(--add-bg); border-radius: 0; }
+#app .window .modal-container-wrapper {
+  background: 0 0; background-color: #000000d9; border-radius: 0;
+  border: none; box-shadow: none; padding: 0; transform: scale(.8);
+}
+#app .window .modal-container { border: none; padding: 0 0 2.22vh; border-radius: 0; }
+#app .window .modal__title {
+  font-family: var(--font-famaly-all); font-style: normal; text-transform: none;
+  line-height: 2vh; color: var(--add-text); font-size: 2vh; font-weight: 700;
+  background-color: #000; padding: 1vh;
+}
+#app .window .window__subtitle { font-family: var(--font-famaly-all); margin: 0 2.96vh; }
+#app .window .scrollable-container__container { mask-image: none!important; width: auto; }
+#app .window .window__content-container { min-width: 50vh; }
+#app .window .window__content { min-width: initial!important; }
+#app .window[data-dialog-type="2"] .window__content-container {
+  background-color: #000; border: .1852vh solid #fff; border-radius: .7407vh; margin: 1.5741vh;
+}
+#app .window .window-table__item {
+  background: 0 0; border: 0!important; border-radius: 0; margin-top: 0;
+  height: 2.3148vh; color: var(--color); box-shadow: none;
+}
+#app .window[data-dialog-type="2"] .window-table__item { margin-left: .463vh; margin-right: .463vh; }
+#app .window[data-dialog-type="2"] .window-table__item:last-child { margin-bottom: .463vh; }
+#app .window .window-table__item:hover { background: #212121cc; }
+#app .window .window-table__item.selected { background-color: #85171a!important; color: #fff!important; }
+#app .window .window-table__col { justify-content: flex-start; padding: 0 0 0 .93vh; font-weight: 500; }
+#app .window .window-table__item.selected p { color: #fff!important; }
+#app .window .window__buttons {
+  display: flex; align-items: center; justify-content: center; transform: scale(1.2); width: auto;
+}
+#app .fuel__row, #app .window .window__buttons .controls-button__container { position: relative; }
+#app .window .window__buttons .controls-button { position: absolute; width: 100%; }
+#app .inventory-main__after, #app .inventory-main__before, #app .window .window__buttons .controls-button-shadow { display: none; }
+#app .window .window__buttons .controls-button--text,
+#app .window .window__buttons .controls-button-background,
+#app .window .window__buttons .controls-button-icon { opacity: 0!important; }
+#app .window .window__buttons .controls-button__container-text {
+  background: #000; color: #fff; border-radius: .9259vh; padding: .1vh 1.4vh .2vh;
+  line-height: 2.31vh; font-weight: 500; font-size: 1.11vh;
+  font-family: var(--font-famaly-all); border: .1852vh solid #fff;
+}
+#app .window .window__buttons .controls-button__container:hover .controls-button__container-text {
+  border: .1852vh solid #85171a; transform: translate(.2778vh,-.2778vh);
+  background-color: #000!important; color: #fff!important; box-shadow: none;
+}
+#app .window .window__buttons .controls-button__container_disabled .controls-button__container-text { opacity: .25; }
+#app .window-input, #app .window .window-input__text-wrapper, #app .window .window-text__item,
+#app .window .window__description, #app .window .window__paginate {
+  padding-left: 2.96vh; padding-right: 2.96vh;
+}
+#app .window .input-field {
+  border-radius: 1.2vh; background-color: #2a2a2a; border: .1852vh solid #464646; box-shadow: none;
+}
+#app .window .input-field_hoverable:hover { background-color: #2a2a2a66; }
+#app .window .input-field_focused,
+#app .window .input-field_hoverable:hover.input-field_focused {
+  background-color: #000; border: .1852vh solid #fff;
+}
+#app .window .input-field input, #app .window .input-field__placeholder {
+  font-family: var(--font-famaly-all); font-weight: 500;
+}
+#app .window .input-field_focused .input-field__placeholder,
+#app .window .input-field_focused input,
+#app .window .input-field_hoverable:hover.input-field_focuse .input-field__placeholder,
+#app .window .input-field_hoverable:hover.input-field_focuse input { color: #fff; }
+#app .inventory { background: 0 0; box-sizing: border-box; }
+#app .inventory__container { justify-content: center; }
+#app .inventory-action__modal, #app .inventory-extra__container, #app .inventory-main {
+  background-image: radial-gradient(88.63% 124.53% at 37.23% 28.18%,#af713d 5.78%,#573647 44.33%,#332a46 65.83%);
+  padding: 2vh; border-radius: 1vh; border: none;
+}
+#app .inventory-extra__container { background: #332a46; }
+#app .inventory-extra { margin-bottom: 0; margin-left: 1vh; }
+#app .inventory-container__box { background-color: #0000004d; border-radius: 1vh; }
+#app .inventory-container__slot { background-color: #00000066; }
+#app .inventory-capacity { background-color: #0000004d; }
+#app .black-market__button, #app .casino-rullet-confirm-bet__button, #app .inventory-action__item__icon,
+#app .inventory-capacity, #app .inventory-capacity__bar__fill, #app .inventory-container__slot,
+#app .inventory-container__slot:before, #app .inventory-wear__bar__fill, #app .trade-items-main__action,
+#app .trade-items-main__stop { border-radius: 1vh; }
+#app .inventory-player { border: none; }
+#app .inventory-action .inventory-item-value, #app .inventory-action .inventory-wear,
+#app .inventory-capacity { box-sizing: border-box; }
+#app .inventory-action .inventory-wear { height: 4vh; }
+#app .inventory-capacity__bar, #app .inventory-wear__bar {
+  background-color: #f4f1e133; border-radius: 1vh; position: relative; bottom: -.5vh;
+}
+#app .inventory-extra__content { padding-bottom: .833vw; }
+#app .inventory-container__slot:before { background-image: linear-gradient(300deg,#ffc539cc,#ff7318cc); }
+#app .inventory-container__info__container {
+  border: none; padding-top: .8vh; border-radius: 1vh; background-color: #00000099;
+}
+#app .inventory-action__modal { background-image: none; background-color: #00000099; }
+#app .inventory-item-value { padding: 0 2vh; }
+#app .inventory-container__count, #app .inventory-container__slot-image { z-index: 1; }
+.inventory-container__info__container-wrapper>div {
+  background-color: var(--bg-60); border-radius: 1vh; padding-top: .8vh; border: none;
+}
+.inventory-container__info__container-wrapper .inventory-container__actions {
+  border-bottom-left-radius: 1vh; border-bottom-right-radius: 1vh; overflow: hidden;
+}
+#app .inventory-extra__container:not(:first-child) { margin-left: 1vh; }
+#app .authorization, #app .authorization__gradient, #app .black-market, #app .death,
+#app .modal__cards-container[data-v-85eb9678]:before, #app .trade-items { background: 0 0; }
+#app .trade-items__container { margin-bottom: 5vh; }
+#app .trade-items-main__content {
+  background-image: radial-gradient(88.63% 124.53% at 37.23% 28.18%,#af713d 5.78%,#573647 44.33%,#332a46 65.83%);
+  padding: 2vh; border-radius: 1vh;
+}
+#app .trade-items-main__content:nth-child(2) { background: #332a46; }
+#app .quests-progress-info {
+  background: 0 0; padding: 0; top: auto; right: auto; bottom: 11vh; left: 33vh;
+  height: 17.31vh; width: 30vh; align-items: center;
+}
+#app .quests-progress-info__before {
+  background-image: url(${window.yorenovSampHud?.hud?.bg_quest || ''});
+  background-repeat: no-repeat; background-size: contain; opacity: 1; width: 30vh; height: 17.31vh; top: -.2vh;
+}
+#app .quests-progress-info__content {
+  display: flex; flex-direction: column-reverse; align-items: flex-start; justify-content: flex-end;
+  width: 100%; height: 8.2vh; padding-left: 9vh; padding-top: 2vh;
+}
+#app .buy-car-number .columns>div:last-child .column-title>span:first-child,
+#app .modal__card-data[data-v-85eb9678] .text, #app .modal__card-image[data-v-85eb9678],
+#app .trade__button img { display: none; }
+#app .quests-progress-info__text { margin-top: .3vh; padding-top: 0; text-shadow: none; display: none; }
+#app .quests-progress-info__title:before { content: "Задание:"; padding-right: .463vh; }
+#app .quests-progress-info__progress, #app .quests-progress-info__text,
+#app .quests-progress-info__title-text, #app .quests-progress-info__title:before {
+  text-align: left; color: #000; font-family: var(--font-famaly-all);
+  font-weight: 500; font-size: 1.2vh; line-height: 130%;
+}
+#app .quests-progress-info__title-text, #app .quests-progress-info__title:before {
+  font-weight: 600; font-size: 1.3vh;
+}
+#app .quests-progress-info__title { flex-wrap: wrap; justify-content: flex-start; margin-bottom: .3vh; }
+#app .quests-progress-info__progress { text-shadow: none; }
+#app .trade__cards { position: absolute; top: -2vh; right: -29.8vh; width: 92vh; }
+#app .trade {
+  width: 32.28vh; height: 40vh; border-radius: 0; background: #323232;
+  padding: .8vh; min-height: 40vh;
+}
+#app .trade__title {
+  position: absolute; width: 32.28vh; text-align: center; background: #0d99cc;
+  font-family: BankGothic; font-style: normal; font-weight: 400; font-size: 2.0370vh;
+  line-height: 1.2963vh; text-transform: lowercase; padding: .8333vh 0; top: 0; left: 0;
+}
+#app .trade__attention, #app .trade__button .text, #app .trade__card-button .text {
+  font-size: 1.4815vh; font-family: BankGothic; font-style: normal; transform: scale(1,1.5);
+}
+#app .modal__close[data-v-85eb9678], #app .trade__close {
+  z-index: 2; top: .5vh; right: 1vh;
+  background: url(${window.yorenovSampHud?.hud?.close_55ec58fa || ''}) center;
+  width: 2vh; height: 2vh;
+}
+#app .trade__attention {
+  background: 0 0; line-height: 1.3889vh; text-transform: lowercase; padding: 0;
+  text-align: left; color: #ebebeb; text-shadow: .0926vh .1852vh 0 rgba(0,0,0,.25);
+  margin-top: 6vh; border-radius: 0;
+}
+#app .trade__button-container {
+  position: absolute; bottom: -3.8vh; margin-top: 0; width: 32.28vh; left: 0;
+}
+#app .trade__button { width: 32.28vh; background: #0d99cc; padding: 1vh 0; height: auto; border-radius: 0; }
+#app .trade__button .text, #app .trade__card-button .text {
+  line-height: 1.2963vh; text-transform: uppercase;
+}
+#app .trade__button:hover { box-shadow: none; color: #f7c822; }
+#app .modal__cards[data-v-85eb9678] {
+  display: flex; align-items: flex-start; flex-direction: column; margin-top: 2vh; flex-wrap: nowrap;
+}
+#app .modal__card-data[data-v-85eb9678], #app .stall__goods-list__row .price { margin-top: 0; }
+#app .modal__card[data-v-85eb9678] {
+  background: 0 0; text-align: left; border-radius: 0; padding: .2vh 0; height: 3vh; width: 100%;
+}
+#app .modal__card[data-v-85eb9678]:hover {
+  box-shadow: none; transform: scale3d(1,1,1); background-color: var(--item-select-active);
+}
+#app .modal__card-data[data-v-85eb9678] .title:before { content: "-"; margin-left: .5vh; margin-right: .2vh; }
+#app .modal[data-v-85eb9678] { border-radius: 0; background-color: var(--add-bg); padding: 0; }
+#app .modal__input[data-v-85eb9678] {
+  margin: 4vh 1.85vh 0; border-radius: .9259vh; background-color: #000; border: .1852vh solid #fff;
+}
+#app .modal__input[data-v-85eb9678].error { border: .1852vh solid red; }
+#app .modal__input[data-v-85eb9678] input { line-height: 3vh; font-weight: 500; font-size: 1.11vh; }
+#app .modal__input[data-v-85eb9678] input::placeholder { color: #949494; }
+#app .modal__input[data-v-85eb9678] svg { margin-left: -.5741vh; }
+#app .modal__button[data-v-85eb9678] {
+  min-width: 1vh; background-color: #000!important; color: #fff!important; border-radius: .9259vh;
+  padding: .1vh 1.4vh .2vh; line-height: 2.5vh; font-weight: 500; font-size: 1.11vh;
+  text-transform: capitalize; border: .1852vh solid #fff; margin-top: 1vh 1.85vh 1.85vh;
+}
+#app .modal__button[data-v-85eb9678]:hover {
+  border: .1852vh solid #85171a; transform: translate(.2778vh,-.2778vh);
+  background-color: #000!important; color: #fff!important; box-shadow: none;
+}
+#app .buy-car-number .number-types, #app .modal__card-data[data-v-85eb9678] .title {
+  display: flex; flex-direction: row;
+}
+#app .modal__title[data-v-85eb9678] {
+  background-color: var(--add-bg-2); position: absolute; top: 0; left: 0; width: 100%;
+  text-indent: .7407vh; padding: .4vh 0 .4vh 1.85vh;
+}
+#app .modal__cards-container[data-v-85eb9678] { padding: 2vh 1.85vh 1.85vh; }
+#app .modal__close[data-v-85eb9678] { z-index: 7; }
+#app .trade__card-image img { width: 15vh; }
+#app .trade__card-image {
+  background: 0 0; width: auto!important; border: .2778vh solid #0d99cc;
+  height: auto; margin: -1.5vh 0 0;
+}
+#app .trade__card.trade__card_player .trade__card-image { margin-top: 2vh; }
+#app .trade__card.you .trade__card-values {
+  margin-bottom: 7vh; display: flex; align-items: center; justify-content: center; flex-direction: column;
+}
+#app .trade__card { background: #323232; border-radius: 0; padding: 0; height: 40vh; }
+#app .trade__card-button .text, #app .trade__card-button.wait, #app .trade__card-name,
+#app .trade__card-text, #app .trade__card-value, #app .trade__card_player .trade__card-button {
+  font-family: BankGothic; font-size: 1.4815vh!important; font-weight: 400!important;
+  line-height: 1.3889vh; text-transform: lowercase; transform: scale(1,1.5);
+  color: #ebebeb; text-shadow: .0926vh .1852vh 0 rgb(0 0 0 / 25%);
+}
+#app .trade__card.you .trade__card-text { margin-bottom: -9vh; }
+#app .trade__card-values>div, #app .trade__card.you>div:nth-child(2) { margin: 0!important; }
+#app .trade__card-values>div:first-child { margin-bottom: 2vh!important; }
+#app .trade__card-name { margin-top: -4vh; }
+#app .trade__card-data .data { margin-top: 3vh; padding: 0 1.5vh; }
+#app .trade__card-value { margin-bottom: 3vh; margin-top: 0; }
+#app .trade__card-value .title, #app .trade__card-value .value { margin: 0; }
+#app .trade__card-value.redo img { width: 2.1vh; }
+#app .trade__card.you:before { content: "Ваша сторона"; left: 0; }
+#app .trade__card.trade__card_player:before { content: "Другая сторона"; right: 0; }
+#app .trade__card.trade__card_player:before, #app .trade__card.you:before {
+  position: relative; width: 28.89vh; text-align: center; background: #0d99cc;
+  font-family: BankGothic; font-style: normal; font-weight: 400; color: #fff;
+  font-size: 2.0370vh; line-height: 1.2963vh; text-transform: lowercase;
+  padding: .8333vh 0 .8333vh 5vh; display: flex; justify-content: center; top: 0;
+}
+#app .cars-shop__cars-list .item.type-1, #app .cars-shop__cars-list .item.type-2 {
+  padding-top: 2.31vh; margin-top: 0!important;
+}
+#app .trade__card-image.player1:hover { background: #0d99cc; }
+#app .trade__card-value .value svg { margin-top: .5vh; }
+#app .trade__card.you .trade__card-button {
+  width: 28.89vh; border-radius: 0; padding-left: 1.67vh; padding-right: 1.67vh;
+  height: 3.4vh; overflow: visible;
+}
+body #app .trade__card.you .trade__card-button:hover { background-color: #9f56d8!important; }
+#app .dice-game__player-card img:first-child, #app .trade__card.you .trade__card-button::after { opacity: 0; }
+#app .trade__card-button.wait, #app .trade__card_player .trade__card-button {
+  width: 28.89vh; border-radius: 0; margin-bottom: -3.2vh; padding-left: 1.67vh;
+  padding-right: 1.67vh; height: 2.35vh; display: flex; align-items: center; justify-content: center;
+}
+#app .trade__card_player .trade__card-button { background: #32c131; }
+#app .trade__card-button.wait { background: #e23924!important; }
+#app .trade__card-button.wait:before { content: "Статус:"; margin-right: .9259vh; }
+#app .trade__card-button.no-ready::after, #app .trade__card-button.ready::after {
+  content: ""; position: absolute; bottom: -3.8vh; left: 0; width: 28.89vh;
+  height: 3.5vh; z-index: -2; border-radius: 0; opacity: 1!important;
+}
+#app .trade__card-button.ready::after { background: #e23924; }
+#app .trade__card-button.no-ready::after { background: #32c131; }
+#app .manage-card__stat, #app .manage__close, #app .manage__modal-close, #app .manage__modal-item,
+#app .st-card__close, #app .trade-skin__bg { filter: grayscale(1); }
+#app .trade-skin__buttons .button--main { background-color: var(--color); color: var(--bg); }
+#app .music_with-hover .music-modal__button:hover, #app .trade-skin__buttons .button--main:hover {
+  box-shadow: 0 1.11vh 2.04vh var(--color-30);
+}
+#app .buy-car-number {
+  background: 0 0; background-color: var(--add-bg); border-radius: 0;
+  padding: 0; width: 92vh; height: 60vh;
+}
+#app .fuel__close .controls-button:hover, #app .fuel__container { background-color: var(--add-bg); }
+#app .buy-car-number .title {
+  text-align: left; font-size: 2.3148vh!important; font-weight: 700!important;
+  background-color: var(--add-bg-2)!important; padding: .8333vh 0 .8333vh .8333vh!important;
+  color: #ffc600;
+}
+#app .buy-car-number .close-button { top: .3vh; right: 1vh; }
+#app .buy-car-number .columns {
+  display: flex; align-items: flex-start; flex-direction: row; padding: 2vh; margin-top: 0;
+}
+#app .buy-car-number .column-title {
+  margin-bottom: 2vh; font-family: var(--font-famaly-all); font-style: normal;
+  font-weight: 400; font-size: 1.8519vh; line-height: 2.3889vh;
+  letter-spacing: -.02em; text-indent: .5556vh; text-transform: lowercase;
+}
+#app .cars-shop, #app .fuel, #app .info-card__head-data .title { font-family: BankGothic; font-style: normal; }
+#app .buy-car-number .columns>div:first-child {
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+#app .buy-car-number .columns>div:first-child .column-title:before {
+  content: "Для начала выберите"; text-transform: initial; text-indent: 0;
+}
+#app .buy-car-number .columns>div:first-child .column-title:after {
+  content: ":"; text-transform: initial; text-indent: .1852vh;
+}
+#app .buy-car-number .number-types button {
+  width: 10vh; height: 3vh; border-radius: 0;
+  background: rgb(255 255 255 / 10%); color: #fff;
+}
+#app .buy-car-number .number-types button.active { background: rgb(0 128 0 / 40%); }
+#app .buy-car-number .columns>div:last-child .column-title:before {
+  content: "А теперь введите номер, который вы хотите установить на свой личный ТС";
+  text-transform: initial; text-indent: 0;
+}
+#app .buy-car-number .columns>div:last-child { width: 49vh; margin-left: 0; }
+#app .buy-car-number .available-symbols, #app .buy-car-number .number-format {
+  color: #ffffffb3; animation: .3s infinite paused blink1;
+}
+#app .buy-car-number .available-symbols, #app .stall__good-data .data>div { margin-top: 1vh; }
+@keyframes blink1 {
+  0% { color: #ffffffb3; }
+  50% { color: #fff; }
+  to { color: #4e4e4e; }
+}
+#app .fuel {
+  display: flex; justify-content: flex-end; align-items: center;
+  margin-left: -10vh; font-weight: 400;
+}
+#app .fuel__container {
+  display: flex; justify-content: center; align-items: center; margin: 0;
+  border-radius: 0; padding: 0 2vh 3vh; width: 42vh;
+}
+#app .fuel-classification>div:first-child .fuel-classification__subtitle,
+#app .fuel-classification__column-before,
+#app .fuel-classification__column.fuel-classification__column_electro.fuel-classification__column_disabled,
+#app .fuel-classification__marker, #app .fuel-classification__title,
+#app .fuel-tank__fill--after, #app .fuel-tank__fill--before,
+#app .fuel-volume-bar, #app .fuel-volume__icon, #app .fuel__close .controls-button--text,
+#app .fuel__close .controls-close--text, #app .fuel__container-before,
+#app .fuel__content>div:nth-child(3) .fuel__subtitle { display: none; }
+#app .fuel__content { width: 100%; }
+#app .fuel__close {
+  justify-content: center; transition: .25s; left: auto!important; right: -1.3vh;
+  top: .5vh!important; display: flex; transform: scale(1.5); align-items: center;
+}
+#app .fuel__close .controls-button { background: #00447c96; height: auto; }
+#app .fuel__close .controls-button:before {
+  content: ""; background: url(${window.yorenovSampHud?.hud?.close_55ec58fa || ''}) center no-repeat;
+  width: 1.8519vh; height: 1.8519vh;
+}
+#app .fuel__title {
+  border: 0; left: -2vh; top: 0; text-indent: .5vh; text-align: left;
+  background: #018affb0; color: #fff; font-size: 2.0370vh; line-height: 1.2963vh;
+  text-transform: lowercase; padding: .8333vh 0 .8333vh 1vh; position: relative; width: 42vh;
+}
+#app .fuel-volume__text {
+  display: flex; justify-content: center; align-items: center; width: 100%;
+}
+#app .fuel-classification__subtitle {
+  color: transparent; font-size: 0; width: 100%; display: flex;
+  justify-content: center; align-items: center; margin-left: -2vh;
+}
+#app .fuel-classification>div:nth-child(2) .fuel-classification__subtitle:before,
+#app .fuel-tank__volume, #app .fuel-volume__text>div:last-child,
+#app .fuel-volume__value_active {
+  font-size: 2.5vh; font-style: normal; color: #e2bd63;
+  text-shadow: .0926vh .1852vh 0 rgba(0,0,0,.25); border-radius: 0; box-shadow: none;
+  text-shadow: .463vh .463vh 0 rgb(0 0 0 / 25%); letter-spacing: .463vh;
+}
+#app .fuel-volume__value_active { display: flex; }
+#app .fuel-volume__value_active:before {
+  content: "В баке:"; padding-right: 1vh; text-transform: initial;
+  letter-spacing: normal; color: #ebebeb;
+}
+#app .fuel-volume__text>div:last-child { color: rgb(235 235 235 / 60%); }
+#app .fuel-classification { flex-direction: column-reverse; }
+#app .fuel-classification>div:nth-child(2) .fuel-classification__subtitle:before {
+  content: "Заправка на:"; letter-spacing: normal!important; color: #ebebeb!important;
+}
+#app .fuel-classification>div:nth-child(2)>div:last-child { height: 2vh; }
+#app .fuel-classification__tank {
+  transform: rotate(90deg); width: 3vh; position: relative; margin: 0;
+  top: 2.54vh; left: 27.7vh;
+}
+#app .fuel__tank-empty {
+  width: 100%; transform: rotate(-90deg); top: -.8vh; left: -4.55vh;
+  position: relative; background: 0 0;
+}
+#app .fuel-tank {
+  height: 36.7vh; background: rgb(255 255 255 / 50%); overflow: visible;
+  width: 1vh; margin-top: -7vh;
+}
+#app .fuel-tank__fill:before {
+  content: ''; background: #fff; box-shadow: 0 0 .9259vh 0 #000;
+  border-radius: 2vh; margin: -1vh; display: flex; width: 1.5vh; height: .8vh;
+}
+#app .fuel-tank__volume {
+  transform: rotate(-90deg); left: -3.7vh; top: -14.5vh;
+  justify-content: flex-end; font-weight: 400!important; color: #529541; font-size: 2.8vh;
+}
+#app .fuel-tank__fill { background: rgba(255,121,0,.5); }
+#app .fuel-classification__content {
+  height: auto; position: absolute; top: 9.5vh; left: -2vh; margin-top: 0;
+}
+#app .fuel-classification__column {
+  margin-right: .7vh; width: 10vh; height: 5vh; border: 0;
+  border-top: .5556vh solid transparent; background-color: var(--add-bg);
+  display: flex; flex-direction: row; align-items: center; justify-content: center;
+  padding: 0; transition: .25s;
+}
+#app .fuel-classification__column:last-child,
+#app .registration-personalization-item:nth-child(4n) { margin-right: 0; }
+#app .fuel-classification__number {
+  margin: 0 .6vh .6vh 0; font-size: 4vh; font-weight: 400; color: #fff;
+  text-shadow: .463vh .463vh 0 rgb(0 0 0 / 25%);
+}
+.report-appeal__list, .report-popularity__list { margin-left: 1vh; margin-right: 1vh; }
+#app .fuel-classification__column:hover .fuel-classification__number,
+#app .fuel-classification__column:hover .fuel-classification__title,
+.report-button:hover .repot-button-title { color: #ffb200; }
+#app .fuel-classification__column.fuel-classification__column_active {
+  border-top: .5556vh solid #ff7900; background: rgb(0 28 0 / 70%);
+}
+#app .fuel-classification__column.fuel-classification__column_electro.fuel-classification__column_electro-active {
+  border-top: .5556vh solid #ff7900; background: rgb(0 28 0 / 70%)!important;
+}
+#app .fuel-button {
+  color: var(--add-text)!important; background-color: var(--add-bg)!important;
+  padding: .4vh 0; text-transform: capitalize; line-height: 2.96vh; opacity: 1;
+  position: absolute; bottom: -15vh; font-weight: 400; font-size: 2vh;
+  left: -2vh; width: 42vh; letter-spacing: normal;
+}
+#app .fuel-button__icon { width: 2.5vh; margin-left: 1vh; margin-top: 0; }
+#app .fuel-button:hover { color: #ffb200!important; opacity: 1; }
+#app .fuel-message { bottom: 5vh; width: 42vh; margin-left: 2vh; }
+#app .fuel-message .fuel__subtitle { font-style: normal; }
+#app .fuel-classification__icon--electro { margin-bottom: 0; }
+#app .fuel-classification__column.fuel-classification__column_electro { width: 42vh; }
+#app .fuel-classification__column.fuel-classification__column_electro .fuel-classification__title {
+  display: block; transform: rotate(0); font-size: 4vh; font-weight: 400;
+  color: #fff; text-shadow: .463vh .463vh 0 rgb(0 0 0 / 25%);
+  margin: 0 .6vh 0 0;
+}
+#app .fuel-tank__battery { background: 0 0; mask: none; overflow: visible; }
+#app .manage__container, #app .manage__modal, #app .st-card__container, #app .stall__container {
+  border-radius: .7407vh; background: 0 0; background-color: var(--all-bg5);
+}
+#app .manage__modal-item:hover {
+  filter: brightness(1); background-color: #303030; box-shadow: 0 1.11vh 2.04vh var(--color-30);
+}
+#app .manage-item__image, #app .manage-row__text, #app .st-card__item-image {
+  filter: grayscale(1) brightness(3);
+}
+#app .manage-card, #app .manage-item, #app .manage-row,
+#app .manage__banner, #app .st-card__item { background: 0 0; background-color: #ffffff40; }
+#app .manage-item:hover, #app .st-card__item:hover, #app .stall__goods { background-color: #ffffff40; }
+#app .manage-card__text, #app .manage__banner-text, #app .manage__banner-title,
+#app .manage__modal-item .text, #app .stall__back, #app .stall__good-data .data .amount,
+#app .stall__good-data .data .name, #app .stall__good-data .data .seller { color: var(--color); }
+#app .manage-row.owner {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+#app .manage__modal button, #app .stall__button { background: #fff; color: #000; }
+#app .manage__modal button:hover { box-shadow: 0 0 1.8519vh #ffffff40!important; }
+#app .stall__head { filter: grayscale(1) brightness(1.5); }
+#app .stall__goods-list__col { transform: scale(1.5); margin-left: 6vh; }
+#app .stall__goods-list__row { margin-top: 4vh; }
+#app .stall__goods-list__row:first-child { margin: 0; }
+#app .stall__goods-list__col:first-child { margin-left: 0; }
+#app .stall__back img { filter: invert(1); }
+#app .stall__goods-container { margin: 0; height: 25vh; }
+#app .stall__goods-list { padding: 4.17vh 0 2.3vh; }
+#app .info-card {
+  background: rgba(0,0,0,.6); border-radius: 0; width: 41.4815vh; height: 22.2222vh;
+}
+#app .info-card .info-card__head { background: 0 0; height: 100%; margin-top: .4vh; }
+#app .info-card__head img.icon { top: 13vh!important; opacity: .5; }
+#app .info-card__head-data {
+  position: absolute; top: 0; left: 0; height: 100%; margin: 0;
+}
+#app .info-card .biz, #app .info-card .house { height: 100%; margin: 0; }
+#app .info-card__head-data .title {
+  font-size: 1.4815vh; line-height: 1.2963vh; font-weight: 400; text-transform: lowercase;
+  background: rgb(13 153 204 / 90%); transform: scale(1,1.5); width: 42vh;
+  padding: .2vh 0 .2vh 1vh;
+}
+#app .info-card .biz .text, #app .info-card .house .text,
+#app .info-card__data-row>div, #app .info-card__head-data .status {
+  background: 0 0; font-family: BankGothic; font-style: normal; font-size: 2.0370vh;
+  line-height: 1.3889vh; text-transform: lowercase; font-weight: 400;
+  text-align: left; color: #ebebeb; text-shadow: .0926vh .1852vh 0 rgba(0,0,0,.25);
+  border-radius: 0; box-shadow: none;
+}
+#app .info-card .biz .text, #app .info-card .house .text, #app .info-card__head-data .status {
+  margin-left: 1.9vh; position: absolute; bottom: 3vh;
+}
+#app .info-card .info-card__data {
+  background: 0 0; padding: 4vh 0 0; height: 100%; bottom: 0;
+  display: flex; align-items: flex-start; justify-content: flex-start;
+}
+#app .info-card__data-row {
+  width: 100%; display: flex; flex-direction: column-reverse; align-items: center;
+}
+#app .info-card .info-card__data-row .title { color: #e2bd63; font-size: 2.3148vh; }
+#app .info-card__data-row>div { margin-bottom: .3704vh; display: flex; }
+#app .info-card .info-card__data-row .text::after { content: ':'; margin-right: 1vh; }
+#app .info-card .params { margin-left: 1.9vh; margin-top: 2vh; }
+#app .info-card .params .info-card__data-row {
+  flex-direction: row-reverse; justify-content: flex-end; margin-top: 0;
+}
+#app .info-card .params .info-card__data-row .title { margin-top: .6481vh; }
+#app .info-card__head-data .status:before {
+  content: "Статус:"; margin-right: 1vh; color: #ebebeb;
+}
+#app .info-card .biz .text>span { color: #ebebeb!important; }
+#app .info-card .house .text>span { margin-top: .7vh; }
+#app .info-card__head-data .status { color: #529541; display: flex; }
+#app .info-card__head-data .status.closed { color: #e23924; }
+#app .info-card .params>div:last-child .title { color: #529541; }
+.capture.iface-centered { justify-content: flex-start; }
+#app .capture-table {
+  bottom: 27vh; left: 4vh; background: 0 0; background-color: #00000080;
+  border-radius: 0; align-items: flex-start; flex-direction: column; padding: 3.4vh 2vh 1vh;
+}
+#app .capture-table__col .name, #app .capture-table__col-kills, #app .capture-table__timer {
+  text-shadow: 0 -.1852vh 0 #000,0 -.1852vh 0 #000,0 .1852vh 0 #000,0 .1852vh 0 #000,-.1852vh 0 0 #000,.1852vh 0 0 #000,-.1852vh 0 0 #000,.1852vh 0 0 #000,-.0926vh -.1852vh 0 #000,.0926vh -.1852vh 0 #000,-.0926vh .1852vh 0 #000,.0926vh .1852vh 0 #000,-.1852vh -.0926vh 0 #000,.1852vh -.0926vh 0 #000,-.1852vh .0926vh 0 #000,.1852vh .0926vh 0 #000,-.1852vh -.1852vh 0 #000,.1852vh -.1852vh 0 #000,-.1852vh .1852vh 0 #000,.1852vh .1852vh 0 #000,-.1852vh -.1852vh 0 #000,.1852vh -.1852vh 0 #000,-.1852vh .1852vh 0 #000,.1852vh .1852vh 0 #000;
+}
+.capture-table__col { flex-direction: row-reverse; }
+.capture-table__col-kills {
+  font-style: normal!important; color: red!important; font-size: 2.4vh!important;
+  width: auto!important; height: auto!important;
+}
+.capture-table__col .name, .capture-table__timer {
+  font-style: normal!important; font-size: 2vh!important; font-weight: 800!important;
+}
+.capture-table__col .name { color: #dcdddf!important; }
+.capture-table__timer { position: absolute; bottom: 6vh; left: 2.7vh; color: #09bb09!important; }
+.capture-table__timer:before { content: "Время:"; margin-right: .8333vh; }
+#app .cars-shop { text-transform: lowercase; text-shadow: .463vh .463vh 0 rgb(0 0 0 / 25%); }
+#app .cars-shop__close { background: rgba(226,57,36,.5); border-radius: 0; left: auto; right: 2vw; }
+#app .cars-shop__help, #app .cars-shop__info {
+  right: 4vh; background: rgba(0,0,0,.5); border-radius: 0;
+}
+#app .cars-shop__help { bottom: 4vh; height: 13vh; align-items: flex-start; }
+#app .cars-shop__info { top: 27vh; left: auto; }
+#app .cars-shop__bank {
+  top: auto; bottom: 0; right: auto; font-size: 2.6vh; line-height: 2.3vh;
+  font-weight: 500; background: rgba(0,0,0,.5); padding: 1vh 2vh 1vh 1vh;
+  color: #ebebeb; text-shadow: none;
+}
+#app .cars-shop__cars {
+  background: 0 0; margin: 0; width: 54vh; bottom: -13vh; left: 53%;
+  transform: translateX(-50%) rotateZ(-90deg);
+}
+#app .cars-shop__cars-list .item .item-logo img, #app .cars-shop__help--arrow,
+#app .cars-shop__info-model .data-meta, #app .cars-shop__info-model .logo { display: none; }
+#app .cars-shop__cars-list { margin-top: 0; margin-right: 0; height: 36vh; width: 5vh; }
+#app .cars-shop__cars-list .item { width: 100vh; pointer-events: none; }
+#app .cars-shop__cars-list .item.type-2 { pointer-events: auto; }
+#app .cars-shop__cars-list .item.type-1, #app .cars-shop__cars-list .item.type-2 {
+  filter: none; font-size: 2.96vh; color: #fff;
+}
+#app .cars-shop__cars-list .item .text, #app .cars-shop__help--button {
+  color: transparent; text-shadow: none;
+}
+#app .cars-shop__cars-list>div:nth-child(2).type-2 { padding: 3.5vh 0; }
+#app .cars-shop__cars:after, #app .cars-shop__cars:before {
+  position: absolute; top: 7.6vh; z-index: -11;
+}
+#app .cars-shop__cars:after, #app .cars-shop__cars:before,
+#app .cars-shop__help--button:after, #app .cars-shop__help--button:before {
+  content: ""; transform: rotate(90deg); width: 5.5vh; height: 4.5vh;
+  background: url(${window.yorenovSampHud?.hud?.arrow_cars_shop || ''}) center/cover no-repeat;
+  display: flex; justify-content: center; align-items: center;
+}
+#app .cars-shop__cars:after { top: 18.2vh; transform: rotate(-90deg); }
+#app .cars-shop__help--button {
+  position: absolute; bottom: 2.8vh; right: 5vh; display: flex;
+  width: auto; height: auto; background: 0 0;
+}
+#app .cars-shop__help--button:before { height: 5.5vh; transform: rotate(0); margin-right: 1.5vh; }
+#app .cars-shop__help .text {
+  margin: 0; background: rgb(13 153 204 / 90%); padding: 0 2vh; text-shadow: none;
+}
+#app .cars-shop__help--button:after { height: 5.5vh; transform: rotate(180deg); }
+#app .cars-shop__bank img { margin: 0 0 .5vh .93vh; width: 1.3vh; }
+#app .cars-shop__info-model .data-name:before { content: "Название:"; }
+#app .cars-shop__info-model .data-name {
+  font-weight: 400; display: flex; flex-direction: column; align-items: center;
+}
+#app .cars-shop__info-buttons .button, #app .cars-shop__info:before {
+  font-size: 2.6vh; line-height: 2.3vh; font-weight: 500; color: #ebebeb; text-shadow: none;
+}
+#app .cars-shop__info-buttons .button img, #app .cars-shop__result-buttons>div>img,
+#app .cars-shop__result-data .position-name, #app .cars-shop__result-data .positions>div:first-child,
+#app .dice-game__money img:first-child, #app .dice-game__result-roll .roll-img,
+#app .dice-game__result-roll .text { display: none; }
+#app .cars-shop__info:before {
+  content: "vehicle"; width: 41vh; background: rgb(13 153 204 / 90%);
+  padding: 0 0 .2vh 2vh; position: absolute; left: 0; top: 0; text-indent: 2vh;
+}
+#app .cars-shop__info-model { justify-content: center; }
+#app .cars-shop__info-model .data { margin-left: 0; }
+#app .cars-shop__info--text {
+  font-size: 2.96vh; line-height: 2.87vh; width: 96%; text-align: center; margin-left: .8vh;
+}
+#app .cars-shop__info-colors { justify-content: center; margin-top: 2.3vh; }
+#app .admin-bottom__tabs .tab, #app .admin-menu__item,
+#app .cars-shop__info-colors .color, #app .cars-shop__info-colors .color-bl { border-radius: 0; }
+#app .cars-shop__info-buttons .button {
+  border-radius: 0; width: 50%; background: rgba(0,0,0,.5);
+  padding: 0 0 .2vh; height: 3.5vh;
+}
+#app .cars-shop__info-buttons .button:hover { box-shadow: none; color: #f7c822; }
+#app .cars-shop__info-buttons .button:last-child:before { content: "Тест-Драйв"; }
+#app .cars-shop__info-buttons { position: absolute; width: 40.85vh; left: 0; bottom: -4.5vh; }
+#app .cars-shop__result {
+  background: 0 0; font-family: GothamPro; text-transform: initial;
+  font-weight: 700; text-shadow: none;
+}
+#app .cars-shop__result-data {
+  background: 0 0; background-color: var(--add-bg); filter: none;
+  padding: 5vh 2vh 6vh; height: auto!important; position: relative;
+}
+#app .cars-shop__result-data .title {
+  position: absolute; top: 0; left: 0; text-indent: .8vh; font-size: 1.5vh;
+  background-color: var(--add-bg-2); padding: .8333vh 0 .8333vh .8333vh;
+  color: transparent; width: 36.11vh; text-align: left; height: 3.2vh;
+}
+#app .cars-shop__result-data .positions:before,
+#app .cars-shop__result-data .positions>div:last-child:before {
+  content: "Вы действительно хотите купить этот транспорт?";
+  font-size: 1.2vh; line-height: 100%; color: #fff; margin-bottom: .5vh;
+}
+#app .cars-shop__result-data .position:last-child {
+  margin-top: 0; display: flex; justify-content: flex-start;
+}
+#app .cars-shop__result-data .positions>div:last-child:before {
+  content: "Его цена составляет:"; margin-bottom: 0; margin-right: .5vh;
+}
+#app .cars-shop__result-data .position-value {
+  font-size: 1.2vh; line-height: 100%; text-indent: .5vh;
+}
+#app .cars-shop__result-buttons {
+  display: flex; align-items: center; justify-content: center; margin-top: -4vh;
+}
+#app .cars-shop__result-buttons>div {
+  box-shadow: none!important; color: #fff!important; background: #000!important;
+  border: .1852vh solid #fff; opacity: 1!important; margin-top: 0;
+  padding: .5vh 1vh; height: auto; font-size: 1.3vh; border-radius: 1vh;
+}
+#app .cars-shop__result-button.buy { margin-right: .5vh; }
+#app .cars-shop__result-buttons>div:hover { border: .1852vh solid #85171a; }
+#app .cars-shop__result-data .title:before { content: "Автосалон"; color: #ffc600; }
+#app .cars-shop__result-data.long { background-image: none; }
+#app .dice-game.dice-window {
+  border-radius: 0; background: #121112; padding: 3.33vh 2.69vh 2vh; width: 70vh;
+}
+#app .dice-game.dice-window:before {
+  content: ""; position: absolute; width: 68vh; height: 100%;
+  bottom: 1vh; left: 1vh; border: .1852vh solid #ffffff2b;
+}
+#app .dice__title { position: absolute; top: .93vh; margin-left: 1.2vh; }
+#app .dice { font-family: BankGothic; font-style: normal; }
+#app .dice__close { top: .5vh; }
+#app .dice-game__result {
+  width: 29vh; border: .1852vh solid #ffffff2b; margin-top: 2vh;
+  align-items: flex-end; padding: .5vh; height: 20vh;
+}
+#app .dice-game__result-roll .roll {
+  width: 28vh; height: 3vh; background: green; display: flex; flex-direction: row;
+  font-size: 1.7vh; font-weight: 400; margin: 0 -.2vh 0 0;
+}
+#app .dice-game__result-roll .roll:before { content: "бросить ["; }
+#app .dice-game__result-roll .roll:after { content: "сек. ]"; }
+#app .dice-game__result-roll .roll .value { position: relative; margin: 0 1vh; }
+#app .dice-game__money .data .value img { display: block; margin-bottom: 0; }
+#app .dice-game__money .data {
+  display: flex; justify-content: flex-start; align-items: center; margin: 0;
+}
+#app .dice-game__player-card .type, #app .dice-game__player-status--money { display: none; }
+#app .dice-game__money .data .value {
+  display: flex; align-items: center; margin: 0; color: #30851a; font-size: 2.5vh;
+}
+#app .dice-game__money .data>div, #app .dice-game__player-card .name,
+#app .dice-game__player-icon, #app .dice-game__player-status--money {
+  font-size: 1.5vh; font-weight: 400; color: #fff;
+}
+#app .dice-game__money .data>div { display: flex; }
+#app .dice-game__money .data .text:after { content: ":"; }
+#app .dice-game__players>div:first-child .dice-game__player-status--money {
+  position: absolute; top: 7vh; left: 1.5vh; background: 0 0; display: flex;
+  width: auto; color: #30851a; margin-left: .2vh; font-size: 2.5vh;
+}
+#app .dice-game__players>div:first-child .dice-game__player-status--money:before {
+  content: "Ваша ставка:"; color: #fff; font-size: 1.5vh;
+}
+#app .dice-game__player-status--money img { margin-bottom: 0; }
+#app .dice-game__block:last-child { margin-top: 5vh; }
+#app .dice-game__player-card {
+  display: flex; flex-direction: row-reverse; justify-content: space-between;
+  padding: 0; background: 0 0; height: auto; width: 28vh;
+}
+#app .dice-game__player-card .name, #app .dice-sa__list { margin: 0; }
+#app .dice-game__player-card .name, #app .dice-game__player-icon { font-size: 2vh; }
+#app .dice-game__player-icon {
+  background: 0 0; display: flex; justify-content: flex-end;
+}
+#app .dice-game__player-icon:before { margin-right: 1.2vh; }
+#app .dice-game__player { margin-top: 0; }
+#app .dice-game__result-roll .roll:hover { background: #7d7c7d; }
+#app .dice-game__player-status { margin-left: -6.5vh; }
+#app .dice-game__player-status--text { background: 0 0; filter: grayscale(1); }
+#app .dice-game__result-data .dice { transform: scale(.8); }
+#app .dice-game__result-data .dice:last-child { right: 2.78vh; bottom: 4.93vh; }
+#app .dice-game__result-data .dice:first-child { top: -15.39vh; left: 2.5vh; }
+#app .dice-game__result-data .number {
+  line-height: normal; width: 28vh; height: 3vh; background: #7d7c7d;
+  display: flex; flex-direction: row; font-size: 1.7vh; font-weight: 400;
+  margin: 0 -.2vh 0 0; justify-content: center; align-items: center;
+}
+#app .dice-queries__item-title .icon, #app .dice-queries__item-title .name span,
+#app .dice-sa__item-price .ruble { display: none; }
+#app .dice-game__result-data .number:before { content: "у вас выпало"; }
+#app .dice-sa .dice__title {
+  top: -3.4vh; transform: none; left: 0; background: #121112; width: 38.24vh;
+  text-align: center; margin: 0!important; font-size: 1.5vh; padding: .5vh 0;
+}
+#app .dice-sa.dice-window { border-radius: 0; background: #121112; padding: .5vh; }
+#app .dice-sa__item {
+  border-radius: 0; background: 0 0; justify-content: center; align-items: center;
+  gap: 1vh; border: .1852vh solid transparent;
+}
+#app .dice-sa__item:hover { border: .1852vh solid #ffffff9c; }
+#app .dice-sa__item:hover .dice-sa__item-name,
+#app .dice-sa__item:hover .dice-sa__item-price,
+#app .dice-sa__item:hover .dice-sa__item-text { color: #fff; }
+#app .dice-sa__item-name { color: #ffffff99; }
+#app .dice-sa__item-price, #app .dice-sa__item-text {
+  font-weight: 400; display: flex; gap: .5vh; color: #ffffff99;
+}
+#app .dice-sa__item-price:before, .dice-sa__item-text:before { content: "["; }
+#app .dice-sa__item-price:after, .dice-sa__item-text:after { content: "]"; }
+#app .dice-sa__item-price img { margin-bottom: .1vh; }
+#app .dice-queries.dice-window {
+  border-radius: 0; background: #121112; padding: 1vh; width: 70vh;
+}
+#app .dice-modal__title, #app .dice-queries.dice-window .dice__title {
+  top: -3.4vh; transform: none; left: 0; background: #121112; width: 70vh;
+  text-align: center; margin: 0!important; font-size: 1.5vh; padding: .2vh 0;
+  transform: scale(1,1.5);
+}
+#app .dice-queries.dice-window .dice__content {
+  justify-content: center; flex-direction: column; align-items: center; display: flex;
+}
+#app .dice-queries__list-wrapper { width: 68vh; margin-left: 0; padding-right: 1vh; }
+#app .dice-queries.dice-window .dice__close { top: -3.5vh; z-index: 2; right: .2vh; }
+#app .dice-queries__list { margin: 0; padding: 0!important; }
+#app .dice-queries__list .simplebar-content, .report-side, .report-side__content { padding: 0!important; }
+#app .dice-queries__item {
+  border-radius: 0; background: 0 0; border: .3vh solid #ffffff2b;
+  border-left-color: rgb(13 153 204); width: 100%; min-height: 18vh;
+  padding: 1vh 1.85vh; display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+}
+#app .dice-game__result-data, #app .dice-queries__item-title .name { margin: 0; }
+#app .dice-queries__item-bet {
+  display: flex; justify-content: flex-start; margin: .5vh 0;
+}
+#app .dice-queries__item-bet .text, #app .dice-queries__item-bet .value,
+#app .dice-queries__item-player .name, #app .dice-queries__item-players--connect .text,
+#app .dice-queries__item-players:before, #app .dice-queries__item-title .name,
+#app .dice__button .text { font-size: 1.5vh; font-weight: 400; transform: scale(1,1.5); }
+#app .dice-queries__item-bet .value img { height: 1.2vh; width: 1.5vh; }
+#app .dice-queries__item-bet .text:after { content: ":"; }
+#app .dice-queries__item-bet .value { color: #30851a; margin-top: .1vh; font-size: 2.5vh; }
+#app .dice-queries__item-bet .text { color: #fff; display: flex; }
+#app .dice-queries__item-players>div:first-child {
+  position: absolute; display: block; top: 5.3vh; left: -100%;
+}
+#app .dice-queries__item-players>div:first-child .name:before {
+  content: "предложил:"; margin-right: 1vh;
+}
+#app .dice-queries__item-players:before {
+  content: "Подключились:"; color: #fff; margin-bottom: .5vh;
+}
+#app .dice-modal__content>div, #app .dice-types__item .name { margin: 0; }
+#app .dice-queries__item-player {
+  background: 0 0; border-radius: 0; padding: 0; height: auto;
+}
+#app .dice-queries__item-player:after { content: "/"; }
+#app .connect__background, #app .death-waves, #app .dice-players__item .ok,
+#app .dice-queries__item-player img.type, #app .dice-queries__item-player img:first-child,
+#app .dice-queries__item-players--connect img, #app .dice-types__item .icon,
+#app .dice-types__item .icon-hover, #app .dice-types__item .ok, #app .dice__button img,
+#app .game-text--background, #app .login-head-icon, #app .login-head__subtitle,
+#app .login-head__username:before, #app .registration__title,
+#app .report-button--overlay { display: none; }
+#app .dice-queries__item-player .name {
+  margin: 0; display: flex; gap: .5vh; color: #e2bd63;
+}
+#app .dice-queries__item-players--connect .text,
+#app .dice-queries__item-players>div:first-child .name { color: #fff; }
+#app .dice-queries__item-players {
+  margin-top: 2.6vh; display: flex; align-items: flex-start; flex-direction: column;
+  position: relative; left: 50%; top: -8.12vh; width: 50%;
+}
+#app .dice-queries__item-players--connect {
+  position: absolute; top: 8vh; left: -31.4vh; border-radius: 0; background: 0 0;
+  border: .3vh solid #ffffff2b; box-shadow: none; width: 77%;
+}
+#app .dice-queries__item-players--connect:hover {
+  background: green; border: .3vh solid green;
+}
+#app .dice__button {
+  border-radius: 0; background: 0 0; border: .3vh solid #ffffff2b;
+  box-shadow: none; padding: 1vh; width: 40%; position: relative;
+}
+#app .dice-modal .dice__button { bottom: -6vh; }
+#app .dice__button:hover { border: .3vh solid #fff; }
+#app .dice-modal__container { width: 70vh; height: 105%; top: 0; left: 0; }
+#app .dice-modal { border-radius: 0; background: #121112; padding: 3vh; width: 100%; height: 100%; }
+#app .dice-modal__title { position: absolute; line-height: 1.94vh; }
+#app .dice-modal__content { align-items: center; padding: 2vh 0 0; }
+#app .dice-modal__content>div:nth-child(3) { padding: 3vh 0 0; }
+#app .dice-modal__content>div:nth-child(5) { padding: 4vh 0 0; }
+#app .dice-modal__content>div:first-child:after, #app .dice-modal__title2:before {
+  content: ""; width: 100%; background: #ffffff26; position: absolute;
+  top: 13.5vh; left: 2.5vh; height: .25vh;
+}
+#app .dice-modal__content>div:first-child:after { top: 3.5vh; height: .2vh; }
+#app .dice-modal__content>div:nth-child(3):before { top: 23.5vh; }
+#app .dice-modal__content>div:nth-child(5):before { top: 31.5vh; }
+#app .dice-players__item, #app .dice-types__item {
+  border-radius: 0; background: #262626; justify-content: center; align-items: center;
+}
+#app .dice-players__item.selected, #app .dice-types__item.selected { background: green; }
+#app .dice-players__item:hover, #app .dice-types__item:hover { background: #646464; }
+#app .dice-players__item, #app .dice-types__item .name { color: #fff; font-size: 1.5vh; }
+#app .dice__input {
+  height: 4vh; padding: 1vh 1.39vh 0; justify-content: space-between;
+  transition-duration: .25s; border-radius: .8vh; background: #000;
+  border: .1852vh solid #ffffffb0; margin: .5vh 0 0;
+}
+#app .dice__input--placeholder {
+  font-family: GothamPro; height: 4vh; padding-top: 1.39vh; padding-left: 1.6vh;
+  left: 0; top: .5vh;
+}
+#app .casino-rullet-confirm-bet {
+  background-color: var(--bg-60); padding: 2vh; border-radius: 1vh;
+}
+#app .roll-prizes__item--icon { filter: grayscale(1) contrast(2); }
+#app .music, #app .music-modal--container, #app .roll-lever__lever {
+  background: 0 0; background-color: var(--bg-80);
+}
+#app .roll-lever__lever--main, #app .roll-result__bg { filter: grayscale(1); }
+#app .music-modal--container { box-shadow: 0 0 20vh var(--color-30); }
+#app .music-modal__button { background-color: var(--color)!important; color: var(--bg)!important; }
+`;
   const CSS = "\nbody {\n  font-family: var(--font-famaly-all);\n}\n\n.nelacoste-mods-prev-mn {\n  pointer-events: none; \n  width: 11vh;\n  height: 3vh;\n  margin-left: 2vh;\n}\n\n#app .hud-radmir-radar {\n  overflow: hidden;\n  width: 23vh;\n  height: 23vh;\n  left: 6vh;\n  bottom: 5vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  transform: scale3d(0.9, 0.9, 1);\n  transform-origin: 0% 100% 0px;\n}\n#app .hud-radmir-radar__radar,\n#app .hud-hassle-map,\n#app .hud-hassle-map .map-mask {\n  border-radius: 0;\n}\n#app .hud-radmir-radar__radar > img,\n#app .hud-hassle-map > img {\n  display: none;\n}\n#app .hud-hassle-map .map-mask {\nheight: 155% !important;\nwidth: 155% !important;\n}\n#app .hud-radmir-wanted {\ndisplay: none;\n}\n\n@font-face {\nfont-family: GothamPro;\nsrc: url(Nelacoste-mods/font/GothamPro-Black.ttf) format(\"truetype\");\nfont-weight: 900;\nfont-style: normal;\n}\n@font-face {\nfont-family: GothamPro;\nsrc: url(Nelacoste-mods/font/GothamPro-BlackItalic.ttf) format(\"truetype\");\nfont-weight: 900;\nfont-style: italic;\n}\n@font-face {\nfont-family: GothamPro;\nsrc: url(Nelacoste-mods/font/GothamPro-Bold.ttf) format(\"truetype\");\nfont-weight: 700;\nfont-style: normal;\n}\n@font-face {\nfont-family: GothamPro;\nsrc: url(Nelacoste-mods/font/GothamPro-Medium.ttf) format(\"truetype\");\nfont-weight: 500;\nfont-style: normal;\n}\n@font-face {\nfont-family: GothamPro;\nsrc: url(Nelacoste-mods/font/GothamPro.ttf) format(\"truetype\");\nfont-weight: 400;\nfont-style: normal;\n}\n@font-face {\nfont-family: GothamPro;\nsrc: url(Nelacoste-mods/font/GothamPro-Light.ttf) format(\"truetype\");\nfont-weight: 300;\nfont-style: normal;\n}\n@font-face {\nfont-family: GothamPro;\nsrc: url(Nelacoste-mods/font/GothamPro-LightItalic.ttf) format(\"truetype\");\nfont-weight: 300;\nfont-style: italic;\n}\n@font-face {\nfont-family: ALSRubl;\nsrc: url(Nelacoste-mods/font/ALSRubl.ttf) format(\"truetype\");\nfont-weight: 400;\nfont-style: normal;\n}\n@font-face {\n  font-family: SAfonts;\n  font-weight: 600;\n  font-style: normal;\n  src: url(Nelacoste-mods/font/SAfonts-Regular.ttf) format(\"truetype\");\n}\n@font-face {\n  font-family: \"BankGothic\";\n  font-weight: 500;\n  font-style: normal;\n  src: url(Nelacoste-mods/font/BankGothicRUSSMedium.ttf) format(\"truetype\");\n}\n@font-face {\n  font-family: \"PricedownRus\";\n  font-weight: normal;\n  font-style: normal;\n  src: url(Nelacoste-mods/font/PricedownRus.ttf) format(\"truetype\");\n}\n\n:root {\n--bg: #000;\n  --bg-20: #00000033;\n  --bg-40: #00000066;\n  --bg-50: #00000080;\n  --bg-60: #00000099;\n  --bg-80: #000000cc;\n  \n--color: #fff;\n  --color-10: #ffffff1a;\n  --color-30: #ffffff4d;\n\n--font-famaly-all: GothamPro, \"Open Sans\";\n\n--add-bg: #000000cc;\n--add-bg-2: black;\n--progress-bg: black;\n--item-select-active: #85171a;\n--item-color-shadow: #85171a99;\n--color-buttom-active: #00800066;\n--color-buttom-hover: #0080001a;\n--border-container: 0.1852vh solid #fff;\n--border-container-active: 0.1852vh solid #85171a;\n--border-seriy: 0.3704vh solid #797778;\n--border-bottom-white: 0.4630vh solid #ffffff1a;\n--add-text: white;\n}\n\n.nelacoste-mods-hud {  \n  width: 100vw;\n  height: 100vh;\n  pointer-events: none;\n  z-index: -1;\n}\n.nelacoste-mods-hud-base {\n  transform-origin: top right;\n  position: absolute;\n  right: 0;\n  top: 0;\n}\n\n.nelacoste-mods-hud__radar-border {\n  position: absolute;\n  transform-origin: bottom left;\n  left: 4.8vh;\n  bottom: 3.8vh;\n}\n.nelacoste-mods-radar__images {\n  width: 23.1vh;\n  height: 23.1vh;\n}\n\n.nelacoste-mods-hud__green-zone {\n  position: absolute;\n  transform-origin: bottom right;\n  right: 8vh ;\n  bottom: 5vh;\n  transition: all .35s ease;\n  z-index: -1;\n}\n.nelacoste-mods-green-zone__image {\n  width: 11.3889vh;\n  height: 4.8148vh;\n}\n\n.nelacoste-mods-hud__logo {\n  position: absolute;\n  top: 1vh;\n  right: 4.7222vh;\n  transform-origin: top right;\n}\n.nelacoste-mods-logo__bonus {\n  background-color: #000;\n  right: -1.2963vh;\n  \n  top: 3.7037vh;\n  font-style: normal;\n  width: 2.9630vh;\n  height: 2.9630vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-size: 1.4815vh;\n  color: #fff;\n  font-weight: 700;\n  position: absolute;\n  border-radius: 50%;\n  font-weight: 900;\n}\n.nelacoste-mods-logo__image {\n\n  background-size: contain;\n  background-repeat: no-repeat;\n  background-position: right;  \n  width: 20.9259vh;\n  height: 5.5556vh;\n}\n\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"1\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/1.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"2\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/2.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"3\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/3.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"4\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/4.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"5\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/5.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"6\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/6.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"7\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/7.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"8\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/8.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"9\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/9.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"10\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/10.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"11\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/11.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"12\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/12.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"13\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/13.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"14\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/14.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"15\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/15.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"16\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/16.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"17\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/17.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"18\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/18.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"19\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/19.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"20\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/20.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"21\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/21.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"22\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/22.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"23\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/23.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"24\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/24.png);\n}\n.nelacoste-mods-logo-1 .nelacoste-mods-logo__image[data-server=\"25\"] {\n  background-image: url(Nelacoste-mods/img/logo-1/25.png);\n}\n\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"1\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/1.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"2\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/2.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"3\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/3.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"4\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/4.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"5\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/5.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"6\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/6.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"7\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/7.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"8\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/8.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"9\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/9.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"10\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/10.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"11\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/11.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"12\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/12.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"13\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/13.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"14\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/14.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"15\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/15.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"16\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/16.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"17\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/17.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"18\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/18.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"19\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/19.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"20\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/20.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"21\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/21.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"22\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/22.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"23\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/23.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"24\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/24.png);\n}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image[data-server=\"25\"] {\n  background-image: url(Nelacoste-mods/img/logo-2/25.png);\n}.nelacoste-mods-hud__weapon {\n  position: absolute;\n  top: 4.5370vh;\n  right: 26.6667vh;\n  \n}\n.nelacoste-mods-weapon__icon {\n\n  height: 12.8704vh;\n  width: 12.8704vh;\n}\n.nelacoste-mods-weapon__ammo {\n  position: absolute;\n  right: -2.5926vh;\n  top: 10.0000vh;\n  color: #c8e0fa;\n  width: 18.5185vh;\n  text-align: center;\n  display: flex;\n  flex-direction: row;\n  align-items: flex-end;\n  justify-content: center;\n  \n}\n.nelacoste-mods-weapon__ammo #nelacoste-mods-ammo__in-clip,\n.nelacoste-mods-weapon__ammo #nelacoste-mods-ammo__total {\n  font-family: GothamPro;\n  font-weight: 900;\n  font-size: 2.3148vh;\n  text-shadow: 0 -0.1852vh 0 #000000, 0 -0.1852vh 0 #000000, 0 0.1852vh 0 #000000,\n    0 0.1852vh 0 #000000, -0.1852vh 0 0 #000000, 0.1852vh 0 0 #000000, -0.1852vh 0 0 #000000,\n    0.1852vh 0 0 #000000, -0.0926vh -0.1852vh 0 #000000, 0.0926vh -0.1852vh 0 #000000, -0.0926vh 0.1852vh 0 #000000,\n    0.0926vh 0.1852vh 0 #000000, -0.1852vh -0.0926vh 0 #000000, 0.1852vh -0.0926vh 0 #000000,\n    -0.1852vh 0.0926vh 0 #000000, 0.1852vh 0.0926vh 0 #000000, -0.1852vh -0.1852vh 0 #000000,\n    0.1852vh -0.1852vh 0 #000000, -0.1852vh 0.1852vh 0 #000000, 0.1852vh 0.1852vh 0 #000000,\n    -0.1852vh -0.1852vh 0 #000000, 0.1852vh -0.1852vh 0 #000000, -0.1852vh 0.1852vh 0 #000000, 0.1852vh 0.1852vh 0 #000;\n}\n.nelacoste-mods-weapon__ammo #nelacoste-mods-ammo__total::before {\n  content: \"-\";\n  margin-right: 0.3704vh;\n}\n\n.nelacoste-mods-hud__wanted {\n  position: absolute;\n  right: 8.7037vh;\n  top: 22.6852vh;\n}\n.nelacoste-mods-wanted__row {\n  display: flex;\n  flex-direction: row;\n}\n.nelacoste-mods-wanted__row > img {\n  width: 5.0926vh;\n  height: 5.0926vh;\n}\n.nelacoste-mods-hud__wanted--always-show .nelacoste-mods-wanted__inactive {\n  opacity: 0;\n}\n\n.nelacoste-mods-hud__cash {\n  position: absolute;\n  right: 8.8889vh;\n  top: 16.0185vh;\n  transform: scale(1, 0.85);\n  display: inline-flex;\n  align-items: center;\n}\n.nelacoste-mods-hud__cash #nelacoste-mods-cash__value::before {\n  position: absolute;\n  content: \"j\";\n  font-family: \"ALSRubl\";\n  left: -3.8889vh;\n  z-index: -1;\n  margin-top: 0.2778vh;\n  color: #36662c;\n  text-shadow: 0 -0.4630vh 0 #000300, 0 -0.4630vh 0 #000300, 0 0.4630vh 0 #000300,\n    0 0.4630vh 0 #000300, -0.4630vh 0 0 #000300, 0.4630vh 0 0 #000300, -0.4630vh 0 0 #000300,\n    0.4630vh 0 0 #000300, -0.0926vh -0.4630vh 0 #000300, 0.0926vh -0.4630vh 0 #000300, -0.0926vh 0.4630vh 0 #000300,\n    0.0926vh 0.4630vh 0 #000300, -0.4630vh -0.0926vh 0 #000300, 0.4630vh -0.0926vh 0 #000300,\n    -0.4630vh 0.0926vh 0 #000300, 0.4630vh 0.0926vh 0 #000300, -0.1852vh -0.4630vh 0 #000300,\n    0.1852vh -0.4630vh 0 #000300, -0.1852vh 0.4630vh 0 #000300, 0.1852vh 0.4630vh 0 #000300,\n    -0.4630vh -0.1852vh 0 #000300, 0.4630vh -0.1852vh 0 #000300, -0.4630vh 0.1852vh 0 #000300,\n    0.4630vh 0.1852vh 0 #000300, -0.2778vh -0.4630vh 0 #000300, 0.2778vh -0.4630vh 0 #000300,\n    -0.2778vh 0.4630vh 0 #000300, 0.2778vh 0.4630vh 0 #000300, -0.4630vh -0.2778vh 0 #000300,\n    0.4630vh -0.2778vh 0 #000300, -0.4630vh 0.2778vh 0 #000300, 0.4630vh 0.2778vh 0 #000300,\n    -0.3704vh -0.4630vh 0 #000300, 0.3704vh -0.4630vh 0 #000300, -0.3704vh 0.4630vh 0 #000300,\n    0.3704vh 0.4630vh 0 #000300, -0.4630vh -0.3704vh 0 #000300, 0.4630vh -0.3704vh 0 #000300,\n    -0.4630vh 0.3704vh 0 #000300, 0.4630vh 0.3704vh 0 #000300, -0.4630vh -0.4630vh 0 #000300,\n    0.4630vh -0.4630vh 0 #000300, -0.4630vh 0.4630vh 0 #000300, 0.4630vh 0.4630vh 0 #000300,\n    -0.4630vh -0.4630vh 0 #000300, 0.4630vh -0.4630vh 0 #000300, -0.4630vh 0.4630vh 0 #000300,\n    0.4630vh 0.4630vh 0 #000300;\n  font-size: 5.0926vh;\n}\n.nelacoste-mods-hud__cash #nelacoste-mods-cash__value {\n  font-weight: 900;\n  display: inline-block;\n  letter-spacing: 0.2778vh;\n  font-family: SAfonts;\n  font-style: normal;\n  color: #36662c;\n  font-size: 7.5000vh;\n  text-shadow: 0 -0.4630vh 0 #000300, 0 -0.4630vh 0 #000300, 0 0.4630vh 0 #000300,\n    0 0.4630vh 0 #000300, -0.4630vh 0 0 #000300, 0.4630vh 0 0 #000300, -0.4630vh 0 0 #000300,\n    0.4630vh 0 0 #000300, -0.0926vh -0.4630vh 0 #000300, 0.0926vh -0.4630vh 0 #000300, -0.0926vh 0.4630vh 0 #000300,\n    0.0926vh 0.4630vh 0 #000300, -0.4630vh -0.0926vh 0 #000300, 0.4630vh -0.0926vh 0 #000300,\n    -0.4630vh 0.0926vh 0 #000300, 0.4630vh 0.0926vh 0 #000300, -0.1852vh -0.4630vh 0 #000300,\n    0.1852vh -0.4630vh 0 #000300, -0.1852vh 0.4630vh 0 #000300, 0.1852vh 0.4630vh 0 #000300,\n    -0.4630vh -0.1852vh 0 #000300, 0.4630vh -0.1852vh 0 #000300, -0.4630vh 0.1852vh 0 #000300,\n    0.4630vh 0.1852vh 0 #000300, -0.2778vh -0.4630vh 0 #000300, 0.2778vh -0.4630vh 0 #000300,\n    -0.2778vh 0.4630vh 0 #000300, 0.2778vh 0.4630vh 0 #000300, -0.4630vh -0.2778vh 0 #000300,\n    0.4630vh -0.2778vh 0 #000300, -0.4630vh 0.2778vh 0 #000300, 0.4630vh 0.2778vh 0 #000300,\n    -0.3704vh -0.4630vh 0 #000300, 0.3704vh -0.4630vh 0 #000300, -0.3704vh 0.4630vh 0 #000300,\n    0.3704vh 0.4630vh 0 #000300, -0.4630vh -0.3704vh 0 #000300, 0.4630vh -0.3704vh 0 #000300,\n    -0.4630vh 0.3704vh 0 #000300, 0.4630vh 0.3704vh 0 #000300, -0.4630vh -0.4630vh 0 #000300,\n    0.4630vh -0.4630vh 0 #000300, -0.4630vh 0.4630vh 0 #000300, 0.4630vh 0.4630vh 0 #000300,\n    -0.4630vh -0.4630vh 0 #000300, 0.4630vh -0.4630vh 0 #000300, -0.4630vh 0.4630vh 0 #000300,\n    0.4630vh 0.4630vh 0 #000300;\n}\n.nelacoste-mods-hud__cash #nelacoste-mods-cash__value {\n  font-family: SAfonts !important;\n}\n\n.nelacoste-mods-hud__params {\n  display: flex;\n  flex-direction: column;\n  position: absolute;\n  right: 9.3519vh;\n  width: 16.2037vh;\n  top: 7.3148vh;\n  justify-content: flex-end;\n  height: 9.1852vh;\n  padding-bottom: 0.7407vh;\n}\n.nelacoste-mods-param {\n  position: relative;\n  margin-top: 0.4630vh;\n  display: flex;\n  align-items: center;\n}\n.nelacoste-mods-param__progress {\n  flex-shrink: 0;\n  width: 16.2037vh;\n  height: 1.1111vh;\n  box-shadow: #000 0 0 0 0.4167vh;\n}\n.nelacoste-mods-progress__value {\n  height: 1.1111vh;\n}\n.show-values .nelacoste-mods-param__amount {\n  opacity: 1;\n}\n.nelacoste-mods-param__amount {\n  opacity: 0;\n  width: 4.6296vh;\n  color: #fff;\n  font-size: 1.6667vh;\n  font-weight: 500;\n  left: 0;\n  width: 100%;\n  position: absolute;\n  display: flex;\n  justify-content: center;\n  text-align: center;\n  text-shadow: 0 -0.1852vh 0 #000000, 0 -0.1852vh 0 #000000, 0 0.1852vh 0 #000000,\n    0 0.1852vh 0 #000000, -0.1852vh 0 0 #000000, 0.1852vh 0 0 #000000, -0.1852vh 0 0 #000000,\n    0.1852vh 0 0 #000000, -0.0926vh -0.1852vh 0 #000000, 0.0926vh -0.1852vh 0 #000000, -0.0926vh 0.1852vh 0 #000000,\n    0.0926vh 0.1852vh 0 #000000, -0.1852vh -0.0926vh 0 #000000, 0.1852vh -0.0926vh 0 #000000,\n    -0.1852vh 0.0926vh 0 #000000, 0.1852vh 0.0926vh 0 #000000, -0.1852vh -0.1852vh 0 #000000,\n    0.1852vh -0.1852vh 0 #000000, -0.1852vh 0.1852vh 0 #000000, 0.1852vh 0.1852vh 0 #000000,\n    -0.1852vh -0.1852vh 0 #000000, 0.1852vh -0.1852vh 0 #000000, -0.1852vh 0.1852vh 0 #000000,\n    0.1852vh 0.1852vh 0 #000000;\n}\n\n.nelacoste-mods-param__health .nelacoste-mods-param__progress {\n  background-color: #5a0c0e;\n}\n.nelacoste-mods-param__health .nelacoste-mods-progress__value {\n  width: 50%;\n  background-color: #b11a22;\n}\n\n.nelacoste-mods-param__hunger .nelacoste-mods-param__progress {\n  background-color: #5a2f10;\n}\n.nelacoste-mods-param__hunger .nelacoste-mods-progress__value {\n  width: 50%;\n  background-color: #ff872e;\n}\n\n.nelacoste-mods-param__armour .nelacoste-mods-param__progress {\n  background-color: #5e5e5e;\n}\n.nelacoste-mods-param__armour .nelacoste-mods-progress__value {\n  width: 50%;\n  background-color: #ffffff;\n}\n\n.nelacoste-mods-param__breath {\n  position: absolute;\n  top: 30vh;\n}\n.nelacoste-mods-param__breath .nelacoste-mods-param__progress {\n  background-color: #3c6893;\n}\n.nelacoste-mods-param__breath .nelacoste-mods-progress__value {\n  background-color: #9fcfff;\n}\n\n.nelacoste-mods-param__freeze .nelacoste-mods-param__progress {\n  background-color: #1f4f5a;\n}\n.nelacoste-mods-param__freeze .nelacoste-mods-progress__value {\n  background-color: #97ebff;\n}\n\n.nelacoste-mods-speedometer {\n  position: absolute;\n  right: 0;\n  bottom: 4vh;\n  display: flex;\n  transform-origin: center right;\n  transition: all .35s ease;\n  color: white;\n  font-family: GothamPro, sans-serif;\n  z-index: -1;\n}\n\n.nelacoste-mods-speedometer-bg {\n  width: 38.7037vh;\n  height: 13.8889vh;\n  position: absolute;\n  z-index: -1;\n  display: flex;\n}\n.nelacoste-mods-digit-big {\n  width: 1.2037vh;\n  height: 1.2963vh;\n}\n.nelacoste-mods-digit-small {\n  width: 0.9259vh;\n  height: 0.9259vh;\n}\n.nelacoste-mods-digit-small.nelacoste-mods-digit-1 {\n  width: 0.3704vh;\n  height: 0.9259vh;\n}\n.nelacoste-mods-digit-big.nelacoste-mods-digit-1 {\n  width: 0.5556vh;\n  height: 1.2963vh;\n}\n.nelacoste-mods-digit-big.nelacoste-mods-digit-3 {\n  width: 1.1111vh;\n  height: 1.2963vh;\n}\n.nelacoste-mods-digit-big.nelacoste-mods-digit-4 {\n  width: 1.2963vh;\n  height: 1.2963vh;\n}\n.nelacoste-mods-digit-big.nelacoste-mods-digit-6 {\n  width: 1.2963vh;\n  height: 1.2963vh;\n}\n@keyframes turn {\n  0% {\n    opacity: 0.5;\n  }\n\n  to {\n    opacity: 1;\n  }\n}\n@keyframes speed {\n  0% {\n    opacity: 0;\n  }\n\n  100% {\n    opacity: 1;\n  }\n}\n\n.nelacoste-mods-speedometer__turns {\n  display: flex;\n  position: relative;\n  top: 5.8333vh;\n  left: -6.4815vh;\n  display: none;\n}\n.nelacoste-mods-speedometer__turns > div {\n  width: 3.2407vh;\n  height: 1.8519vh;\n  mask-image: url(Nelacoste-mods/img/speed/turn.svg);\n  mask-size: contain;\n  background-color: #c47521;\n  opacity: 0.5;\n}\n.nelacoste-mods-speedometer-turn__right {\n  transform: rotate(180deg);\n}\n.nelacoste-mods-speedometer-turn--active {\n  animation: turn 0.4s linear 0s infinite alternate;\n}\n\n.nelacoste-mods-speedometer-speed__arrow {\n  transform: scale(-1);\n  height: 13.8889vh;\n  width: 13.8889vh;\n}\n.nelacoste-mods-speedometer-speed__data {\n  position: relative;\n  text-align: center;\n  bottom: 8.3333vh;\n}\n\n.nelacoste-mods-speedometer__params {\n  display: flex;\n  justify-content: space-around;\n  position: relative;\n  top: 9.5370vh;\n  left: -13.4259vh;\n  width: 15.2778vh;\n}\n\n.nelacoste-mods-speedometer__params > div {\n  width: 2.9630vh;\n  height: 2.9630vh;\n  mask-size: contain;\n  background-color: #c83f3c;\n}\n.nelacoste-mods-speedometer__params > div.nelacoste-mods-spedometer-param--active {\n  background-color: #69bd2c;\n}\n\n.nelacoste-mods-spedometer-param__key {\n  mask-image: url(Nelacoste-mods/img/speed/engine_icon.png);\n}\n\n.nelacoste-mods-spedometer-param__doors {\n  mask-image: url(Nelacoste-mods/img/speed/door_icon.png);\n}\n\n.nelacoste-mods-spedometer-param__rem {\n  mask-image: url(Nelacoste-mods/img/speed/belt_icon.png);\n}\n\n.nelacoste-mods-spedometer-param__lights {\n  mask-image: url(Nelacoste-mods/img/speed/light_icon.png);\n}\n\n.nelacoste-mods-speedometer__progress-bar {\n  position: absolute;\n  bottom: 61.1111vh;\n  left: 3.7037vh;\n}\n.nelacoste-mods-speedometer__damage,\n.nelacoste-mods-speedometer__wash {\n  background-color: #00000080;\n  width: 30.0926vh;\n  \n  margin-bottom: 0.5556vh;\n  \n  padding-left: 0.5556vh;\n}\n.nelacoste-mods-speedometer-damage__data,\n.nelacoste-mods-speedometer-wash__data {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n}\n.nelacoste-mods-speedometer-damage__icon,\n.nelacoste-mods-speedometer-wash__icon {\n  margin-right: 0.5556vh;\n}\n.nelacoste-mods-speedometer-wash__bar,\n.nelacoste-mods-speedometer-damage__bar {\n  width: 25.6481vh;\n  height: 1.7593vh;\n}\n.nelacoste-mods-wash-bar__value,\n.nelacoste-mods-damage-bar__value {\n  height: 1.7593vh;\n}\n\n.nelacoste-mods-speedometer-fuel__bar {\n  width: 10.6481vh;\n  height: 2.9630vh;\n  mask-image: url(Nelacoste-mods/img/speed/fuel_bar.png);\n  mask-size: contain;\n  mask-repeat: no-repeat;\n  \n  background-color: #252525;\n  position: absolute;\n  left: 4.4444vh;\n}\n\n.nelacoste-mods-fuel-bar__value {\n  \n  width: 19%;\n  height: 2.9630vh;\n}\n\n.nelacoste-mods-speedometer__fuel {\n  position: absolute;\n  left: 15.3704vh;\n  top: 5.3704vh;\n  width: 2.3148vh;\n}\n\n.nelacoste-mods-speedometer-fuel__data {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}\n\n.nelacoste-mods-speedometer-fuel__icon {\n  width: 1.5741vh;\n  height: 1.5741vh;\n  background-color: #dc5f18;\n  mask-image: url(Nelacoste-mods/img/speed/fuel_icon.png);\n  mask-size: contain;\n  margin-bottom: 0.3704vh;\n}\n\n.nelacoste-mods-speedometer-fuel__value {\n  display: flex;\n  align-items: center;\n}\n.nelacoste-mods-speedometer-fuel__value > img:first-child {\n  margin-right: 0.1852vh;\n}\n\n.nelacoste-mods-wash__icon {\n  width: 2.6852vh;\n  height: 1.8519vh;\n  margin: 0.4630vh 0.2778vh 0 0.2778vh;\n}\n.nelacoste-mods-speedometer-wash__bar {\n  background-color: #08474e99;\n}\n.nelacoste-mods-wash-bar__value {\n  width: 50%;\n  background-color: #1ea0aee6;\n}\n\n.nelacoste-mods-damage__icon {\n  width: 3.0556vh;\n  height: 2.1296vh;\n  margin: 0.1852vh 0.1852vh 0 0;\n  margin-top: 0.1852vh;\n}\n.nelacoste-mods-speedometer-damage__bar {\n  background-color: #5e5e5e;\n}\n.nelacoste-mods-speedometer-damage__bar {\n  background-color: #635e1199;\n}\n.nelacoste-mods-damage-bar__value {\n  width: 50%;\n  background-color: #c1b929e6;\n}\n\n.nelacoste-mods-speedometer__mileage {\n  height: 100%;\n  margin: 2.0370vh 0 0 1.2037vh;\n  display: flex;\n  align-items: flex-start;\n}\n.nelacoste-mods-speedometer-mileage__value {\n  display: flex;\n  width: 8.6111vh;\n  margin-right: 1.2963vh;\n}\n.nelacoste-mods-speedometer-mileage__value > img {\n  margin-right: 0.2778vh;\n}\n.nelacoste-mods-speedometer-mileage__value > img:last-child {\n  margin-right: 0;\n}\n\n.nelacoste-mods-speedometer__tachometer {\n  position: absolute;\n  width: 17.9630vh;\n  height: 11.5741vh;\n  background-image: url(Nelacoste-mods/img/speed/back-tachometer.png);\n  transform: scale(1.199);\n  bottom: 2.4074vh;\n  left: -12.6852vh;\n}\n.nelacoste-mods-tachometer__data {\n  position: relative;\n  text-align: center;\n  bottom: 7.4074vh;\n  width: 11.4815vh;\n  transform: scale(0.86); \n}\n.nelacoste-mods-tachometer__arrow {\n  transition: 200ms;\n  transform: rotate(180deg);\n}\n\n#app .scrollable-container_type_1 .scrollable-container__rail_y {\n  display: none;\n}\n#app .radmir-chat-input__input {\n  padding: 0 0.9259vh;\n  border-radius: 0.8333vh;\n  background-color: var(--add-bg-2);\n  border: 0.18vh solid #cdcdcd;\n}\n#app .radmir-chat-input__input input {\n  color: white !important;\n}\n#app .radmir-chat-input__input-lang {\n  padding: 0 0.4630vh 0.3704vh 0.4630vh;\n  color: white !important;\n  border-left: 0.18vh solid #cdcdcd;\n}\n#app .radmir-chat:before {\n  width: 70vw !important;\n  background: linear-gradient(148deg, #141414d1 10%, #14141400 50%) !important;\n}\n#app .radmir-chat-input__input {\n  padding: 0 0.93vh !important;\n}\n#app .radmir-chat_inactive {\n  opacity: 1 !important;\n}\n\n#app .vignette {\n  display: none;\n}\n\n#app .overlay-container {\n  display: none;\n}\n\n#app .container {\n  background: none;\n  background-color: var(--add-bg);\n  border-radius: 0;\n  \n}\n\n#app .window .modal-container-wrapper {\n  background: none;\n  background-color: #000000d9;\n  border-radius: 0;\n  border: none;\n  box-shadow: none;\n  padding: 0;\n  transform: scale(0.8);\n}\n#app .window .modal-container {\n  border: none;\n  padding: 0;\n  padding-bottom: 2.22vh;\n  border-radius: 0;\n}\n#app .window .modal__pattern-wrapper {\n  display: none;\n}\n#app .window .modal__title {\n  font-family:  var(--font-famaly-all) ;\n  font-style: normal;\n  text-transform: none;\n  \n  line-height: 2vh;\n  color: var(--add-text);\n  font-size: 2vh;\n  font-weight: 700;\n  background-color: #000;\n  padding: 1vh;\n}\n#app .window .window__subtitle {\n  font-family:  var(--font-famaly-all) ;\n  margin: 0 2.96vh;\n}\n#app .window .window__image {\n  border-radius: 0;\n}\n#app .window .scrollable-container__container {\n  mask-image: none !important;\n  width: auto;\n}\n#app .window .window__content-container {\n  min-width: 50vh;\n    padding-right: 0px;\n}\n#app .window .window__content {\n  min-width: initial !important;\n}\n#app .window[data-dialog-type=\"2\"] .window__content-container {\n  background-color: #000;\n  border: 0.1852vh solid #fff;\n  border-radius: 0.7407vh;\n  margin: 1.5741vh;\n}\n#app .window .window-table__item {  \n  background: none;\n  border: 0 !important;\n  border-radius: 0;\n  margin-top: 0;\n  height: 2.3148vh;\n  color: var(--color);\n  box-shadow: none;\n    min-height: 2.3148vh;\n    height: auto;\n    padding-left: 0.93vh;\n}\n#app .window-table__head {\n    padding-left: 0.93vh;\n    margin-left: 0.463vh;\n    margin-right: 0.463vh;\n}\n\n#app .window[data-dialog-type=\"2\"] .window-table__item {  \n  margin-left: 0.4630vh;\n  margin-right: 0.4630vh;\n}\n#app .window[data-dialog-type=\"2\"] .window-table__item:first-child {  \n  margin-top: 0.4630vh;\n}\n#app .window[data-dialog-type=\"2\"] .window-table__item:last-child {  \n  margin-bottom: 0.4630vh;\n}\n#app .window .window-table__item:hover {\n  background: #212121cc;\n}\n#app .window .window-table__item.selected {  \n  background-color: #85171a !important;\n  color: #fff !important; \n}\n#app .window .window-table__col {  \n  justify-content: flex-start;\n  padding: 0;  \n  \n  font-weight: 500;\n}\n#app .window .window-table__item.selected p {\n  color: #fff !important;\n}\n#app .window .window__buttons {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  transform: scale(1.2);\n  width: auto;\n}\n#app .window .window__buttons .controls-button__container {\n  position: relative;\n}\n#app .window .window__buttons .controls-button {\n  position: absolute;\n  width: 100%;\n}\n#app .window .window__buttons .controls-button-shadow {\n  display: none;\n}\n#app .window .window__buttons .controls-button-background,\n#app .window .window__buttons .controls-button--text,\n#app .window .window__buttons .controls-button-icon {\n  opacity: 0 !important;\n}\n#app .window .window__buttons .controls-button__container-text {\n  background: #000;\n  color: white;\n  border-radius: 0.9259vh;\n  padding: 0.1vh 1.4vh 0.2vh;\n  line-height: 2.31vh;\n  font-weight: 500;\n  font-size: 1.11vh;\n  font-family:  var(--font-famaly-all) ;\n  border: 0.1852vh solid #fff;\n}\n#app .window .window__buttons .controls-button__container:hover .controls-button__container-text {\n  border: 0.1852vh solid #85171a;\n  transform: translate(0.2778vh, -0.2778vh);\n  background-color: #000 !important;\n  color: white !important;\n  box-shadow: none;\n}\n#app .window .window__buttons .controls-button__container_disabled {\n  pointer-events: none;\n}\n#app .window .window__buttons .controls-button__container_disabled .controls-button__container-text {\n  opacity: .25;\n}\n#app .window .window-input__text-wrapper,\n#app .window .window-input,\n#app .window .window-text__item,\n#app .window .window__paginate,\n#app .window .window__description {\n  padding-left: 2.96vh;\n  padding-right: 2.96vh;\n}\n#app .window .input-field {\n  border-radius: 1.2vh;\n  background-color: #2a2a2a;\n  border: 0.1852vh solid #464646;\n  box-shadow: none;\n}\n#app .window .input-field_hoverable:hover {  \n  background-color: #2a2a2a66\n}\n#app .window .input-field_focused,\n#app .window .input-field_hoverable:hover.input-field_focused  {\n  background-color: #000;\n  border: 0.1852vh solid #fff;\n}\n#app .window .input-field input,\n#app .window .input-field__placeholder {  \n  font-family:  var(--font-famaly-all);\n  font-weight: 500;\n}\n#app .window .input-field_focused input,\n#app .window .input-field_hoverable:hover.input-field_focuse input,\n#app .window .input-field_focused .input-field__placeholder,\n#app .window .input-field_hoverable:hover.input-field_focuse .input-field__placeholder {  \n  color: #fff;\n}\n\n#app .inventory {\n  background: none;\n  box-sizing: border-box;\n}\n#app .inventory__container {\n  justify-content: center;\n}\n#app .inventory-main,\n#app .inventory-extra__container,\n#app .inventory-action__modal {\n  background-image: radial-gradient(\n    88.63% 124.53% at 37.23% 28.18%,\n    #af713d 5.78%,\n    #573647 44.33%,\n    #332a46 65.83%\n  );\n  padding: 2vh;\n  border-radius: 1vh;\n  border: none;\n}\n#app .inventory-extra__container {\n  background: none;\n  background-color: #332a46;\n}\n#app .inventory-extra {\n  margin-bottom: 0;\n  margin-left: 1vh;\n}\n#app .inventory-main__before,\n#app .inventory-main__after {\n  display: none;\n}\n#app .inventory-container__box {\n  background-color: #0000004d;\n  border-radius: 1vh;\n}\n#app .inventory-container__slot {\n  background-color: #00000066;\n}\n#app .inventory-capacity {\n  background-color: #0000004d;\n}\n#app .inventory-container__slot,\n#app .inventory-capacity,\n#app .inventory-container__slot:before,\n#app .inventory-action__item__icon,\n#app .inventory-capacity__bar__fill,\n#app .inventory-wear__bar__fill {\n  border-radius: 1vh;\n}\n#app .inventory-player {\n  border: none;\n}\n#app .inventory-capacity,\n#app .inventory-action .inventory-item-value, \n#app .inventory-action .inventory-wear {\n  box-sizing: border-box;\n}\n#app .inventory-action .inventory-wear {\n  height: 4vh;\n}\n#app .inventory-capacity__bar,\n#app .inventory-wear__bar {\n  background-color: #f4f1e133;\n  border-radius: 1vh;\n  position: relative;\n  bottom: -0.5vh;\n}\n#app .inventory-extra__content {\n  padding-bottom: 0.833vw;\n}\n#app .inventory-container__slot:before {\n  background-image: linear-gradient(300deg, #ffc539cc, #ff7318cc);\n}\n#app .inventory-container__info__container {\n  border: none;\n  padding-top: 0.8vh;\n  border-radius: 1vh;\n  background-color: #00000099;\n}\n#app .inventory-action__modal {\n  background-image: none;\n  background-color: #00000099;\n}\n\n#app .inventory-item-value {\n  padding: 0 2vh;\n}\n\n#app .inventory-container__slot-image,\n#app .inventory-container__count {\n  z-index: 1;\n}\n\n.inventory-container__info__container-wrapper > div {\n  background-color: var(--bg-60);\n  border-radius: 1vh;\n  padding-top: 0.8vh;\n  border: none;\n}\n.inventory-container__info__container-wrapper .inventory-container__actions {\n  border-bottom-left-radius: 1vh;\n  border-bottom-right-radius: 1vh;\n  overflow: hidden;\n}\n#app .inventory-extra__container:not(:first-child) {\n    margin-left: 1vh;\n}\n\n#app .trade-items {\n  background: none;\n}\n#app .trade-items__container {\n  margin-bottom: 5vh;\n}\n#app .trade-items-main__content { \n  background-image: radial-gradient(\n    88.63% 124.53% at 37.23% 28.18%,\n    #af713d 5.78%,\n    #573647 44.33%,\n    #332a46 65.83%\n  );\n  padding: 2vh;\n  border-radius: 1vh;\n}\n#app .trade-items-main__content:nth-child(2) { \n  background: none;\n  background-color: #332a46;\n}\n#app .trade-items-main__action, \n#app .trade-items-main__stop {\n  border-radius: 1vh;\n}\n\n#app .quests-progress-info {\n  background: none;\n  padding: 0;\n  top: auto;\n  right: auto;\n  bottom: 11vh;\n  \n  left: 33vh;\n  \n  height: 17.31vh;\n  width: 30vh;\n  align-items: center;\n}\n\n#app .quests-progress-info__before {\n  background-image: url(Nelacoste-mods/img/interfaces/bg-quest.png);\n  background-repeat: no-repeat;\n  background-size: contain;\n  opacity: 1;\n  \n  width: 30vh;\n  height: 17.31vh;\n  top: -0.2vh;\n}\n#app .quests-progress-info__content {\n  \n  display: flex;\n  flex-direction: column-reverse;\n  align-items: flex-start;\n  justify-content: flex-end;\n  width: 100%;\n  \n  height: 8.2vh;\n  padding-left: 9vh;\n  padding-top: 2vh;\n}\n#app .quests-progress-info__text {\n  margin-top: 0.3vh;\n  padding-top: 0;\n  text-shadow: none;\n  display: none;\n}\n#app .quests-progress-info__title:before {\n  content: \"\u0417\u0430\u0434\u0430\u043d\u0438\u0435:\";\n  padding-right: 0.4630vh;\n}\n#app .quests-progress-info__title:before,\n#app .quests-progress-info__title-text,\n#app .quests-progress-info__progress,\n#app .quests-progress-info__text {\n  text-align: left;\n  color: #000000;\n  font-family: var(--font-famaly-all);\n  font-weight: 500;\n  font-size: 1.2vh;\n  line-height: 130%;\n}\n#app .quests-progress-info__title:before,\n#app .quests-progress-info__title-text {\n  font-weight: 600;\n  font-size: 1.3vh;\n}\n#app .quests-progress-info__title {\n  flex-wrap: wrap;\n  justify-content: flex-start;\n  margin-bottom: 0.3vh;\n}\n#app .quests-progress-info__progress {\n  text-shadow: none;\n}\n\n#app .trade__cards {\n  position: absolute;\n  top: -2vh;\n  right: -29.8vh;\n  width: 92vh;\n}\n\n#app .trade {\n  width: 32.28vh;\n  height: 40vh;\n  border-radius: 0;\n  background: #323232;\n  padding: 0.8vh;\n  min-height: 40vh;\n}\n\n#app .trade__title {\n  position: absolute;\n  width: 32.28vh;\n  text-align: center;\n  background: #0d99cc;\n  font-family: \"BankGothic\";\n  font-style: normal;\n  font-weight: 400;\n  font-size: 2.0370vh;\n  line-height: 1.2963vh;\n  text-transform: lowercase;\n  padding: 0.8333vh 0;\n  top: 0;\n  left: 0;\n}\n\n#app .trade__close,\n#app .modal__close[data-v-85eb9678] {\n  z-index: 2;\n  top: 0.5vh;\n  right: 1vh;\n  background: url(Nelacoste-mods/img/interfaces/close.55ec58fa.svg);\n  background-position: center;\n  width: 2vh;\n  height: 2vh;\n}\n\n#app .trade__close > img,\n#app .modal__close[data-v-85eb9678] img {\n  opacity: 0;\n}\n\n#app .trade__attention {\n  background: none;\n  font-family: \"BankGothic\";\n  font-style: normal;\n  font-size: 1.4815vh;\n  line-height: 1.3889vh;\n  text-transform: lowercase;\n  padding: 0;\n  text-align: left;\n  transform: scale(1, 1.5);\n  color: #ebebeb;\n  text-shadow: 0.0926vh 0.1852vh 0.0000vh rgba(0, 0, 0, 0.25);\n  margin-top: 6vh;\n  border-radius: 0;\n}\n\n#app .trade__button-container {\n  position: absolute;\n  bottom: -3.8vh;\n  margin-top: 0;\n  width: 32.28vh;\n  left: 0;\n}\n\n#app .trade__button {\n  width: 32.28vh;\n  background: #0d99cc;\n  padding: 1vh 0;\n  height: auto;\n  border-radius: 0;\n}\n\n#app .trade__button .text,\n#app .trade__card-button .text {\n  font-family: \"BankGothic\";\n  font-style: normal;\n  font-size: 1.4815vh;\n  line-height: 1.2963vh;\n  text-transform: uppercase;\n  transform: scale(1, 1.5);\n}\n\n#app .trade__button img {\n  display: none;\n}\n\n#app .trade__button:hover {\n  box-shadow: none;\n  color: #f7c822;\n}\n\n#app .modal__cards[data-v-85eb9678] {\n  display: flex;\n  align-items: flex-start;\n  flex-direction: column;\n  margin-top: 2vh;\n  flex-wrap: nowrap;\n}\n\n#app .modal__card-image[data-v-85eb9678] {\n  display: none;\n}\n\n#app .modal__card-data[data-v-85eb9678] {\n  margin-top: 0;\n}\n\n#app .modal__card-data[data-v-85eb9678] .text {\n  display: none;\n}\n\n#app .modal__card[data-v-85eb9678] {\n  background: none;\n  text-align: left;\n  border-radius: 0;\n  padding: 0.2vh 0;\n  height: 3vh;\n  width: 100%;\n}\n\n#app .modal__card[data-v-85eb9678]:hover {\n  box-shadow: none;\n  transform: scale3d(1, 1, 1);\n  background-color: var(--item-select-active);\n}\n\n#app .modal__card-data[data-v-85eb9678] .title:before {\n  content: \"-\";\n  margin-left: 0.5vh;\n  margin-right: 0.2vh;\n}\n\n#app .modal[data-v-85eb9678] {\n  border-radius: 0;\n  background-color: var(--add-bg);\n  padding: 0;\n}\n\n#app .modal__input[data-v-85eb9678] {  \n  margin: 4vh 1.85vh 0;\n  border-radius: 0.9259vh;\n  background-color: #000000;\n  border: 0.1852vh solid #ffffff;\n}\n#app .modal__input[data-v-85eb9678].error {  \n  border: 0.1852vh solid rgba(255, 0, 0, 1);\n}\n#app .modal__input[data-v-85eb9678] input {\n  line-height: 3vh;\n  font-weight: 500;\n  font-size: 1.11vh;\n}\n#app .modal__input[data-v-85eb9678] input::placeholder {\n  color: #949494;\n}\n#app .modal__input[data-v-85eb9678] svg {\n  margin-left: -0.5741vh;\n}\n#app .modal__button[data-v-85eb9678] {\n  min-width: 1vh;\n  background-color: #000 !important;\n  color: white !important;\n  border-radius: 0.9259vh;\n  padding: 0.1vh 1.4vh 0.2vh;\n  line-height: 2.5vh;\n  font-weight: 500;\n  font-size: 1.11vh;\n  text-transform: capitalize;\n  border: 0.1852vh solid #fff;\n  margin-top: 1vh 1.85vh 1.85vh;\n}\n#app .modal__button[data-v-85eb9678]:hover {\n  border: 0.1852vh solid #85171a;\n  transform: translate(0.2778vh, -0.2778vh);\n  background-color: #000 !important;\n  color: white !important;\n  box-shadow: none;\n}\n#app .modal__card-data[data-v-85eb9678] .title {  \n  display: flex;\n  flex-direction: row;\n}\n#app .modal__cards-container[data-v-85eb9678]:before {\n  background: none;\n}\n\n#app .modal__title[data-v-85eb9678] {\n  background-color: var(--add-bg-2);\n  position: absolute;\n  top: 0;\n  left: 0;    \n  width: 100%;\n  text-indent: 0.7407vh;\n  padding: 0.4vh 0 0.4vh 1.85vh;\n}\n#app .modal__cards-container[data-v-85eb9678] {  \n  padding: 2vh 1.85vh 1.85vh;\n}\n\n#app .modal__close[data-v-85eb9678] {\n  z-index: 7;\n}\n\n#app .trade__card-image img {\n  width: 15vh;\n}\n\n#app .trade__card-image {\n  background: none;\n  width: auto !important;\n  border: 0.2778vh solid #0d99cc;\n  height: auto;\n  margin: 0;\n  margin-top: -1.5vh;\n}\n#app .trade__card.trade__card_player .trade__card-image {\n  margin-top: 2vh;\n}\n#app .trade__card.you .trade__card-values {  \n  margin-bottom: 7vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-direction: column;\n}\n#app .trade__card-values {  \n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}\n\n#app .trade__card {\n  background: #323232;\n  border-radius: 0;\n  padding: 0;\n  height: 40vh;\n}\n\n#app .trade__card-text,\n#app .trade__card-name,\n#app .trade__card-value,\n#app .trade__card-button .text,\n#app .trade__card-button.wait,\n#app .trade__card_player .trade__card-button {\n  font-family: \"BankGothic\";\n  font-size: 1.4815vh !important;\n  font-weight: 400 !important;\n  line-height: 1.3889vh;\n  text-transform: lowercase;\n  transform: scale(1, 1.5);\n  color: #ebebeb;\n  text-shadow: 0.0926vh 0.1852vh 0.0000vh rgb(0 0 0 / 25%);\n}\n#app .trade__card.you .trade__card-text {\n  margin-bottom: -9vh;\n}\n#app .trade__card.you > div:nth-child(2),\n#app .trade__card-values > div {  \n  margin: 0 !important;\n}\n#app .trade__card-values > div:nth-child(1) {\n  margin-bottom: 2vh !important;\n}\n\n#app .trade__card-name {  \n  margin-top: -4vh;\n}\n#app .trade__card-data .data {  \n  margin-top: 3vh;\n  padding: 0 1.5vh;\n}\n#app .trade__card-value {  \n  margin-bottom: 3vh;\n  margin-top: 0;\n}\n#app .trade__card-value .value,\n#app .trade__card-value .title {\n  margin: 0;\n}\n#app .trade__card-value.redo img {  \n  width: 2.1vh;\n}\n\n#app .trade__card.you:before {\n  content: \"\u0412\u0430\u0448\u0430 \u0441\u0442\u043e\u0440\u043e\u043d\u0430\";\n  left: 0;\n}\n\n#app .trade__card.trade__card_player:before {\n  content: \"\u0414\u0440\u0443\u0433\u0430\u044f \u0441\u0442\u043e\u0440\u043e\u043d\u0430\";\n  right: 0;\n}\n#app .trade__card.you:before,\n#app .trade__card.trade__card_player:before {\n  position: relative;\n  width: 28.89vh;\n  text-align: center;\n  background: #0d99cc;\n  font-family: \"BankGothic\";\n  font-style: normal;\n  font-weight: 400;\n  color: #fff;\n  font-size: 2.0370vh;\n  line-height: 1.2963vh;\n  text-transform: lowercase;\n  padding: 0.8333vh 0 0.8333vh 5vh;\n  display: flex;\n  justify-content: center;\n  top: 0;\n}\n\n#app .trade__card-image.player1:hover {\n  background: #0d99cc;\n}\n\n#app .trade__card-value .value svg {\n  margin-top: 0.5vh;\n}\n\n#app .trade__card.you .trade__card-button {\n  width: 28.89vh;\n  border-radius: 0;\n  padding-left: 1.67vh;\n  padding-right: 1.67vh;\n  height: 3.4vh;\n  overflow: visible;\n}\nbody #app .trade__card.you .trade__card-button:hover {  \n  background-color: rgba(159, 86, 216, 1) !important;\n}\n#app .trade__card.you .trade__card-button::after {  \n  opacity: 0;\n}\n\n#app .trade__card-button.wait,\n#app .trade__card_player .trade__card-button {  \n  width: 28.89vh;\n  border-radius: 0;\n  margin-bottom: -3.2vh;\n  padding-left: 1.67vh;\n  padding-right: 1.67vh;\n  height: 2.35vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n} \n#app .trade__card_player .trade__card-button {\n  background: #32c131;\n}\n#app .trade__card-button.wait {\n  background: #e23924 !important;\n}\n\n#app .trade__card-button.wait:before {\n  content: \"\u0421\u0442\u0430\u0442\u0443\u0441:\";\n  margin-right: 0.9259vh;\n}\n\n#app .trade__card-button.ready::after,\n#app .trade__card-button.no-ready::after {\n  content: \"\";\n  position: absolute;\n  bottom: -3.8vh;\n  left: 0px;\n  width: 28.89vh;\n  height: 3.5vh;\n  z-index: -2;\n  border-radius: 0;\n  opacity: 1 !important;\n}\n#app .trade__card-button.ready::after {\n  background: #e23924;\n}\n#app .trade__card-button.no-ready::after {\n  background: #32c131;\n}\n\n#app .trade-skin__bg {\n  filter: grayscale(1);\n}\n#app .trade-skin__buttons .button--main {\n  background-color: var(--color);\n  color: var(--bg);\n}\n#app .trade-skin__buttons .button--main:hover {\n  box-shadow: 0 1.11vh 2.04vh var(--color-30);\n}\n\n#app .buy-car-number {\n  background: none;\n  background-color: var(--add-bg);\n  border-radius: 0;\n  padding: 0;\n  width: 92vh;\n  height: 60vh;\n}\n\n#app .buy-car-number .title {\n  text-align: left;\n  font-size: 2.3148vh !important;\n  font-weight: 700 !important;\n  background-color: var(--add-bg-2) !important;\n  padding: 0.8333vh 0 0.8333vh 0.8333vh !important;\n  color: #ffc600;\n}\n\n#app .buy-car-number .close-button {\n  top: 0.3vh;\n  right: 1vh;\n}\n\n#app .buy-car-number .columns {\n  display: flex;\n  align-items: flex-start;\n  flex-direction: row;\n  padding: 2vh;\n  margin-top: 0;\n}\n\n#app .buy-car-number .number-types {\n  display: flex;\n  flex-direction: row;\n}\n\n#app .buy-car-number .column-title {\n  margin-bottom: 2vh;\n  font-family: var(--font-famaly-all);\n  font-style: normal;\n  font-weight: 400;\n  font-size: 1.8519vh;\n  line-height: 2.3889vh;\n  letter-spacing: -0.02em;\n  text-indent: 0.5556vh;\n  text-transform: lowercase;\n}\n\n#app .buy-car-number .columns > div:first-child {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-start;\n}\n\n#app .buy-car-number .columns > div:first-child .column-title:before {\n  content: \"\u0414\u043b\u044f \u043d\u0430\u0447\u0430\u043b\u0430 \u0432\u044b\u0431\u0435\u0440\u0438\u0442\u0435\";\n  text-transform: initial;\n  text-indent: 0;\n}\n\n#app .buy-car-number .columns > div:first-child .column-title:after {\n  content: \":\";\n  text-transform: initial;\n  text-indent: 0.1852vh;\n}\n\n#app .buy-car-number .number-types button {\n  width: 10vh;\n  height: 3vh;\n  border-radius: 0;\n  background: rgb(255 255 255 / 10%);\n  color: white;\n}\n\n#app .buy-car-number .number-types button.active {\n  background: rgb(0 128 0 / 40%);\n}\n\n#app\n  .buy-car-number\n  .columns\n  > div:last-child\n  .column-title\n  > span:first-child {\n  display: none;\n}\n\n#app .buy-car-number .columns > div:last-child .column-title:before {\n  content: \"\u0410 \u0442\u0435\u043f\u0435\u0440\u044c \u0432\u0432\u0435\u0434\u0438\u0442\u0435 \u043d\u043e\u043c\u0435\u0440, \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u0432\u044b \u0445\u043e\u0442\u0438\u0442\u0435 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u043d\u0430 \u0441\u0432\u043e\u0439 \u043b\u0438\u0447\u043d\u044b\u0439 \u0422\u0421\";\n  text-transform: initial;\n  text-indent: 0;\n}\n\n#app .buy-car-number .columns > div:last-child {\n  width: 49vh;\n  margin-left: 0;\n}\n\n#app .buy-car-number .available-symbols,\n#app .buy-car-number .number-format {\n  color: #ffffffb3;\n  animation: blink1 0.3s infinite;\n  animation-play-state: paused;\n}\n\n#app .buy-car-number .available-symbols {\n  margin-top: 1vh;\n}\n\n@keyframes blink1 {\n  0% {\n    color: #ffffffb3;\n  }\n  50% {\n    color: #ffffff;\n  }\n  to {\n    color: #4e4e4e;\n  }\n}\n\n#app .fuel {\n  display: flex;\n  justify-content: flex-end;\n  align-items: center;\n  margin-left: -10vh;\n  font-family: \"BankGothic\";\n  font-style: normal;\n  font-weight: 400;\n}\n#app .fuel__container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin: 0;\n  \n  border-radius: 0;\n  background-color: var(--add-bg);\n  padding: 0 2vh 3vh;\n  width: 42vh;\n}\n#app .fuel__container-before,\n#app .fuel__close .controls-close--text,\n#app .fuel-volume__icon,\n#app .fuel-tank__fill--after,\n#app .fuel-tank__fill--before,\n#app .fuel__close .controls-button--text,\n#app .fuel-volume-bar,\n#app .fuel-classification__title,\n#app .fuel__content>div:nth-child(3) .fuel__subtitle,\n#app .fuel-classification__column-before,\n#app .fuel-classification__marker  {\n  display: none;\n}\n#app .fuel__content {\n  width: 100%;\n}\n#app .fuel__close {\n  justify-content: center;\n  transition: all .25s ease;\n  left: auto !important;\n  right: -1.3vh;\n  top: 0.5vh !important;\n  display: flex;\n  transform: scale(1.5);\n  align-items: center;\n}\n#app .fuel__close .controls-button {\n  background: #00447c96;\n  height: auto;\n}\n#app .fuel__close .controls-button:hover {\n  background-color: var(--add-bg);\n}\n#app .fuel__close .controls-button:before {\n  content: \"\";\n  background: url(Nelacoste-mods/img/interfaces/close.55ec58fa.svg);\n  background-position: center;\n  background-repeat: no-repeat;\n  width: 1.8519vh;\n  height: 1.8519vh;\n}\n#app .fuel__title {\n  border: 0;\n  left: -2vh;\n  top: 0;\n  text-indent: 0.5vh;\n  text-align: left;\n  background: #018affb0;\n  color: #fff;\n  font-size: 2.0370vh;\n  line-height: 1.2963vh;\n  text-transform: lowercase;\n  padding: 0.8333vh 0 0.8333vh 1vh;\n  position: relative;\n  width: 42vh;\n}\n#app .fuel__row {\n  position: relative\n}\n#app .fuel-volume__text {  \n  display: flex;\n  justify-content: center;\n  align-items: center;\n  width: 100%;\n}\n#app .fuel-classification__subtitle {\n  color: transparent;\n  font-size: 0;\n  width: 100%;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin-left: -2vh;\n}\n#app .fuel-volume__value_active,\n#app .fuel-volume__text>div:last-child,\n#app .fuel-classification>div:nth-child(2) .fuel-classification__subtitle:before,\n#app .fuel-tank__volume {\n  font-size: 2.5vh;\n  font-style: normal;\n  color: #e2bd63;\n  text-shadow: 0.0926vh 0.1852vh 0.0000vh rgba(0, 0, 0, 0.25);\n  border-radius: 0;\n  box-shadow: none;\n  text-shadow: 0.4630vh 0.4630vh 0.0000vh rgb(0 0 0 / 25%);\n  letter-spacing: 0.4630vh;\n}\n#app .fuel-volume__value_active {\n  display: flex;\n  \n}\n#app .fuel-volume__value_active:before {\n  content: \"\u0412 \u0431\u0430\u043a\u0435:\";\n  padding-right: 1vh;\n  \n  text-transform: initial;\n  letter-spacing: normal;\n  color: #ebebeb;\n}\n#app .fuel-volume__text > div:last-child {\n  color: rgb(235 235 235 / 60%);\n}\n#app .fuel-classification {\n  flex-direction: column-reverse;\n}\n#app .fuel-classification>div:nth-child(2) .fuel-classification__subtitle:before {\n  content: \"\u0417\u0430\u043f\u0440\u0430\u0432\u043a\u0430 \u043d\u0430:\";\n  letter-spacing: normal !important;\n  color: #ebebeb !important;\n}\n#app .fuel-classification>div:nth-child(1) .fuel-classification__subtitle {\n  display: none;\n}\n#app .fuel-classification>div:nth-child(2)>div:last-child {\n  height: 2vh\n}\n#app .fuel-classification__tank {\n  transform: rotate(90deg);\n  width: 3vh;\n  position: relative;\n  top: -1.3vh;\n  left: 37.7vh;\n  margin: 0;\n  top: 2.54vh;\n  left: 27.7vh;\n}\n#app .fuel__tank-empty {\n  width: 100%;\n  transform: rotate(-90deg);\n  top: -0.8vh;\n  left: -4.55vh;\n  position: relative;\n  background: none;\n}\n#app .fuel-tank {\n  height: 36.7vh;\n  background: rgb(255 255 255 / 50%);\n  overflow: visible;\n  width: 1vh;\n  margin-top: -7vh;\n}\n#app .fuel-tank__fill:before {\n  content: '';\n  \n  background: #fff;\n  box-shadow: 0 0 0.9259vh 0 #000;\n  \n  border-radius: 2vh;\n  margin: -1vh;\n  display: flex;\n  width: 1.5vh;\n  height: 0.8vh;\n}\n#app .fuel-tank__volume {\n  transform: rotate(-90deg);\n  left: -3.7vh;\n  top: -14.5vh;\n  justify-content: flex-end;\n  font-weight: 400 !important;\n  color: #529541;\n  font-size: 2.8vh;\n}\n#app .fuel-tank__fill {\n  background: rgba(255, 121, 0, 0.5);\n}\n#app .fuel-classification__content {\n  height: auto;\n  position: absolute;\n  top: 9.5vh;\n  left: -2vh;\n  margin-top: 0;\n}\n\n#app .fuel-classification__column {\n  margin-right: 0.7vh;\n  width: 10vh;\n  height: 5vh;\n  border: 0;\n  border-top: 0.5556vh solid transparent;\n  background-color: var(--add-bg);\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  transition: 0.25s;\n}\n#app .fuel-classification__column:last-child {\n  margin-right: 0;\n}\n#app .fuel-classification__number {\n  margin: 0 0.6vh 0.6vh 0;\n  font-size: 4vh;\n  font-weight: 400;\n  color: white;\n  text-shadow: 0.4630vh 0.4630vh 0.0000vh rgb(0 0 0 / 25%);\n}\n#app .fuel-classification__column:hover .fuel-classification__number,\n#app .fuel-classification__column:hover .fuel-classification__title {\n  color: #ffb200;\n}\n#app .fuel-classification__column.fuel-classification__column_active {\n  border-top: 0.5556vh solid #ff7900;\n  background: rgb(0 28 0 / 70%);\n}\n#app .fuel-classification__column.fuel-classification__column_electro.fuel-classification__column_electro-active {\nborder-top: 0.5556vh solid #ff7900;\nbackground: rgb(0 28 0 / 70%) !important;\n}\n#app .fuel-button {\n  color: var(--add-text) !important;\n  background-color: var(--add-bg) !important;\n  padding: 0.4vh 0;\n  text-transform: capitalize;\n  line-height: 2.96vh;\n  opacity: 1;\n  position: absolute;\n  bottom: -15vh;\n  font-weight: 400;\n  font-size: 2vh;\n  left: -2vh;\n  width: 42vh;\n  letter-spacing: normal;\n}\n#app .fuel-button__icon {\n  width: 2.5vh;\n  margin-left: 1vh;\n  margin-top: 0;\n}\n#app .fuel-button:hover {\n  color: #ffb200 !important;\n  opacity: 1;\n}\n#app .fuel-message {\n  bottom: 5vh;\n  width: 42vh;\n  margin-left: 2vh;\n}\n#app .fuel-message .fuel__subtitle {  \n  font-style: normal;\n}\n#app .fuel-classification__icon--electro {\n  margin-bottom: 0;\n}\n#app .fuel-classification__column.fuel-classification__column_electro {\n  width: 42vh;\n}\n#app .fuel-classification__column.fuel-classification__column_electro.fuel-classification__column_disabled {\n  display: none;\n}\n#app .fuel-classification__column.fuel-classification__column_electro .fuel-classification__title {\n  display: block;\n  transform: rotate(0deg);\n  font-size: 4vh;\n  font-weight: 400;\n  color: white;\n  text-shadow: 0.4630vh 0.4630vh 0.0000vh rgb(0 0 0 / 25%);\n  margin: 0 0.6vh 0 0;\n}\n\n#app .fuel-tank__battery {\n  background: none;\n  mask: none;\n  overflow: visible;\n}\n\n#app .st-card__container,\n#app .manage__container, \n#app .manage__modal,\n#app .stall__container {  \n  border-radius: 0.7407vh;\n  background: none;\n  background-color: var(--all-bg5) ;\n}\n#app .st-card__close,\n#app .manage__close,\n#app .manage-card__stat,\n#app .manage__modal-close,\n#app .manage__modal-item {  \n  filter: grayscale(1);\n}\n#app .manage__modal-item:hover {  \n  filter: brightness(1);\n  background-color: #303030;\n  box-shadow: 0 1.11vh 2.04vh var(--color-30);\n}\n#app .st-card__item-image,\n#app .manage-row__text,\n#app .manage-item__image {\n  filter: grayscale(1) brightness(3); \n}\n#app .st-card__item,\n#app .manage__banner,\n#app .manage-row,\n#app .manage-card,\n#app .manage-item {\n  background: none;\n  background-color: #ffffff40;\n}\n#app .st-card__item:hover,\n#app .manage-item:hover,\n#app .stall__goods {\n  background-color: #ffffff40;\n}\n#app .manage__banner-title,\n#app .manage__banner-text,\n#app .manage-card__text,\n#app .manage__modal-item .text,\n#app .stall__back,\n#app .stall__good-data .data .seller,\n#app .stall__good-data .data .name,\n#app .stall__good-data .data .amount {\n  color: var(--color);\n}\n#app .manage-row.owner {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n}\n#app .manage__modal button,\n#app .stall__button {\n  background: none;\n  background-color: #fff;\n  color: #000;\n}\n#app .manage__modal button:hover {\n  box-shadow: 0 0 1.8519vh #ffffff40 !important;\n}\n#app .stall__head {\n  filter: grayscale(1) brightness(1.5);\n}\n#app .stall__goods-list__col {\n  transform: scale(1.5);\n  margin-left: 6vh;\n}\n#app .stall__goods-list__row .price {\n  margin-top: 0;\n}\n#app .stall__goods-list__row {\n  margin-top: 4vh;\n}\n#app .stall__goods-list__row:first-child {\n  margin: 0;\n}\n#app .stall__goods-list__col:first-child {\n  margin-left: 0;\n}\n#app .stall__back img {\n  filter: invert(1);\n}\n#app .stall__good-data .data > div {\n  margin-top: 1vh;\n}\n#app .stall__goods-container {\n  margin: 0;\n  height: 25vh;\n}\n#app .stall__goods-list {\n  padding: 4.17vh 0 2.3vh;\n}\n\n#app .info-card {  \n  background: none;\n  background: rgba(0, 0, 0, 0.6);\n  border-radius: 0;\n  width: 41.4815vh;\n  height: 22.2222vh;\n}\n#app .info-card .info-card__head {\n  background: none;\n  height: 100%;\n  margin-top: 0.4vh;\n}\n#app .info-card__head img.icon {\n  top: 13vh !important;\n  opacity: 0.5;\n}\n#app .info-card__head-data {\n  position: absolute;\n  top: 0;\n  left: 0;\n  height: 100%;\n  margin: 0;\n}\n#app .info-card .house,\n#app .info-card .biz {\n  height: 100%;\n  margin: 0;\n}\n#app .info-card__head-data .title {\n  font-family: \"BankGothic\";\n  font-style: normal;\n  font-size: 1.4815vh;\n  line-height: 1.2963vh;\n  font-weight: 400;\n  text-transform: lowercase;\n  background: rgb(13 153 204 / 90%);\n  transform: scale(1, 1.5);\n  width: 42vh;\n  padding: 0.2vh 0 0.2vh 1vh;\n}\n#app .info-card__head-data .status,\n#app .info-card__data-row>div,\n#app .info-card .house .text,\n#app .info-card .biz .text {\n  background: none;\n  font-family: \"BankGothic\";\n  font-style: normal;\n  font-size: 2.0370vh;\n  line-height: 1.3889vh;\n  text-transform: lowercase;\n  font-weight: 400;\n  text-align: left;\n  color: #ebebeb;\n  text-shadow: 0.0926vh 0.1852vh 0.0000vh rgba(0, 0, 0, 0.25);\n  border-radius: 0;\n  box-shadow: none;\n}\n#app .info-card .house .text,\n#app .info-card .biz .text,\n#app .info-card__head-data .status {\n  margin-left: 1.9vh;\n  position: absolute;\n  bottom: 3vh;\n}\n#app .info-card .info-card__data {\n  background: none;\n  padding: 4vh 0 0;\n  height: 100%;\n  bottom: 0px;\n  display: flex;\n  align-items: flex-start;\n  justify-content: flex-start;\n}\n#app .info-card__data-row {\n  width: 100%;\n  display: flex;\n  flex-direction: column-reverse;\n  align-items: center;\n}\n#app .info-card .info-card__data-row .title {\n  color: rgba(226, 189, 99, 1);\n  font-size: 2.3148vh;\n}\n#app .info-card__data-row>div {\n  margin-bottom: 0.3704vh;\n  display: flex;\n}\n#app .info-card .info-card__data-row .text::after {\n  content: ':';\n  margin-right: 1vh;\n}\n#app .info-card .params {\n  margin-left: 1.9vh;\n  margin-top: 2vh;\n}\n#app .info-card .params .info-card__data-row {\n  flex-direction: row-reverse;\n  justify-content: flex-end;\n  margin-top: 0vh;\n}\n#app .info-card .params .info-card__data-row .title {\n  margin-top: 0.6481vh;\n}\n\n#app .info-card__head-data .status:before {\n  content: \"\u0421\u0442\u0430\u0442\u0443\u0441:\";\n  margin-right: 1vh;\n  color: #ebebeb;\n}\n\n#app .info-card .biz .text > span {\n  color: #ebebeb !important;\n}\n#app .info-card .house .text > span {\n  margin-top: 0.7vh;\n}\n#app .info-card__head-data .status {\n  color: #529541;\n  display: flex;\n}\n#app .info-card__head-data .status.closed {\n  color: #e23924;\n}\n#app .info-card .params > div:last-child .title {\n  color: #529541;\n}\n\n.capture.iface-centered {\n  justify-content: flex-start;\n}\n#app .capture-table {\n  bottom: 27vh;\n  left: 4vh;\n  background: none;\n  background-color: #00000080;\n  border-radius: 0;\n  align-items: flex-start;\n  flex-direction: column;\n  padding: 1vh 2vh;\n  padding-top: 3.4vh;\n}\n\n#app .capture-table__col-kills,\n#app .capture-table__col .name,\n#app .capture-table__timer {\n  text-shadow: 0 -0.1852vh 0 #000000, 0 -0.1852vh 0 #000000, 0 0.1852vh 0 #000000,\n    0 0.1852vh 0 #000000, -0.1852vh 0 0 #000000, 0.1852vh 0 0 #000000, -0.1852vh 0 0 #000000,\n    0.1852vh 0 0 #000000, -0.0926vh -0.1852vh 0 #000000, 0.0926vh -0.1852vh 0 #000000, -0.0926vh 0.1852vh 0 #000000,\n    0.0926vh 0.1852vh 0 #000000, -0.1852vh -0.0926vh 0 #000000, 0.1852vh -0.0926vh 0 #000000,\n    -0.1852vh 0.0926vh 0 #000000, 0.1852vh 0.0926vh 0 #000000, -0.1852vh -0.1852vh 0 #000000,\n    0.1852vh -0.1852vh 0 #000000, -0.1852vh 0.1852vh 0 #000000, 0.1852vh 0.1852vh 0 #000000,\n    -0.1852vh -0.1852vh 0 #000000, 0.1852vh -0.1852vh 0 #000000, -0.1852vh 0.1852vh 0 #000000,\n    0.1852vh 0.1852vh 0 #000000;\n}\n.capture-table__col {\n  flex-direction: row-reverse;\n}\n.capture-table__col-kills.my {\n  background-image: none !important;\n}\n.capture-table__col-kills {\n  background-image: none !important;\n  font-style: normal !important;\n  color: red !important;\n  font-size: 2.4vh !important;\n  width: auto !important;\n  height: auto !important;\n}\n.capture-table__col .name {\n  color: #dcdddf !important;\n  font-style: normal !important;\n  font-size: 2vh !important;\n  font-weight: 800 !important;\n}\n.capture-table__timer {\n  background-image: none !important;\n  font-style: normal !important;\n  font-size: 2vh !important;\n  position: absolute;\n  bottom: 6vh;\n  left: 2.7vh;\n  font-weight: 800 !important;\n  color: #09bb09 !important;\n}\n.capture-table__timer:before {\n  content: \"\u0412\u0440\u0435\u043c\u044f:\";\n  margin-right: 0.8333vh;\n}\n\n#app .cars-shop {\n  font-family: \"BankGothic\";\n  font-style: normal;\n  text-transform: lowercase;\n  text-shadow: 0.4630vh 0.4630vh 0.0000vh rgb(0 0 0 / 25%);\n}\n#app .cars-shop__close {\n  background: rgba(226, 57, 36, 0.5);\n  border-radius: 0;\n  left: auto;\n  right: 2vw;\n}\n#app .cars-shop__help {\n  background: rgba(0, 0, 0, 0.5);\n  border-radius: 0;\n  bottom: 4vh;\n  right: 4vh;\n  height: 13vh;\n  align-items: flex-start;\n}\n#app .cars-shop__info {\n  background: rgba(0, 0, 0, 0.5);\n  border-radius: 0;\n  top: 27vh;\n  left: auto;\n  right: 4vh;\n}\n#app .cars-shop__bank {\n  top: auto;\n  bottom: 0;\n  right: auto;\n  font-size: 2.6vh;\n  line-height: 2.3vh;\n  font-weight: 500;\n  background: rgba(0, 0, 0, 0.5);\n  padding: 1vh 2vh 1vh 1vh;\n  color: #ebebeb;\n  text-shadow: none;\n}\n#app .cars-shop__cars {\n  background: none;\n  \n  margin: 0;\n  width: 54vh;\n\n    bottom: -13vh;\n  left: 53%;\n  transform: translateX(-50%) rotateZ(-90deg);\n}\n#app .cars-shop__cars-list .item .item-logo img,\n#app .cars-shop__help--arrow,\n#app .cars-shop__info-model .logo,\n#app .cars-shop__info-model .data-meta {\n  display: none;\n}\n#app .cars-shop__cars-list {\n  margin-top: 0;\n  margin-right: 0;\n  height: 36vh;\n  width: 5vh;\n}\n#app .cars-shop__cars-list .item {\n  width: 100vh;\n  \n  pointer-events: none;\n}\n#app .cars-shop__cars-list .item.type-2 {\n  margin-top: 0 !important;\n  padding-top: 2.31vh;\n  pointer-events: auto;\n}\n#app .cars-shop__cars-list .item.type-1 {\n  margin-top: 0 !important;\n  padding-top: 2.31vh;\n}\n#app .cars-shop__cars-list .item.type-1,\n#app .cars-shop__cars-list .item.type-2 {\n  filter: none;\n  font-size: 2.96vh;\n  color: #fff;\n}\n#app .cars-shop__cars-list .item .text {\n  color: transparent;\n  text-shadow: none;\n}\n#app .cars-shop__cars-list > div:nth-child(2).type-2 {\n  padding: 3.5vh 0;\n}\n#app .cars-shop__cars:before,\n#app .cars-shop__cars:after {  \n  position: absolute;\n  top: 7.6vh;\n  z-index: -11;\n}\n#app .cars-shop__cars:before,\n#app .cars-shop__cars:after,\n#app .cars-shop__help--button:before,\n#app .cars-shop__help--button:after {\n  content: \"\";\n  transform: rotate(90deg);\n  width: 5.5vh;\n  height: 4.5vh;\n  background: url(/Nelacoste-mods/img/interfaces/arrow-cars-shop.svg);\n  background-position: center;\n  background-repeat: no-repeat;\n  background-size: cover;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n#app .cars-shop__cars:after {\n  top: 18.2vh;\n  transform: rotate(-90deg);\n}\n#app .cars-shop__help--button {\n  position: absolute;\n  bottom: 2.8vh;\n  right: 5vh;\n  color: transparent;\n  display: flex;\n  width: auto;\n  height: auto;\n  background: none;\n  text-shadow: none;\n}\n#app .cars-shop__help--button:before {\n  height: 5.5vh;\n  transform: rotate(0deg);\n  margin-right: 1.5vh;\n}\n#app .cars-shop__help .text {\n  margin: 0;\n  background: rgb(13 153 204 / 90%);\n  padding: 0 2vh;\n  text-shadow: none;\n}\n#app .cars-shop__help--button:after {\n  height: 5.5vh;\n  transform: rotate(180deg);\n}\n#app .cars-shop__bank img {\n  margin: 0 0 0.5vh 0.93vh;\n  width: 1.3vh;\n}\n\n#app .cars-shop__info-model .data-name:before {\n  content: \"\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435:\";\n}\n\n#app .cars-shop__info-model .data-name {\n  font-weight: 400;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}\n\n#app .cars-shop__info:before {\n  content: \"vehicle\";\n  font-size: 2.6vh;\n  line-height: 2.3vh;\n  font-weight: 500;\n  width: 100%;\n  width: 41vh;\n  background: rgb(13 153 204 / 90%);\n  padding: 0 0 0.2vh 2vh;\n  color: #ebebeb;\n  position: absolute;\n  left: 0;\n  top: 0;\n  text-shadow: none;\n  text-indent: 2vh;\n}\n\n#app .cars-shop__info-model {\n  justify-content: center;\n}\n\n#app .cars-shop__info-model .data {\n  margin-left: 0;\n}\n\n#app .cars-shop__info--text {\n  font-size: 2.96vh;\n  line-height: 2.87vh;\n  width: 96%;\n  text-align: center;\n  margin-left: 0.8vh;\n}\n\n#app .cars-shop__info-colors {\n  justify-content: center;\n  margin-top: 2.3vh;\n}\n\n#app .cars-shop__info-colors .color,\n#app .cars-shop__info-colors .color-bl {\n  border-radius: 0;\n}\n\n#app .cars-shop__info-buttons .button {\n  border-radius: 0;\n  font-size: 2.6vh;\n  line-height: 2.3vh;\n  font-weight: 500;\n  width: 50%;\n  background: rgba(0, 0, 0, 0.5);\n  padding: 0 0 0.2vh;\n  color: #ebebeb;\n  text-shadow: none;\n  height: 3.5vh;\n}\n\n#app .cars-shop__info-buttons .button:hover {\n  box-shadow: none;\n  color: #f7c822;\n}\n\n#app .cars-shop__info-buttons .button:last-child:before {\n  content: \"\u0422\u0435\u0441\u0442-\u0414\u0440\u0430\u0439\u0432\";\n}\n#app .cars-shop__info-buttons .button img {\n  display: none;\n}\n#app .cars-shop__info-buttons {\n  position: absolute;\n  width: 100%;\n  width: 40.85vh;\n  left: 0;\n  bottom: -4.5vh;\n}\n\n#app .cars-shop__result {\n  background: none;\n  font-family: GothamPro;\n  text-transform: initial;\n  font-weight: 700;\n  text-shadow: none;\n}\n\n#app .cars-shop__result-data {\n  background: none;\n  background-color: var(--add-bg);\n  filter: none; \n  padding: 5vh 2vh 6vh;\n  height: auto !important;\n  position: relative;\n}\n\n#app .cars-shop__result-data .title {\n  position: absolute;\n  top: 0;\n  left: 0;\n  text-indent: 0.8vh;\n  font-size: 1.5vh;\n  background-color: var(--add-bg-2);\n  padding: 0.8333vh 0 0.8333vh 0.8333vh;\n  color: transparent;\n  width: 36.11vh;\n  text-align: left;\n  height: 3.2vh;\n}\n\n#app .cars-shop__result-data .positions > div:first-child,\n#app .cars-shop__result-data .position-name {\n  display: none;\n}\n\n#app .cars-shop__result-data .positions:before,\n#app .cars-shop__result-data .positions > div:last-child:before {\n  content: \"\u0412\u044b \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0442\u0435\u043b\u044c\u043d\u043e \u0445\u043e\u0442\u0438\u0442\u0435 \u043a\u0443\u043f\u0438\u0442\u044c \u044d\u0442\u043e\u0442 \u0442\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442?\";\n  font-size: 1.2vh;\n  line-height: 100%;\n  color: white;\n  margin-bottom: 0.5vh;\n}\n\n#app .cars-shop__result-data .position:last-child {\n  margin-top: 0;\n  display: flex;\n  justify-content: flex-start;\n}\n\n#app .cars-shop__result-data .positions > div:last-child:before {\n  content: \"\u0415\u0433\u043e \u0446\u0435\u043d\u0430 \u0441\u043e\u0441\u0442\u0430\u0432\u043b\u044f\u0435\u0442:\";\n  margin-bottom: 0;\n  margin-right: 0.5vh;\n}\n\n#app .cars-shop__result-data .position-value {\n  font-size: 1.2vh;\n  line-height: 100%;\n  text-indent: 0.5vh;\n}\n\n#app .cars-shop__result-buttons {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  margin-top: -4vh;\n}\n\n#app .cars-shop__result-buttons > div {\n  box-shadow: none !important;\n  color: #fff !important;\n  background: #000 !important;\n  border: 0.1852vh solid #fff;\n  opacity: 1 !important;\n  margin-top: 0;\n  padding: 0.5vh 1vh;\n  height: auto;\n  font-size: 1.3vh;\n  border-radius: 1vh;\n}\n#app .cars-shop__result-button.buy {\n  margin-right: 0.5vh;\n}\n\n#app .cars-shop__result-buttons > div > img {\n  display: none;\n}\n\n#app .cars-shop__result-buttons > div:hover {\n  border: 0.1852vh solid #85171a;\n}\n\n#app .cars-shop__result-data .title:before {\n  content: \"\u0410\u0432\u0442\u043e\u0441\u0430\u043b\u043e\u043d\";\n  color: #ffc600;\n}\n#app .cars-shop__result-data.long {\n  background-image: none;\n}\n\n#app .dice-game.dice-window {\n  border-radius: 0;\n  background: #121112;\n  padding: 3.33vh 2.69vh 2vh;\n  width: 70vh;\n}\n\n#app .dice-game.dice-window:before {\n  content: \"\";\n  position: absolute;\n  width: 68vh;\n  height: 100%;\n  bottom: 1vh;\n  left: 1vh;\n  border: 0.1852vh solid #ffffff2b;\n}\n\n#app .dice__title {\n  position: absolute;\n  top: 0.93vh;\n  margin-left: 1.2vh;\n}\n\n#app .dice {\n  font-family: \"BankGothic\";\n  font-style: normal;\n\n}\n\n#app .dice__close {\n  top: 0.5vh;\n}\n\n#app .dice-game__result {\n  width: 29vh;\n\n  border: 0.1852vh solid #ffffff2b;\n  margin-top: 2vh;\n  align-items: flex-end;\n  padding: 0.5vh;\n  height: 20vh;\n}\n\n#app .dice-game__result-roll .roll-img {\n  display: none;\n}\n\n#app .dice-game__result-roll .roll {\n  width: 28vh;\n  height: 3vh;\n  background: green;\n  display: flex;\n  flex-direction: row;\n  font-size: 1.7vh;\n  font-weight: 400;\n  margin: 0;\n  margin-right: -0.2vh;\n}\n\n#app .dice-game__result-roll .roll:before {\n  content: \"\u0431\u0440\u043e\u0441\u0438\u0442\u044c [\";\n}\n\n#app .dice-game__result-roll .roll:after {\n  content: \"\u0441\u0435\u043a. ]\";\n}\n\n#app .dice-game__result-roll .roll .value {\n  position: relative;\n  margin: 0 1vh;\n}\n\n#app .dice-game__result-roll .text {\n  display: none;\n}\n\n#app .dice-game__money img:first-child {\n  display: none;\n}\n\n#app .dice-game__money .data .value img {\n  display: block;\n  margin-bottom: 0;\n}\n\n#app .dice-game__money .data {\n  display: flex;\n  justify-content: flex-start;\n  align-items: center;\n  margin: 0;\n}\n\n#app .dice-game__money .data .value {\n  display: flex;\n  align-items: center;\n  margin: 0;\n  color: #30851a;\n  \n  font-size: 2.5vh;\n}\n\n#app .dice-game__money .data > div,\n#app .dice-game__player-status--money,\n#app .dice-game__player-card .name,\n#app .dice-game__player-icon {\n  font-size: 1.5vh;\n  font-weight: 400;\n  color: #ffffff;\n}\n\n#app .dice-game__money .data > div {\n  display: flex;\n}\n#app .dice-game__player-card img:first-child {\n  opacity: 0;\n}\n\n#app .dice-game__money .data .text:after {\n  content: \":\";\n}\n\n#app .dice-game__money:before {\n\n}\n\n#app .dice-game__money:first-child {\n  display: flex;\n  align-items: center;\n}\n\n#app .dice-game__player-status--money {\n  display: none;\n}\n\n#app .dice-game__players > div:first-child .dice-game__player-status--money {\n  position: absolute;\n  top: 7vh;\n  left: 1.5vh;\n  background: none;\n  display: flex;\n  width: auto;\n  color: #30851a;\n  margin-left: 0.2vh;\n  font-size: 2.5vh;\n}\n\n#app\n  .dice-game__players\n  > div:first-child\n  .dice-game__player-status--money:before {\n  content: \"\u0412\u0430\u0448\u0430 \u0441\u0442\u0430\u0432\u043a\u0430:\";\n  color: #ffffff;\n  font-size: 1.5vh;\n}\n\n#app .dice-game__player-status--money img {\n  margin-bottom: 0;\n}\n\n#app .dice-game__block:last-child {\n  margin-top: 5vh;\n}\n\n#app .dice-game__player-card {\n  display: flex;\n  flex-direction: row-reverse;\n  justify-content: space-between;\n  padding: 0;\n  background: none;\n  height: auto;\n  width: 28vh;\n}\n\n#app .dice-game__player-card .type {\n  display: none;\n}\n\n#app .dice-game__player-card .name {\n  margin: 0;\n}\n\n#app .dice-game__player-card .name,\n#app .dice-game__player-icon {\n  font-size: 2vh;\n}\n\n#app .dice-game__player-icon {\n  background: none;\n  display: flex;\n  justify-content: flex-end;\n}\n\n#app .dice-game__player-icon:before {\n  \n  margin-right: 1.2vh;\n}\n\n#app .dice-game__player {\n  margin-top: 0;\n}\n\n#app .dice-game__content {\n  \n}\n\n#app .dice-game__result-roll .roll:hover {\n  background: #7d7c7d;\n}\n\n#app .dice-game__player-status {\n  margin-left: -6.5vh;\n}\n#app .dice-game__player-status--text {\n  background: none;\n  filter: grayscale(1);\n}\n\n#app .dice-game__result-data .dice {\n  transform: scale(0.8);\n}\n\n#app .dice-game__result-data .dice:last-child {\n  right: 2.78vh;\n  bottom: 4.93vh;\n}\n\n#app .dice-game__result-data .dice:first-child {\n  top: -15.39vh;\n  left: 2.5vh;\n}\n\n#app .dice-game__result-data .number {\n  line-height: normal;\n  width: 28vh;\n  height: 3vh;\n  background: #7d7c7d;\n  display: flex;\n  flex-direction: row;\n  font-size: 1.7vh;\n  font-weight: 400;\n  margin: 0;\n  margin-right: -0.2vh;\n  justify-content: center;\n  align-items: center;\n}\n\n#app .dice-game__result-data .number:before {\n  content: \"\u0443 \u0432\u0430\u0441 \u0432\u044b\u043f\u0430\u043b\u043e\";\n}\n\n#app .dice-sa.dice-window {\n  border-radius: 0;\n  background: #121112;\n  padding: 0.5vh;\n}\n\n#app .dice-sa .dice__title {\n  top: -3.4vh;\n  transform: none;\n  left: 0;\n  background: #121112;\n  width: 38.24vh;\n  text-align: center;\n  margin: 0 !important;\n  font-size: 1.5vh;\n  padding: 0.5vh 0;\n}\n\n#app .dice-sa__list {\n  margin: 0;\n}\n\n#app .dice-sa__item {\n  border-radius: 0;\n  background: none;\n  justify-content: center;\n  align-items: center;\n  gap: 1vh;\n  border: 0.1852vh solid transparent;\n}\n\n#app .dice-sa__item:hover {\n  border: 0.1852vh solid #ffffff9c;\n}\n\n#app .dice-sa__item:hover .dice-sa__item-text {\n  color: white;\n}\n\n#app .dice-sa__item-name {\n  color: #ffffff99;\n}\n\n#app .dice-sa__item:hover .dice-sa__item-name,\n#app .dice-sa__item:hover .dice-sa__item-price {\n  color: white;\n}\n\n#app .dice-sa__item-price,\n#app .dice-sa__item-text {\n  font-weight: 400;\n  display: flex;\n  gap: 0.5vh;\n  color: #ffffff99;\n}\n\n#app .dice-sa__item-price:before,\n.dice-sa__item-text:before {\n  content: \"[\";\n}\n\n#app .dice-sa__item-price:after,\n#app .dice-sa__item-text:after {\n  content: \"]\";\n}\n\n#app .dice-sa__item-price img {\n  margin-bottom: 0.1vh;\n}\n\n#app .dice-sa__item-price .ruble {\n  display: none;\n}\n\n#app .dice-sa.dice-window {\n  border-radius: 0;\n  background: #121112;\n  padding: 0.5vh;\n}\n\n#app .dice-sa__list {\n  margin: 0;\n}\n\n#app .dice-sa__item {\n  border-radius: 0;\n  background: none;\n  justify-content: center;\n  align-items: center;\n  gap: 1vh;\n  border: 0.1852vh solid transparent;\n}\n\n#app .dice-sa__item:hover {\n  border: 0.1852vh solid #ffffff9c;\n}\n\n#app .dice-sa__item:hover .dice-sa__item-text {\n  color: white;\n}\n\n#app .dice-sa__item-name {\n  color: #ffffff99;\n}\n\n#app .dice-sa__item:hover .dice-sa__item-name,\n#app .dice-sa__item:hover .dice-sa__item-price {\n  color: white;\n}\n\n#app .dice-sa__item-price,\n#app .dice-sa__item-text {\n  font-weight: 400;\n  display: flex;\n  gap: 0.5vh;\n  color: #ffffff99;\n}\n\n#app .dice-sa__item-price:before,\n.dice-sa__item-text:before {\n  content: \"[\";\n}\n\n#app .dice-sa__item-price:after,\n#app .dice-sa__item-text:after {\n  content: \"]\";\n}\n\n#app .dice-sa__item-price img {\n  margin-bottom: 0.1vh;\n}\n\n#app .dice-sa__item-price .ruble {\n  display: none;\n}\n\n#app .dice-queries.dice-window {\n  border-radius: 0;\n  background: #121112;\n  \n  padding: 1vh;\n  width: 70vh;\n}\n\n#app .dice-queries.dice-window .dice__title,\n#app .dice-modal__title {\n  top: -3.4vh;\n  transform: none;\n  left: 0;\n  background: #121112;\n  width: 70vh;\n  text-align: center;\n  margin: 0 !important;\n  font-size: 1.5vh;\n  padding: 0.2vh 0;\n  transform: scale(1, 1.5);\n}\n#app .dice-queries.dice-window .dice__content {\n  justify-content: center;\n  flex-direction: column;\n  align-items: center;\n  display: flex;\n}\n#app .dice-queries__list-wrapper {  \n  width: 68vh;\n  margin-left: 0px;\n  padding-right: 1vh;\n}\n\n#app .dice-queries.dice-window .dice__close {\n  top: -3.5vh;\n  z-index: 2;\n  right: 0.2vh;\n}\n\n#app .dice-queries__list {\n  margin: 0;\n  padding: 0 !important;\n}\n\n#app .dice-queries__list .simplebar-content {\n  padding: 0 !important;\n}\n\n#app .dice-queries__item {\n  border-radius: 0;\n  background: none;\n  border: 0.3vh solid #ffffff2b;\n  border-left-color: rgb(13 153 204);\n  width: 100%;\n  min-height: 18vh;\n  padding: 1vh 1.85vh;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: flex-start;\n}\n\n#app .dice-queries__item-title .icon {\n  display: none;\n}\n\n#app .dice-queries__item-title .name {\n  margin: 0;\n}\n\n#app .dice-queries__item-title .name span {\n  display: none;\n}\n\n#app .dice-queries__item-bet {\n  display: flex;\n  justify-content: flex-start;\n  margin: 0.5vh 0;\n}\n\n#app .dice-queries__item-title .name,\n#app .dice-queries__item-bet .text,\n#app .dice-queries__item-bet .value,\n#app .dice-queries__item-player .name,\n#app .dice-queries__item-players:before,\n#app .dice-queries__item-players--connect .text,\n#app .dice__button .text {\n  font-size: 1.5vh;\n  font-weight: 400;\n  transform: scale(1, 1.5);\n  \n}\n\n#app .dice-queries__item-bet .value img {\n  \n  height: 1.2vh;\n  width: 1.5vh;\n}\n\n#app .dice-queries__item-bet .text:after {\n  content: \":\";\n}\n\n#app .dice-queries__item-title .name:after {\n  \n}\n\n#app .dice-queries__item-bet .value {\n  color: #30851a;\n  margin-top: 0.1vh;\n  font-size: 2.5vh;\n}\n\n#app .dice-queries__item-bet .text {\n  color: #fff;\n  display: flex;\n}\n\n#app .dice-queries__item-players > div:first-child {\n  position: absolute;\n  display: block;\n  top: 5.3vh;\n  left: -100%;\n}\n\n#app .dice-queries__item-players > div:first-child .name:before {\n  content: \"\u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0438\u043b:\";\n  margin-right: 1vh;\n}\n\n#app .dice-queries__item-players:before {\n  content: \"\u041f\u043e\u0434\u043a\u043b\u044e\u0447\u0438\u043b\u0438\u0441\u044c:\";\n  color: white;\n  margin-bottom: 0.5vh;\n}\n\n#app .dice-queries__item-player {\n  \n  background: none;\n  border-radius: 0;\n  padding: 0;\n  height: auto;\n}\n\n#app .dice-queries__item-player:after {\n  content: \"/\";\n}\n\n#app .dice-queries__item-player img:first-child,\n#app .dice-queries__item-player img.type,\n#app .dice-queries__item-players--connect img,\n#app .dice__button img {\n  display: none;\n}\n\n#app .dice-queries__item-player .name {\n  margin: 0;\n  display: flex;\n  gap: 0.5vh;\n  color: #e2bd63;\n}\n\n#app .dice-queries__item-players > div:first-child .name {\n  color: white;\n}\n\n#app .dice-queries__item-players {\n  margin-top: 2.6vh;\n  display: flex;\n  align-items: flex-start;\n  flex-direction: column;\n  position: relative;\n  left: 50%;\n  top: -8.12vh;\n  width: 50%;\n}\n\n#app .dice-queries__item-players--connect {\n  position: absolute;\n  top: 8vh;\n  left: -31.4vh;\n  border-radius: 0;\n  background: none;\n  border: 0.3vh solid #ffffff2b;\n\n  box-shadow: none;\n  width: 77%;\n}\n\n#app .dice-queries__item-players--connect .text {\n  color: white;\n}\n\n#app .dice-queries__item-players--connect:hover .text {\n  \n}\n\n#app .dice-queries__item-players--connect:hover {\n  background: green;\n  border: 0.3vh solid green;\n}\n\n#app .dice__button {\n  border-radius: 0;\n  background: none;\n  border: 0.3vh solid #ffffff2b;\n  box-shadow: none;\n  padding: 1vh;\n  width: 40%;\n  \n  position: relative;\n  \n}\n\n#app .dice-modal .dice__button {\n  bottom: -6vh;\n}\n\n#app .dice__button:hover {\n  border: 0.3vh solid #ffffff;\n}\n\n#app .dice-game__result-data {\n  margin: 0;\n}\n#app .dice-modal__container {  \n  width: 70vh;\n  height: 105%;\n  top: 0;\n  left: 0;\n}\n#app .dice-modal {\n  border-radius: 0;\n  background: #121112;\n  padding: 3vh;\n  width: 100%;\n  height: 100%;\n}\n\n#app .dice-modal__title {\n  position: absolute;\n  line-height: 1.94vh;\n}\n\n#app .dice-modal__content {\n\n  align-items: center;\n  padding: 2vh 0 0;\n}\n\n#app .dice-modal__content > div {\n  margin: 0;\n}\n\n#app .dice-modal__content > div:nth-child(3) {\n  padding: 3vh 0 0;\n}\n#app .dice-modal__content > div:nth-child(5) {\n  padding: 4vh 0 0;\n}\n\n#app .dice-modal__title2:before,\n#app .dice-modal__content > div:nth-child(1):after {\n  content: \"\";\n  width: 100%;\n  background: #ffffff26;\n  position: absolute;\n  top: 13.5vh;\n  left: 2.5vh;\n  height: 0.25vh;\n}\n\n#app .dice-modal__content > div:nth-child(1):after {\n  top: 3.5vh;\n  height: 0.2vh;\n}\n\n#app .dice-modal__content > div:nth-child(3):before {\n  top: 23.5vh;\n}\n\n#app .dice-modal__content > div:nth-child(5):before {\n  top: 31.5vh;\n}\n\n#app .dice-types__item,\n#app .dice-players__item {\n  border-radius: 0;\n  background: #262626;\n  justify-content: center;\n  align-items: center;\n}\n\n#app .dice-types__item.selected,\n#app .dice-players__item.selected {\n  background: green;\n}\n\n#app .dice-players__item:hover,\n#app .dice-types__item:hover {\n  background: #646464;\n}\n\n#app .dice-types__item .icon,\n#app .dice-types__item .icon-hover,\n#app .dice-types__item .ok,\n#app .dice-players__item .ok {\n  display: none;\n}\n\n#app .dice-types__item .name,\n#app .dice-players__item {\n  color: white;\n  font-size: 1.5vh;\n}\n\n#app .dice-types__item .name {\n  margin: 0;\n}\n\n#app .dice__input {\n  height: 4vh;\n  padding: 1vh 1.39vh 0;\n  justify-content: space-between;\n  transition-duration: 0.25s;\n\n  border-radius: 0.8vh;\n  background: #000000;\n  border: 0.1852vh solid #ffffffb0;\n  margin: 0.5vh 0 0;\n}\n#app .dice__input--placeholder {  \n  font-family: \"GothamPro\";\n  height: 4vh;\n  padding-top: 1.39vh;\n  padding-left: 1.6vh;\n  left: 0;\n  top: 0.5vh;\n}\n\n#app .casino-rullet-confirm-bet {\n  background-color: var(--bg-60);\n  padding: 2vh;\n  border-radius: 1vh;\n}\n#app .casino-rullet-confirm-bet__button {  \n  border-radius: 1vh;\n}\n\n#app .roll-prizes__item--icon {\n  filter: grayscale(1) contrast(2);\n}\n#app .roll-lever__lever {  \n  background: none;\n  background-color: var(--bg-80);\n}\n#app .roll-lever__lever--main,\n#app .roll-result__bg {\n  filter: grayscale(1);\n}\n\n#app .music,\n#app .music-modal--container {\n  background: none;\n  background-color: var(--bg-80);\n}\n#app .music-modal--container {\n  box-shadow: 0 0 20vh var(--color-30);\n}\n#app .music-modal__button {\n  background-color: var(--color) !important;\n  color: var(--bg) !important;\n}\n#app .music_with-hover .music-modal__button:hover {\n  box-shadow: 0 1.11vh 2.04vh var(--color-30);\n}\n\n#app .report__content {\n  background: none;\n  background-color: var(--add-bg);\n  border-radius: 0;\n  border: 0.3704vh solid #797778;\n  padding: 0;\n }\n .report-main {\n  grid-gap: 0 !important;\n  grid-template-columns: 31.6vh 52vh !important;\n }\n .report-title {\n  background: #797778;\n  font-size: 1.5741vh !important;\n  font-weight: 700 !important;\n  padding: 0.8333vh 0 0.8333vh 0.8333vh !important;\n }\n .report-button {\n  background-color: var(--color-buttom-active) !important;\n  border: 0 !important;\n  border-radius: 0 !important;\n  border-bottom: 0.4630vh solid rgb(255 255 255 / 10%) !important;\n  bottom: 1vh !important;\n  left: 1vh;\n  font-weight: 700;\n  font-size: 1.5vh !important;\n  width: 93% !important;\n }\n #app .report-button--overlay {\n  display: none;\n }\n .report-button:hover .repot-button-title {\n  color: #ffb200;\n }\n .report-side,\n .report-side__content {\n  padding: 0 !important;\n }\n .report-popularity {\n  margin-top: 0 !important;\n }\n .report-popularity__search {\n  border-radius: 0 !important;\n  border: 0.3704vh solid #797778 !important;\n  width: 107%;\n }\n .report-side__control .button.close {\n  background: #797778 !important;\n  border-radius: 0 !important;\n  height: 3.5vh !important;\n  top: 0 !important;\n }\n .report-appeal__list {\n  margin-right: 1vh;\n  margin-left: 1vh;\n }\n #app .report-chat__messages {  \n  height: 50.9vh;\n }\n #app .report-appeal__item {\n  border-radius: 0 !important;\n  border: 0 !important;\n  padding: 1vh !important;\n  border-left: 0.4630vh solid rgb(255 255 255 / 10%) !important;\n }\n #app .report-appeal__item:hover {\n  border-radius: 0 !important;\n  box-shadow: none !important;\n }\n .report-appeal__item:hover .data-meta .name,\n .report-appeal__item:hover .text,\n .report-appeal__item:hover .data-time,\n .report-appeal__item:hover .data-meta .online {\n  color: #000 !important;\n }\n .report-chat__title {\n  border-bottom: 0.3704vh solid #797778 !important;\n }\n .report-chat__input {\n  border-top: 0.3704vh solid #797778 !important;\n }\n .report-popularity__item {\n  border-radius: 0 !important;\n  border: 0 !important;\n  padding: 1vh !important;\n  border-right: 0.4630vh solid rgb(255 255 255 / 10%) !important;\n }\n .report-popularity__item.active:hover {\n  box-shadow: none !important;\n }\n #app .report-popularity__item.active {\n  background: #000 !important;\n }\n .report-popularity__item.active .hint,\n .report-popularity__item.active .title {\n  color: #fff !important;\n }\n .report-popularity__item.active .text {\n  color: #ffffff73 !important;\n }\n .report-popularity__item.active .title svg {\n  fill: #fff !important;\n }\n .report-popularity__list {\n  margin-left: 1vh;\n  margin-right: 1vh;\n }\n #app .report-right {\n  border-radius: 0;\n  border: 0;\n  border-right: 0.3704vh solid #797778;\n  border-left: 0.3704vh solid #797778;\n  background: none;\n  margin-left: 0;\n }\n .report-modal__button:hover,\n .report-modal__button.disable:hover {\n  box-shadow: 0 0 0 transparent !important;\n }\n .report-modal--title {\n  border-bottom: 0.3704vh solid #797778 !important;\n }\n .report-modal__categories .button {\n  border-radius: 0 !important;\n  border: 0 !important;\n  border-bottom: 0.4630vh solid rgb(255 255 255 / 10%) !important;\n }\n .report-modal__categories .button.active,\n .report-modal__categories .button:hover {\n  border-radius: 0 !important;\n }\n .report-modal__categories .button.active {\n  background-color: var(--color-buttom-active) !important;\n  border-bottom: 0.4630vh solid rgb(255 255 255 / 10%) !important;\n }\n .report-modal__categories .button:hover {\n  border-bottom: 0.4630vh solid rgb(0 128 0 / 40%) !important;\n }\n .report-modal textarea {\n  border-radius: 0 !important;\n  border: 0.3704vh solid #797778 !important;\n }\n .report-modal__button {\n  background-color: var(--color-buttom-active) !important;\n  color: var(--add-text) !important;\n  border-radius: 0 !important;\n  border-bottom: 0.4630vh solid rgb(255 255 255 / 10%) !important;\n  font-weight: 700;\n  font-size: 1.5vh !important;\n }\n .report-modal__button:hover {\n  color: #ffb200 !important;\n }\n\n#app .admin-panel {\n  background: none;\n  background-color: var(--bg-80);\n  border-radius: 0;\n}\n#app .admin-menu__item--overlay,\n#app .admin-bottom__tabs .tab:hover {\n  background-color: var(--color-30) !important;\n  color: var(--color) !important;\n}\n#app .admin-menu__item.active, \n#app .admin-menu__item.active:hover,\n#app .admin-bottom__data .data-name .id,\n#app .admin-bottom__tabs .tab.active,\n#app .admin-bottom__data .button:hover {\n  background-color: var(--color) !important;\n}\n#app .admin-menu__item.active .text, \n#app .admin-menu__item.active:hover .text,\n#app .admin-bottom__data .data-name .id,\n#app .admin-bottom__tabs .tab.active {\n  color: var(--bg) !important;\n}\n#app .admin-menu__item.active svg, \n#app .admin-menu__item.active:hover svg, \n#app .admin-menu__item.active img, \n#app .admin-menu__item.active:hover img,\n#app .admin-bottom__data .button:hover svg {\n  fill: var(--bg);\n}\n#app .admin-menu__item,\n#app .admin-bottom__tabs .tab {\n  border-radius: 0;\n}\n\n#app .auction--container {\n  width: 120vh;   \n  background: none;\n  background-color: var(--bg-80);\n}\n#app .auction-content {\n  width: calc(100% - 7%);\n}\n#app .auction-lots__card {\n  width: 46.35%;\n  flex: none;\n}\n#app .auction-lots__card:nth-child(n+3) {  \n  margin-top: 1.48vh;\n}\n\n#app .black-market {\n  background: none;\n}\n#app .black-market__container {\n  background-color: var(--bg-60);\n  padding: 2vh;\n  border-radius: 1vh;\n  right: 3vh;\n}\n#app .black-market__button {\n  border-radius: 1vh;\n}\n\n#app .game-text--data .title,\n#app .connect__content {\n  font-family: \"BankGothic\";\n  font-weight: 500;\n  text-shadow: 0 -0.3704vh 0 rgb(0 0 0 / 50%), 0 -0.3704vh 0 rgb(0 0 0 / 50%),\n    0 0.3704vh 0 rgb(0 0 0 / 50%), 0 0.3704vh 0 rgb(0 0 0 / 50%),\n    -0.3704vh 0 0 rgb(0 0 0 / 50%), 0.3704vh 0 0 rgb(0 0 0 / 50%),\n    -0.3704vh 0 0 rgb(0 0 0 / 50%), 0.3704vh 0 0 rgb(0 0 0 / 50%),\n    -0.0926vh -0.3704vh 0 rgb(0 0 0 / 50%), 0.0926vh -0.3704vh 0 rgb(0 0 0 / 50%),\n    -0.0926vh 0.3704vh 0 rgb(0 0 0 / 50%), 0.0926vh 0.3704vh 0 rgb(0 0 0 / 50%),\n    -0.3704vh -0.0926vh 0 rgb(0 0 0 / 50%), 0.3704vh -0.0926vh 0 rgb(0 0 0 / 50%),\n    -0.3704vh 0.0926vh 0 rgb(0 0 0 / 50%), 0.3704vh 0.0926vh 0 rgb(0 0 0 / 50%),\n    -0.1852vh -0.3704vh 0 rgb(0 0 0 / 50%), 0.1852vh -0.3704vh 0 rgb(0 0 0 / 50%),\n    -0.1852vh 0.3704vh 0 rgb(0 0 0 / 50%), 0.1852vh 0.3704vh 0 rgb(0 0 0 / 50%),\n    -0.3704vh -0.1852vh 0 rgb(0 0 0 / 50%), 0.3704vh -0.1852vh 0 rgb(0 0 0 / 50%),\n    -0.3704vh 0.1852vh 0 rgb(0 0 0 / 50%), 0.3704vh 0.1852vh 0 rgb(0 0 0 / 50%),\n    -0.2778vh -0.3704vh 0 rgb(0 0 0 / 50%), 0.2778vh -0.3704vh 0 rgb(0 0 0 / 50%),\n    -0.2778vh 0.3704vh 0 rgb(0 0 0 / 50%), 0.2778vh 0.3704vh 0 rgb(0 0 0 / 50%),\n    -0.3704vh -0.2778vh 0 rgb(0 0 0 / 50%), 0.3704vh -0.2778vh 0 rgb(0 0 0 / 50%),\n    -0.3704vh 0.2778vh 0 rgb(0 0 0 / 50%), 0.3704vh 0.2778vh 0 rgb(0 0 0 / 50%),\n    -0.3704vh -0.3704vh 0 rgb(0 0 0 / 50%), 0.3704vh -0.3704vh 0 rgb(0 0 0 / 50%),\n    -0.3704vh 0.3704vh 0 rgb(0 0 0 / 50%), 0.3704vh 0.3704vh 0 rgb(0 0 0 / 50%),\n    -0.3704vh -0.3704vh 0 rgb(0 0 0 / 50%), 0.3704vh -0.3704vh 0 rgb(0 0 0 / 50%),\n    -0.3704vh 0.3704vh 0 rgb(0 0 0 / 50%), 0.3704vh 0.3704vh 0 rgb(0 0 0 / 50%);\n}\n\n#app .game-text--background,\n#app .connect__background {\n  display: none;\n}\n\n#app .game-text--content.bottom {\n  bottom: 7.15vh;\n}\n\n#app .game-text--data .title > div {\n  font-size: 5vh !important;\n}\n\n#app .right-type .game-text--data .title > div {\n  font-size: 12vh !important;\n}\n\n#app .right-type .game-text--data .title {\n  font-family: \"PricedownRus\" !important;\n  text-transform: lowercase;\n  text-align: right;\n  letter-spacing: 0.03em;\n  transform: scale(1, 0.65);\n  text-shadow: -0 -0.5556vh 0 rgba(0, 0, 0, 0.3), 0 -0.5556vh 0 rgba(0, 0, 0, 0.3),\n    -0 0.5556vh 0 rgba(0, 0, 0, 0.3), 0 0.5556vh 0 rgba(0, 0, 0, 0.3),\n    -0.5556vh -0 0 rgba(0, 0, 0, 0.3), 0.5556vh -0 0 rgba(0, 0, 0, 0.3),\n    -0.5556vh 0 0 rgba(0, 0, 0, 0.3), 0.5556vh 0 0 rgba(0, 0, 0, 0.3),\n    -0.0926vh -0.5556vh 0 rgba(0, 0, 0, 0.3), 0.0926vh -0.5556vh 0 rgba(0, 0, 0, 0.3),\n    -0.0926vh 0.5556vh 0 rgba(0, 0, 0, 0.3), 0.0926vh 0.5556vh 0 rgba(0, 0, 0, 0.3),\n    -0.5556vh -0.0926vh 0 rgba(0, 0, 0, 0.3), 0.5556vh -0.0926vh 0 rgba(0, 0, 0, 0.3),\n    -0.5556vh 0.0926vh 0 rgba(0, 0, 0, 0.3), 0.5556vh 0.0926vh 0 rgba(0, 0, 0, 0.3),\n    -0.1852vh -0.5556vh 0 rgba(0, 0, 0, 0.3), 0.1852vh -0.5556vh 0 rgba(0, 0, 0, 0.3),\n    -0.1852vh 0.5556vh 0 rgba(0, 0, 0, 0.3), 0.1852vh 0.5556vh 0 rgba(0, 0, 0, 0.3),\n    -0.5556vh -0.1852vh 0 rgba(0, 0, 0, 0.3), 0.5556vh -0.1852vh 0 rgba(0, 0, 0, 0.3),\n    -0.5556vh 0.1852vh 0 rgba(0, 0, 0, 0.3), 0.5556vh 0.1852vh 0 rgba(0, 0, 0, 0.3),\n    -0.2778vh -0.5556vh 0 rgba(0, 0, 0, 0.3), 0.2778vh -0.5556vh 0 rgba(0, 0, 0, 0.3),\n    -0.2778vh 0.5556vh 0 rgba(0, 0, 0, 0.3), 0.2778vh 0.5556vh 0 rgba(0, 0, 0, 0.3),\n    -0.5556vh -0.2778vh 0 rgba(0, 0, 0, 0.3), 0.5556vh -0.2778vh 0 rgba(0, 0, 0, 0.3),\n    -0.5556vh 0.2778vh 0 rgba(0, 0, 0, 0.3), 0.5556vh 0.2778vh 0 rgba(0, 0, 0, 0.3),\n    -0.3704vh -0.5556vh 0 rgba(0, 0, 0, 0.3), 0.3704vh -0.5556vh 0 rgba(0, 0, 0, 0.3),\n    -0.3704vh 0.5556vh 0 rgba(0, 0, 0, 0.3), 0.3704vh 0.5556vh 0 rgba(0, 0, 0, 0.3),\n    -0.5556vh -0.3704vh 0 rgba(0, 0, 0, 0.3), 0.5556vh -0.3704vh 0 rgba(0, 0, 0, 0.3),\n    -0.5556vh 0.3704vh 0 rgba(0, 0, 0, 0.3), 0.5556vh 0.3704vh 0 rgba(0, 0, 0, 0.3),\n    -0.4630vh -0.5556vh 0 rgba(0, 0, 0, 0.3), 0.4630vh -0.5556vh 0 rgba(0, 0, 0, 0.3),\n    -0.4630vh 0.5556vh 0 rgba(0, 0, 0, 0.3), 0.4630vh 0.5556vh 0 rgba(0, 0, 0, 0.3),\n    -0.5556vh -0.4630vh 0 rgba(0, 0, 0, 0.3), 0.5556vh -0.4630vh 0 rgba(0, 0, 0, 0.3),\n    -0.5556vh 0.4630vh 0 rgba(0, 0, 0, 0.3), 0.5556vh 0.4630vh 0 rgba(0, 0, 0, 0.3),\n    -0.5556vh -0.5556vh 0 rgba(0, 0, 0, 0.3), 0.5556vh -0.5556vh 0 rgba(0, 0, 0, 0.3),\n    -0.5556vh 0.5556vh 0 rgba(0, 0, 0, 0.3), 0.5556vh 0.5556vh 0 rgba(0, 0, 0, 0.3),\n    -0.5556vh -0.5556vh 0 rgba(0, 0, 0, 0.3), 0.5556vh -0.5556vh 0 rgba(0, 0, 0, 0.3),\n    -0.5556vh 0.5556vh 0 rgba(0, 0, 0, 0.3), 0.5556vh 0.5556vh 0 rgba(0, 0, 0, 0.3) !important;\n}\n\n#app .game-text--data .r {\n  color: #b4191d;\n}\n#app .game-text--data .y {\n  color: #e2bd63;\n}\n#app .game-text--data .w {\n  color: #e8e6fa;\n}\n#app .game-text--content.right .game-text--data .title .w,\n#app .game-text--data .b {\n  color: #4b59be;\n}\n#app .game-text--data .g {\n  color: #36662c;\n}\n\n#app .player-interaction__container {\n  background: none;\n  background-color: var(--bg-60);\n}\n#app .player-interaction__inner {\n  background-color: var(--bg);\n}\n#app .player-interaction__container:before,\n#app .player-interaction__container:after {\n  background: none !important;\n}\n#app .player-interaction-layer {\n  background-color: var(--bg-60);\n}\n#app .player-interaction-favorite {\n  background-color: var(--bg-60);\n}\n#app .player-interaction-favorite:hover {\n  background-color: var(--bg);\n}\n#app .player-interaction__title {\n  font-weight: 500;\n}\n\n#app .death {\n  background: none;\n}\n#app .death-container {\n  position: absolute;\n  bottom: 16vh;\n}\n#app .death-desc {\n  font-size: 0;\n}\n#app .death-waves {\n  display: none;\n}\n\n#app .authorization,\n#app .authorization__gradient {\n  background: none;\n}\n#app .login-auth:before {\n  content: \"\";\n  background: url(Nelacoste-mods/img/interfaces/auth.png);\n  background-repeat: no-repeat;\n  background-size: 100%;\n  position: absolute;\n  bottom: 5.4vh;\n  right: -11.65vh;\n  z-index: -2;\n  \n  width: 47.4074vh;\n  height: 47.4074vh;\n}\n#app .registration-form:before {\n  content: \"\";\n  background: url(Nelacoste-mods/img/interfaces/reg-1.png);\n  background-repeat: no-repeat;\n  background-size: 100%;\n  position: absolute;\n  top: 29vh;\n  left: -8vh;\n  z-index: -2;\n  width: 37.6vh;\n  height: 58.6vh;\n  \n}\n#app .registration-personalization:before {\n  content: \"\";\n  background: url(Nelacoste-mods/img/interfaces/reg-2.png);\n  background-repeat: no-repeat;\n  background-size: 100%;\n  position: absolute;\n  top: -8vh;\n  left: -5vh;\n  z-index: -2;\n  width: 75vh;\n  height: 77vh;\n  \n}\n#app .registration-bonuses:before {\n  content: \"\";\n  background: url(Nelacoste-mods/img/interfaces/reg-3.png);\n  background-repeat: no-repeat;\n  background-size: 100%;\n  position: absolute;\n  top: -22.2vh;\n  left: -13vh;\n  z-index: -2;\n  width: 47.4074vh;\n  height: 47.4074vh;\n}\n#app .login-code:before {\n  content: \"\";\n  background: url(Nelacoste-mods/img/interfaces/login-code.png);\n  background-repeat: no-repeat;\n  background-size: 100%;\n  position: absolute;\n  top: -5.8vh;\n  left: 0.5vh;\n  z-index: -2;\n  width: 47.2vh;\n  height: 37vh;\n}\n#app .login-code {\n  position: absolute;\n  bottom: 27vh;\n  left: 10vh;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}\n#app .login-auth {\n  position: absolute;\n  bottom: 17.1vh;\n  left: 22.8vh;\n}\n#app .registration-personalization {  \n  width: 64.5vh;\n  position: absolute;\n  bottom: 5vh;\n}\n#app .registration-bonuses {  \n  width: 23.4vh;\n  position: absolute;\n  bottom: 21vh;\n  display: flex;\n  align-items: center;\n}\n#app .login-head__subtitle,\n#app .login-head__username:before,\n#app .registration__title {\n  display: none;\n}\n\n#app .login-head__username,\n#app .authorization-field {\n  height: 5vh;\n  box-sizing: border-box;\n  border: 0.19vh solid rgba(24, 25, 35, 1);\n  border-radius: 1.5vh;\n\n  color: #ffffff;\n  width: 23.4vh;\n  position: relative;\n  \n  font-family: var(--font-famaly-all);\n}\n#app .login-head__title,\n#app .login-head__username,\n#app .authorization-field__input,\n#app .authorization-field__lang {\n  font-size: 1.8vh;\n  font-weight: 400;\n}\n#app .login-head__title {\n  width: 50vh;\n  display: flex;\n  justify-content: center;\n}\n#app .login-head__username {\n  padding-left: 4.5vh;\n}\n#app .login-head {  \n  margin: 0;\n}\n#app .login-auth .authorization-field {\n  margin-top: 4.5vh;\n}\n#app .login-form,\n#app .registration-form {\n  width: 23.4vh;\n  display: flex;\n  align-items: center;\n}\n#app .login-form__input {\n  display: flex;\n  align-items: center;\n}\n#app .login-form__suggestion {\n  margin-top: 0;\n  margin-bottom: 0.6vh;\n  width: 13vh;\n  opacity: 0;\n}\n#app .authorization-field__icon {\n  right: 1.5vh;\n}\n#app .authorization-field__box {\n  border: none;  \n  border-radius: 1.5vh;\n  padding-top: 0.6vh;\n}\n#app .login-head-icon {\n  display: none;\n}\n#app .login-code .login-head-icon {\n  display: flex;\n  position: absolute;\n  top: 8.75vh;\n  left: 14.2vh;\n  width: 2.5vh;\n  height: 2.5vh;\n}\n#app .login-form__code {\n  width: 50vh;\n  bottom: -3vh;\n}\n#app .authorization-field__lang {\n  line-height: 5vh;\n  margin-bottom: 0;\n  top: -0.2vh;\n  right: -0.2vh;\n\n  width: 4.98vh;\n  height: 4.98vh;\n  text-align: center;\n  background: #181923;\n  border-radius: 1.5vh;\n}\n#app .authorization-field__input {\n  padding-left: 4.5vh;\n  padding-right: 5vh;\n  color: #ffffffd6 !important;\n  font-size: 1.3vh;\n  border: none !important;\n  font-family: var(--font-famaly-all);\n}\n#app .authorization-field__input-placeholder {\n  opacity: 0;\n}\n#app .authorization-field__error {\n  bottom: -3.5vh;\n  text-align: center;\n  font-style: normal;\n  width: 100%;\n}\n#app .registration-form__input .authorization-field__error {\n  bottom: -2vh;\n}\n#app .registration-bonuses__input .authorization-field__input {\n  padding-left: 1.2vh;\n}\n#app .login-form__button,\n#app .registration-form__button,\n#app .registration-personalization__button,\n#app .registration-bonuses__button {\n  width: 13.5vh;\n  margin-bottom: 1.3vh;\n  border-radius: 1.5vh;\n  background: linear-gradient(300deg, #ffc539, #ff7318) !important;\n  color: white !important;\n  text-transform: capitalize;\n\n  height: 5vh;\n  font-family:  var(--font-famaly-all);\n  font-size: 2.04vh;\n  font-weight: 500;\n  line-height: 1.5vh;\n  opacity: 1;\n  transition: all .35s ease;\n}\n#app .registration-personalization__button {\n  width: 20vh;\n}\n#app .registration-bonuses__button {\n  width: 20vh;\n  margin-top: 2vh;\n  height: 6vh;\n  padding-top: 1.3vh;\n  text-transform: inherit;\n}\n\n#app .login-form__button,\n#app .registration-form__button-text,\n#app .registration-bonuses__button-text {    \n  color: white !important;\n  opacity: 1;\n}\n\n#app .registration-form__button-background,\n#app .registration-bonuses__button-background {  \n  display: none;\n}\n#app .login-form__button:hover,\n#app .registration-form__button:hover,\n#app .registration-personalization__button:hover,\n#app .registration-bonuses__button:hover {\n  opacity: 1;\n  background: linear-gradient(0deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),\n    linear-gradient(30.58deg, #e9651b 10.45%, #f5be09 100%) !important;\n}\n#app .login-form__button:hover,\n#app .registration-form__button:hover .registration-form__button-text,\n#app .registration-personalization__button:hover,\n#app .registration-bonuses__button:hover .registration-bonuses__button-text {    \n  color: hsla(51, 46%, 92%, 0.251) !important;\n  opacity: 1;\n}\n#app .login-form__button_active,\n#app .registration-form__button_active,\n#app .registration-personalization__button_active,\n#app .registration-bonuses__button_active {\n  box-shadow: 0 1.11vh 2.04vh rgb(255 146 36 / 70%) !important;\n}\n#app .registration__title {\n  color: #ffffff;\n}\n#app .registration__title-icon {\n  display: none;\n}\n#app .registration .authorization-field {\n  margin-top: 4.8vh;\n  height: auto;\n}\n#app .registration-form__check {\n  margin-top: 3.2vh;\n}\n#app .registration-form__button {\n  margin-top: 2vh;\n}\n#app .registration {\n  margin-top: -10vh;\n  margin-left: 10vh;\n}\n#app .registration-form__input {\n  margin-top: 0;\n}\n#app .registration-form__confirm {\n  align-items: flex-start;\n  flex-direction: column;\n  line-height: 1.5vh;\n}\n#app .registration-form__term {\n  line-height: 1.5vh;\n}\n\n.login-form__suggestion-wrapper .login-form-push {\n  background-color: var(--bg-60);\n  border-radius: 1vh;\n}\n.login-form__suggestion-wrapper .login-form-push:before {\n  border-right-width: 1.11vh;\n  border-right-style: solid;\n  border-right-color:  var(--bg-60);\n  left: 0.05vh;\n  top: 0;\n  opacity: 1;\n}\n#app .registration-personalization-switcher__button {\n  \n  box-sizing: border-box;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  border-radius: 1.5vh;\n  cursor: pointer;\n  margin-left: 1.11vh;\n  transition-duration: .25s;\n  padding-top: 0px;\n  padding-bottom: 0px;\n  height: 5vh;\n  width: 31.6vh;\n  \n}\n#app .registration-personalization-switcher__text {\n  display: none;\n}\n#app .registration-personalization-switcher__icon {\n  width: 2vh;\n  height: 2vh;\n  margin: 0;\n}\n#app\n  .registration-personalization-switcher\n  > div.registration-personalization-switcher__button:first-child {\n  border: 0.19vh solid #527ff1;\n  background: none;\n  margin: 0;\n}\n#app\n  .registration-personalization-switcher\n  > div.registration-personalization-switcher__button_active:first-child {\n  background-color: #527ff1 !important;\n}\n#app\n  .registration-personalization-switcher\n  > div.registration-personalization-switcher__button:last-child {\n  border: 0.19vh solid #d152f1;\n  background: none;\n}\n#app\n  .registration-personalization-switcher\n  > div.registration-personalization-switcher__button_active:last-child {\n  background-color: #d152f1 !important;\n}\n#app .registration-personalization-switcher__icon {\n  fill: white;\n}\n#app .registration-personalization-item {\n  width: 15vh;\n  height: 16.85vh;\n  border-radius: 1.5vh;\n  border: 0.19vh solid #ffffff69;\n  background: none;\n  margin-right: 1.48vh;\n}\n#app .registration-personalization-item:nth-child(4n) {\n  margin-right: 0px;\n}\n#app .registration-personalization-item:hover {\n  border: 0.19vh solid #ffffff;\n  background: none !important;\n}\n#app .registration-personalization-item_active {\n  border: 0.19vh solid #ffb200 !important;\n  background: none !important;\n}\n#app .registration-personalization-item__skin {\n  \n  max-width: unset;\n  max-height: unset;\n}\n#app .registration-personalization-container {\n  width: 100%;\n  margin-top: 2vh;\n}\n#app .registration-personalization-switcher {\n  margin-top: 2vh;\n}\n\n#app .scrollable-container-thumb_type_2.scrollable-container-thumb_horizontal,\n#app .scrollable-container-thumb_type_3.scrollable-container-thumb_horizontal, \n#app .scrollable-container-thumb_type_4.scrollable-container-thumb_horizontal, \n#app .scrollable-container-thumb_type_5.scrollable-container-thumb_horizontal, \n#app .scrollable-container-thumb_type_6.scrollable-container-thumb_horizontal, \n#app .scrollable-container-thumb_type_7.scrollable-container-thumb_horizontal, \n#app .scrollable-container-thumb_type_8.scrollable-container-thumb_horizontal,\n#app .scrollable-container-thumb_type_2.scrollable-container-thumb_vertical, \n#app .scrollable-container-thumb_type_3.scrollable-container-thumb_vertical, \n#app .scrollable-container-thumb_type_4.scrollable-container-thumb_vertical, \n#app .scrollable-container-thumb_type_5.scrollable-container-thumb_vertical, \n#app .scrollable-container-thumb_type_6.scrollable-container-thumb_vertical, \n#app .scrollable-container-thumb_type_7.scrollable-container-thumb_vertical, \n#app .scrollable-container-thumb_type_8.scrollable-container-thumb_vertical  {\n  background-color: #feb900;\n}\n#app .scrollable-container_type_3 .scrollable-container__rail .scrollable-container__rail-background {\n  background-color: #260d16;\n\n}\n\n\n@font-face{font-family:'GothamPro Light';src:url(Nelacoste-mods/font/GothamPro-Light.ttf) format(\"truetype\");font-style:normal}\n@font-face{font-family:'GothamPro Light Italic';src:url(Nelacoste-mods/font/GothamPro-LightItalic.ttf) format(\"truetype\");font-style:normal}\n@font-face{font-family:'GothamPro Regular';src:url(Nelacoste-mods/font/GothamPro.ttf) format(\"truetype\");font-style:normal}\n@font-face{font-family:'GothamPro Italic';src:url(Nelacoste-mods/font/GothamPro.ttf) format(\"truetype\");font-style:normal}\n@font-face{font-family:'GothamPro Medium';src:url(Nelacoste-mods/font/GothamPro-Medium.ttf) format(\"truetype\");font-style:normal}\n@font-face{font-family:'GothamPro Bold';src:url(Nelacoste-mods/font/GothamPro-Bold.ttf) format(\"truetype\");font-style:normal}\n@font-face{font-family:'GothamPro Black';src:url(Nelacoste-mods/font/GothamPro-Black.ttf) format(\"truetype\");font-style:normal}\n@font-face{font-family:'GothamPro Black Italic';src:url(Nelacoste-mods/font/GothamPro-BlackItalic.ttf) format(\"truetype\");font-style:normal}\n#app .hud-radmir-wanted,body #app .hud-radmir-info,body #app .hud-radmir-speedometer{display:none!important}\n\n.nelacoste-mods-hud__weapon{right:22.3vh!important}\n.nelacoste-mods-hud__cash{right:4.65vh!important}\n.nelacoste-mods-hud__wanted{right:4.65vh!important}\n\n.nelacoste-mods-param{position:relative!important}\n.nelacoste-mods-param .nelacoste-mods-param__amount{position:absolute!important;left:0!important;right:0!important;top:50%!important;width:100%!important;margin:0!important;display:block!important;text-align:center!important;line-height:1!important;-webkit-transform:translateY(-40%)!important;transform:translateY(-40%)!important}\n.nelacoste-mods-hud__logo{top:2.2vh!important}\n.nelacoste-mods-logo-2 .nelacoste-mods-logo__image{width:14vh!important;height:3.8vh!important}\n";
   const UI_FONT = 'GothamPro,"Open Sans",Arial,sans-serif';
 
