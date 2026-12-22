@@ -59,15 +59,37 @@
   const CFG_FILE = "nelacoste-mods.cfg";
   const cfg = {};
   let cfgTimer = 0;
+  function xhrPost(payload, cb) {
+    let done = false;
+    const fin = v => {
+      if (!done) {
+        done = true;
+        if (cb) cb(v);
+      }
+    };
+    try {
+      const x = new XMLHttpRequest;
+      x.open("POST", "http://localhost:8159", true);
+      x.setRequestHeader("Content-Type", "application/json");
+      x.timeout = 3e3;
+      x.onreadystatechange = () => {
+        if (x.readyState === 4) fin(x.status === 200 ? x.responseText : null);
+      };
+      x.onerror = () => fin(null);
+      x.ontimeout = () => fin(null);
+      x.send(JSON.stringify(payload));
+    } catch (e) {
+      fin(null);
+    }
+  }
   function fileCall(ev, data, cb) {
-    fetch("http://127.0.0.1:8159", {
-      method: "POST",
-      body: JSON.stringify({
-        event: ev,
+    xhrPost({
+      event: ev,
+      args: {
         file: CFG_FILE,
         data: data || ""
-      })
-    }).then(r => r.text()).then(x => cb(x)).catch(() => cb(null));
+      }
+    }, cb);
   }
   function parseCfg(text) {
     String(text || "").split(/\r?\n/).forEach(l => {
@@ -266,17 +288,14 @@
           file = rest.slice(0, j);
           data = rest.slice(j + 1);
         }
-        fetch("http://127.0.0.1:8159", {
-          method: "POST",
-          body: JSON.stringify({
-            event: ev,
+        xhrPost({
+          event: ev,
+          args: {
             file: file,
             data: data
-          })
-        }).then(r => r.text()).then(t => {
-          if (cb) cb(t);
-        }).catch(() => {
-          if (cb) cb("");
+          }
+        }, x => {
+          if (cb) cb(x === null ? "" : x);
         });
       }
     },
