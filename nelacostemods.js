@@ -100,71 +100,97 @@
     });
   }
 
-  // settings: the game gives no mouse cursor for overlay pages, so everything is controlled by chat commands.
-  // /nmods            - show the settings window (press again or /nmods close - hide)
-  // /nmods perc       - toggle numeric values on hp / armour / hunger bars
-  // /nmods logo N     - choose server logo variant (1, 2)
+  // ---------- real server (game) dialogs: addDialogInQueue + the OnDialogResponse event ----------
+  // style: 1 = input, 2 = list (rows are separated by <n> in body)
+  function serverDialog(style, title, prompt, btn1, btn2, body, onOk, onCancel) {
+    const origSend = window.sendClientEvent;
+    const origAdd = window.addDialogInQueue;
+    let fake = false;
+    const restore = () => { window.sendClientEvent = origSend; window.addDialogInQueue = origAdd; };
+    window.sendClientEvent = new Proxy(origSend, {
+      apply(t, th, a) {
+        try {
+          if (fake && Array.isArray(a) && a.indexOf("OnDialogResponse") !== -1) {
+            restore();
+            if (a[3] == 1) onOk && onOk(String(a[5] === undefined ? "" : a[5]).replace(/<[^>]*>/g, "").trim());
+            else onCancel && onCancel();
+            return false;
+          }
+        } catch (e) { restore(); }
+        return Reflect.apply(t, th, a);
+      },
+    });
+    window.addDialogInQueue = new Proxy(origAdd, {
+      apply(t, th, a) {
+        if (a[1] && String(a[1]).indexOf("NMDialog") === 0) { a[1] = String(a[1]).slice(8); fake = true; }
+        return Reflect.apply(t, th, a);
+      },
+    });
+    window.addDialogInQueue("[0," + style + ",\"" + title + "\",\"" + prompt + "\",\"" + btn1 + "\",\"" + btn2 + "\",0,0]", "NMDialog" + body, 0);
+  }
+
+  // ---------- settings window (/nmods) and logo size (/logosize) ----------
   const menuItems = [];
-  let panel = null;
-  function closePanel() { if (panel) { panel.remove(); panel = null; } }
-  function itemState(it) {
-    if (it.type === 1) return it.opts.initialVar() ? "ON" : "OFF";
-    if (it.type === 3) {
-      const d = (it.opts.data || []);
-      const sel = it.selected !== undefined ? it.selected : it.opts.selectedId;
-      const i = d.findIndex((x) => x.id === sel);
-      return i >= 0 ? String(i + 1) : "-";
-    }
-    return "";
+  const LOGO_DEF = [20.8, 7.4];
+  const SIZE_KEY = "nelacoste-mods-logosize";
+  let logoSize = LOGO_DEF.slice();
+  function applyLogoSize() {
+    let st = document.getElementById("nelacoste-mods-logosize");
+    if (!st) { st = document.createElement("style"); st.id = "nelacoste-mods-logosize"; document.head.appendChild(st); }
+    st.textContent = ".nelacoste-mods-logo__image,.nelacoste-mods-logo-2 .nelacoste-mods-logo__image{width:" + logoSize[0] + "vh!important;height:" + logoSize[1] + "vh!important}";
   }
-  function renderPanel() {
-    closePanel();
-    panel = document.createElement("div");
-    panel.style.cssText = "position:fixed;left:50%;top:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);z-index:2147483646;width:48vh;box-sizing:border-box;" +
-      "padding:2vh;border-radius:1vh;color:#fff;font-family:Open Sans,GothamPro,sans-serif;pointer-events:none;background:rgba(70,70,78,.62);text-shadow:0 .1vh .4vh rgba(0,0,0,.45);";
-    const mk = (css, txt) => { const e = document.createElement("div"); e.style.cssText = css; if (txt !== undefined) e.textContent = txt; return e; };
-    panel.appendChild(mk("font-size:1.8vh;font-weight:600;line-height:2.1vh;", "nelacoste-mods"));
-    panel.appendChild(mk("font-size:1.3vh;color:#ffffffb3;margin:.3vh 0 1.6vh;", "\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 HUD"));
-    const rows = [];
-    menuItems.forEach((it) => {
-      if (it.type === 1) rows.push([it.title, itemState(it) === "ON" ? "\u0412\u041a\u041b" : "\u0412\u042b\u041a\u041b", "/nmods perc", itemState(it) === "ON"]);
-      else if (it.type === 3) rows.push([it.title, itemState(it), "/logo 1  /  /logo 2", true]);
-    });
-    rows.forEach((r) => {
-      const row = mk("position:relative;box-sizing:border-box;padding:1.2vh 8vh 1.2vh 1.3vh;margin-bottom:1vh;min-height:5.6vh;border-radius:1vh;background:#ffffff26;");
-      row.appendChild(mk("font-size:1.5vh;font-weight:600;line-height:1.9vh;word-wrap:break-word;", r[0]));
-      row.appendChild(mk("font-size:1.2vh;color:#ffffffb3;margin-top:.4vh;", r[2]));
-      row.appendChild(mk("position:absolute;right:1.1vh;top:50%;margin-top:-1.5vh;width:5.6vh;height:3vh;line-height:3vh;text-align:center;border-radius:.8vh;font-size:1.3vh;font-weight:600;" +
-        (r[3] ? "background:#ffffffd9;color:#1f1f1f;" : "background:#00000066;color:#fff;"), r[1]));
-      panel.appendChild(row);
-    });
-    panel.appendChild(mk("font-size:1.2vh;color:#ffffffb3;text-align:center;", "/nmods close"));
-    document.body.appendChild(panel);
+  function loadLogoSize() {
+    try {
+      const v = JSON.parse(store.getItem(SIZE_KEY));
+      if (v && isFinite(v.w) && isFinite(v.h)) logoSize = [+v.w, +v.h];
+    } catch (e) {}
+    applyLogoSize();
   }
+  function saveLogoSize() { store.setItem(SIZE_KEY, JSON.stringify({ w: logoSize[0], h: logoSize[1] })); }
   function applyValues(on) {
     const h = document.querySelector(".nelacoste-mods-hud");
     if (h) h.classList.toggle("show-values", on);
   }
-  function openPanel() { if (panel) closePanel(); else renderPanel(); }
-  function nmodsCommand(args) {
-    const sub = (args[0] || "").toLowerCase();
-    if (!sub) { openPanel(); return; }
-    if (sub === "close") { closePanel(); return; }
-    if (sub === "perc") {
-      const it = menuItems.find((x) => x.type === 1);
-      if (it) { it.opts.callback(); applyValues(!!it.opts.initialVar()); notify("\u0427\u0438\u0441\u043b\u043e\u0432\u044b\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u044f: " + (it.opts.initialVar() ? "\u0432\u043a\u043b\u044e\u0447\u0435\u043d\u044b" : "\u0432\u044b\u043a\u043b\u044e\u0447\u0435\u043d\u044b")); if (panel) renderPanel(); }
-      return;
-    }
-    if (sub === "logo") {
-      const it = menuItems.find((x) => x.type === 3);
-      const n = parseInt(args[1], 10);
-      const d = it && it.opts.data ? it.opts.data[n - 1] : null;
-      if (d) { it.selected = d.id; it.opts.callback({ id: d.id }); notify("\u041b\u043e\u0433\u043e: \u0432\u0430\u0440\u0438\u0430\u043d\u0442 " + n); if (panel) renderPanel(); }
-      else notify("\u0418\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438\u0435: /logo 1 \u0438\u043b\u0438 /logo 2", { error: true });
-      return;
-    }
-    notify("\u041a\u043e\u043c\u0430\u043d\u0434\u044b: /nmods, /nmods perc, /logo 1|2, /nmods close");
+  function logoItem() { return menuItems.find((x) => x.type === 3); }
+  function logoIndex() {
+    const it = logoItem();
+    if (!it || !it.opts.data) return 0;
+    const sel = it.selected !== undefined ? it.selected : it.opts.selectedId;
+    const i = it.opts.data.findIndex((x) => x.id === sel);
+    return i < 0 ? 0 : i;
   }
+  function showSizeDialog() {
+    serverDialog(1, "nelacoste-mods", "\u0420\u0430\u0437\u043c\u0435\u0440 \u043b\u043e\u0433\u043e\u0442\u0438\u043f\u0430, vh. \u0424\u043e\u0440\u043c\u0430\u0442: \u0448\u0438\u0440\u0438\u043d\u0430,\u0432\u044b\u0441\u043e\u0442\u0430 (\u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 20,7)", "\u041f\u0440\u0438\u043c\u0435\u043d\u0438\u0442\u044c", "\u041d\u0430\u0437\u0430\u0434", logoSize[0] + "," + logoSize[1], (txt) => {
+      const p = String(txt).split(",").map((x) => parseFloat(x.trim().replace(",", ".")));
+      if (p.length < 2 || !isFinite(p[0]) || !isFinite(p[1]) || p[0] < 1 || p[0] > 100 || p[1] < 1 || p[1] > 100) {
+        notify("\u041d\u0435\u0432\u0435\u0440\u043d\u044b\u0439 \u0444\u043e\u0440\u043c\u0430\u0442. \u041f\u0440\u0438\u043c\u0435\u0440: 20,7", { error: true });
+        return;
+      }
+      logoSize = [p[0], p[1]]; applyLogoSize(); saveLogoSize();
+      notify("\u0420\u0430\u0437\u043c\u0435\u0440 \u043b\u043e\u0433\u043e\u0442\u0438\u043f\u0430: " + p[0] + " x " + p[1]);
+    }, null);
+  }
+  function showMenu() {
+    const pc = menuItems.find((x) => x.type === 1);
+    const rows = [];
+    if (pc) rows.push(["perc", "\u0426\u0438\u0444\u0440\u044b \u043d\u0430 \u0431\u0430\u0440\u0430\u0445 \u0445\u043f / \u0431\u0440\u043e\u043d\u0438 / \u0435\u0434\u044b: " + (pc.opts.initialVar() ? "\u0412\u041a\u041b" : "\u0412\u042b\u041a\u041b")]);
+    if (logoItem()) rows.push(["logo", "\u041b\u043e\u0433\u043e\u0442\u0438\u043f: \u0432\u0430\u0440\u0438\u0430\u043d\u0442 " + (logoIndex() + 1)]);
+    rows.push(["size", "\u0420\u0430\u0437\u043c\u0435\u0440 \u043b\u043e\u0433\u043e\u0442\u0438\u043f\u0430: " + logoSize[0] + " x " + logoSize[1]]);
+    rows.push(["reset", "\u0421\u0431\u0440\u043e\u0441\u0438\u0442\u044c \u0440\u0430\u0437\u043c\u0435\u0440 \u043b\u043e\u0433\u043e\u0442\u0438\u043f\u0430"]);
+    serverDialog(2, "nelacoste-mods", "\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 HUD:", "\u0412\u044b\u0431\u0440\u0430\u0442\u044c", "\u0417\u0430\u043a\u0440\u044b\u0442\u044c", rows.map((r) => r[1]).join("<n>"), (txt) => {
+      const r = rows.find((x) => x[1] === txt);
+      if (!r) return;
+      if (r[0] === "perc") { pc.opts.callback(); applyValues(!!pc.opts.initialVar()); setTimeout(showMenu, 400); }
+      else if (r[0] === "logo") {
+        const it = logoItem(); const d = it.opts.data;
+        const n = (logoIndex() + 1) % d.length;
+        it.selected = d[n].id; it.opts.callback({ id: d[n].id });
+        setTimeout(showMenu, 400);
+      } else if (r[0] === "size") setTimeout(showSizeDialog, 400);
+      else if (r[0] === "reset") { logoSize = LOGO_DEF.slice(); applyLogoSize(); saveLogoSize(); notify("\u0420\u0430\u0437\u043c\u0435\u0440 \u043b\u043e\u0433\u043e\u0442\u0438\u043f\u0430 \u0441\u0431\u0440\u043e\u0448\u0435\u043d"); setTimeout(showMenu, 400); }
+    }, null);
+  }
+  function nmodsCommand() { showMenu(); }
 
   function hostEl(html, cls) {
     const el = document.createElement("div");
@@ -1934,20 +1960,11 @@ setTimeout(() => {
       }
       hookChat();
       commands["/nmods"] = nmodsCommand;
-      commands["/logo"] = (args) => {
-        const it = menuItems.find((x) => x.type === 3);
-        if (!it || !it.opts.data) { notify("\u041b\u043e\u0433\u043e \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u043e", { error: true }); return; }
-        let n = parseInt(args[0], 10);
-        if (!n) {
-          const sel = it.selected !== undefined ? it.selected : it.opts.selectedId;
-          const i = it.opts.data.findIndex((x) => x.id === sel);
-          n = ((i < 0 ? 0 : i) + 1) % it.opts.data.length + 1;
-        }
-        nmodsCommand(["logo", String(n)]);
-      };
+      commands["/logosize"] = showSizeDialog;
+      loadLogoSize();
       main();
       setTimeout(() => { const it = menuItems.find((x) => x.type === 1); if (it) applyValues(!!it.opts.initialVar()); }, 2000);
-      notify("HUD \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043d. \u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438: /nmods");
+      notify("HUD \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043d. \u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438: /nmods, \u0440\u0430\u0437\u043c\u0435\u0440 \u043b\u043e\u0433\u043e: /logosize");
     } catch (e) {
       notify("\u041e\u0448\u0438\u0431\u043a\u0430 \u0437\u0430\u043f\u0443\u0441\u043a\u0430: " + (e && e.message ? e.message : e), { error: true, ms: 15000 });
       console.error(e);
