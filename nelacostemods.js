@@ -137,7 +137,7 @@
   function applyLogoSize() {
     let st = document.getElementById("nelacoste-mods-logosize");
     if (!st) { st = document.createElement("style"); st.id = "nelacoste-mods-logosize"; document.head.appendChild(st); }
-    st.textContent = ".nelacoste-mods-logo__image,.nelacoste-mods-logo-2 .nelacoste-mods-logo__image{width:" + logoSize[0] + "vh!important;height:" + logoSize[1] + "vh!important}";
+    st.textContent = ".nelacoste-mods-logo__image,.nelacoste-mods-logo-2 .nelacoste-mods-logo__image{width:" + logoSize[0] + "vh!important;height:" + logoSize[1] + "vh!important;background-size:100% 100%!important;background-position:right top!important}";
   }
   function loadLogoSize() {
     try {
