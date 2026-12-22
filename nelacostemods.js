@@ -1203,7 +1203,7 @@
         const it = menuItems.find(x => x.type === 1);
         if (it) applyValues(!!it.opts.initialVar());
       }, 2e3);
-      notify("HUD \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043d. \u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438: /nmods");
+      notify("nelacoste samp-style hud \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043d");
     } catch (e) {
       notify("\u041e\u0448\u0438\u0431\u043a\u0430 \u0437\u0430\u043f\u0443\u0441\u043a\u0430: " + (e && e.message ? e.message : e), {
         error: true,
