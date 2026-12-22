@@ -252,8 +252,8 @@
         });
       }
     },
-    showAddedScript(text) {
-      notify(String(text));
+    showAddedScript() {
+      notify("\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438 HUD: /nmods");
     },
     showConnectedScript(type, text, sub) {
       notify(String(text) + (sub ? " - " + sub : ""));
