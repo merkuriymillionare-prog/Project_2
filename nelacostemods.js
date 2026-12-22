@@ -56,8 +56,34 @@
     } catch (e) {}
   }
   const memStore = {};
+  const CFG_FILE = "nelacoste-mods.cfg";
+  const cfg = {};
+  let cfgTimer = 0;
+  function fileCall(ev, data, cb) {
+    fetch("http://127.0.0.1:8159", {
+      method: "POST",
+      body: JSON.stringify({
+        event: ev,
+        file: CFG_FILE,
+        data: data || ""
+      })
+    }).then(r => r.text()).then(x => cb(x)).catch(() => cb(null));
+  }
+  function parseCfg(text) {
+    String(text || "").split(/\r?\n/).forEach(l => {
+      const i = l.indexOf("=");
+      if (i > 0) cfg[l.slice(0, i)] = l.slice(i + 1);
+    });
+  }
+  function saveCfg() {
+    clearTimeout(cfgTimer);
+    cfgTimer = setTimeout(() => {
+      fileCall("writeFile", Object.keys(cfg).map(k => k + "=" + cfg[k]).join("\n"), () => {});
+    }, 200);
+  }
   const store = {
     getItem(k) {
+      if (k in cfg) return cfg[k];
       try {
         const v = window.localStorage.getItem(k);
         return v === undefined ? null : v;
@@ -66,6 +92,8 @@
       }
     },
     setItem(k, v) {
+      cfg[k] = String(v).replace(/[\r\n]/g, " ");
+      saveCfg();
       try {
         window.localStorage.setItem(k, String(v));
       } catch (e) {
@@ -1184,6 +1212,23 @@
     classifyDialogs();
   }
   function start() {
+    let started = false;
+    const go = () => {
+      if (started) return;
+      started = true;
+      begin();
+    };
+    setTimeout(go, 1500);
+    try {
+      fileCall("readFile", "", x => {
+        if (x) parseCfg(x);
+        go();
+      });
+    } catch (e) {
+      go();
+    }
+  }
+  function begin() {
     try {
       const st = document.createElement("style");
       st.id = "nelacoste-mods-css";
